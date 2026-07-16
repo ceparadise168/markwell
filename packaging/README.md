@@ -76,11 +76,11 @@ Releases are tag-driven and preflight-gated; desktop artifacts land in a
    irreversible — **Eric 手動**.
 
 1. Check that `version` in `pyproject.toml` matches the tag you are about to
-   cut (`0.2.0` → `v0.2.0`), then push the tag:
+   cut (`0.2.1` → `v0.2.1`), then push the tag:
 
    ```bash
-   git tag v0.2.0
-   git push origin v0.2.0
+   git tag v0.2.1
+   git push origin v0.2.1
    ```
 
 2. `.github/workflows/release.yml` builds the desktop app on macOS and
