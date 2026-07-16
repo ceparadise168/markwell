@@ -1,8 +1,11 @@
 # Tag-triggered desktop release: build → privacy preflight (hard gate) → draft release.
 #
-# Artifact names are a public contract — the landing site links
-# /releases/latest/download/Markwell-macOS.zip and …/Markwell-Windows.zip.
-# Do not rename them (see packaging/README.md, "Releases").
+# Artifact names are a public contract:
+#   Markwell-macOS.dmg    — macOS primary download (drag-install disk image)
+#   Markwell-Windows.zip  — Windows download
+#   Markwell-macOS.zip    — still published so older /releases/latest/download links keep working
+# The landing site hotlinks these names via /releases/latest/download/.
+# Do not rename these files (see packaging/README.md, "Releases").
 #
 # workflow_dispatch on a branch builds and uploads workflow artifacts for
 # inspection; the draft release itself is only created when the ref is a v* tag.
@@ -58,6 +61,14 @@ jobs:
         if: runner.os == 'macOS'
         run: ditto -c -k --keepParent dist/Markwell.app Markwell-macOS.zip
 
+      # Image the same dist/Markwell.app — after the hard gate, so anything that
+      # failed preflight can never reach a user as a drag-install disk image. The
+      # window layout and the Applications drop-target come from
+      # packaging/dmg/settings.py; -D app=… points that settings file at the build.
+      - name: Package (macOS disk image)
+        if: runner.os == 'macOS'
+        run: dmgbuild -s packaging/dmg/settings.py -D app=dist/Markwell.app "Markwell" Markwell-macOS.dmg
+
       # On Windows the spec's COLLECT step produces the onedir folder
       # dist/Markwell (Markwell.exe inside); zip the folder so it extracts
       # as Markwell/.
@@ -70,11 +81,13 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Markwell-${{ matrix.slug }}
-          path: Markwell-${{ matrix.slug }}.zip
+          # Glob so macOS uploads both the .zip and the .dmg; on Windows it still
+          # matches only the single .zip.
+          path: Markwell-${{ matrix.slug }}.*
           if-no-files-found: error
 
-  # Single job attaches both zips, so two parallel builds can never race to
-  # create duplicate draft releases for the same tag.
+  # Single job attaches every build's artifacts, so two parallel builds can
+  # never race to create duplicate draft releases for the same tag.
   draft-release:
     name: Draft GitHub release
     needs: build
@@ -97,4 +110,4 @@ jobs:
         with:
           draft: true
           generate_release_notes: true
-          files: release-assets/Markwell-*.zip
+          files: release-assets/Markwell-*
