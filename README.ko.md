@@ -23,11 +23,13 @@ CSV, Anki 플래시카드, 인쇄할 수 있는 HTML 서재까지. 모든 것이
 [최신 릴리스](https://github.com/ceparadise168/markwell/releases/latest)에서
 컴퓨터에 맞는 앱을 내려받으세요.
 
-- **macOS** — [`Markwell-macOS.zip`](https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-macOS.zip)
+- **macOS** — [`Markwell-macOS.dmg`](https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-macOS.dmg)
 - **Windows** — [`Markwell-Windows.zip`](https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-Windows.zip)
 
-압축을 풀고 앱을 열면 Markwell이 브라우저에서 열립니다. 모든 동작은 내
-컴퓨터 안에서만 일어납니다.
+**macOS**에서는 디스크 이미지를 열고 **Markwell**을 '응용 프로그램' 폴더로
+드래그한 다음 거기서 여세요. **Windows**에서는 압축을 풀고 앱을 여세요. 어느
+쪽이든 Markwell은 브라우저에서 열리고, 모든 동작은 내 컴퓨터 안에서만
+일어납니다.
 
 <details>
 <summary><strong>처음 열 때 컴퓨터가 머뭇거린다면</strong> — 서명되지 않은 다운로드입니다</summary>
@@ -65,8 +67,8 @@ markwell-gui             # 데스크톱 다운로드와 같은 앱
 설치하지 않습니다. 상주 서비스도, 계정도, 레지스트리 기록도, 네트워크 연결도
 전혀 없습니다.
 
-- **macOS / Windows** — (압축을 푼) **Markwell** 앱을 휴지통으로 옮기기만 하면
-  됩니다. 남는 것은 아무것도 없습니다.
+- **macOS / Windows** — **Markwell** 앱을 휴지통으로 옮기기만 하면 됩니다.
+  남는 것은 아무것도 없습니다.
 - **Python 패키지** — `pipx uninstall markwell`(또는 `pip uninstall markwell`).
 
 서재와 저장 사본은 별도의 폴더(기본값 `~/Markwell`, **설정**에서 확인 가능)에
