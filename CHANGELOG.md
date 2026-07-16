@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-07-17
+
+### Added
+
+- **macOS now ships a drag-install disk image (`Markwell-macOS.dmg`).** Open it
+  and drag Markwell into Applications — no more unzipping an app into your
+  Downloads folder.
+
+### Changed
+
+- **`Markwell-macOS.zip` is still published so existing links keep working.** The
+  `.dmg` is now the recommended macOS download.
+
 ## [0.2.0] - 2026-06-12
 
 ### Changed
@@ -99,4 +112,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   behavior.
 
 [Unreleased]: https://github.com/ceparadise168/markwell/commits/main
+[0.2.1]: https://github.com/ceparadise168/markwell/releases/tag/v0.2.1
 [0.2.0]: https://github.com/ceparadise168/markwell/releases/tag/v0.2.0

@@ -19,6 +19,21 @@ The PyInstaller spec packages `markwell.desktop`, which starts the existing GUI
 server in desktop lifecycle mode. It does not package the raw terminal-only
 server entrypoint.
 
+## Build the DMG
+
+Wrap the built `Markwell.app` in a macOS drag-install disk image:
+
+```bash
+dmgbuild -s packaging/dmg/settings.py -D app=dist/Markwell.app "Markwell" Markwell-macOS.dmg
+```
+
+`dmgbuild` is macOS-only and ships in the `[release]` extra (Install Release
+Tools, above); run it from the repository root. The image mounts to a Finder
+window with `Markwell.app` and an `/Applications` drop target — drag across to
+install. Its backdrop is a committed asset, regenerated with `python
+packaging/dmg/make_background.py` (needs Pillow, a regeneration-time-only tool,
+never a project or release dependency).
+
 ## Bundled Data
 
 The spec includes `markwell/gui/assets/*` so the browser UI loads from the
@@ -61,11 +76,11 @@ Releases are tag-driven and preflight-gated; desktop artifacts land in a
    irreversible — **Eric 手動**.
 
 1. Check that `version` in `pyproject.toml` matches the tag you are about to
-   cut (`0.2.0` → `v0.2.0`), then push the tag:
+   cut (`0.2.1` → `v0.2.1`), then push the tag:
 
    ```bash
-   git tag v0.2.0
-   git push origin v0.2.0
+   git tag v0.2.1
+   git push origin v0.2.1
    ```
 
 2. `.github/workflows/release.yml` builds the desktop app on macOS and
@@ -85,17 +100,21 @@ Releases are tag-driven and preflight-gated; desktop artifacts land in a
 
 The release assets must be named exactly:
 
-- `Markwell-macOS.zip` — the `Markwell.app` bundle, zipped with `ditto` so
-  symlinks and execute bits survive;
+- `Markwell-macOS.dmg` — the macOS **primary** download: a drag-install disk
+  image wrapping the same `Markwell.app`;
+- `Markwell-macOS.zip` — that same `Markwell.app` bundle, zipped with `ditto` so
+  symlinks and execute bits survive; still published so existing download links
+  keep working;
 - `Markwell-Windows.zip` — the onedir `Markwell/` folder (`Markwell.exe`
   inside).
 
-The landing site downloads them via
-`https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-macOS.zip`
-(and `…/Markwell-Windows.zip`). Renaming an asset silently breaks those links.
+The DMG is the recommended macOS install; the zip stays for readers (and links)
+that fetch the bundle directly. The landing site downloads every asset through
+its `https://github.com/ceparadise168/markwell/releases/latest/download/<name>`
+hotlink. Renaming an asset silently breaks those links.
 
-Note: GitHub's `macos-latest` runners are Apple Silicon, so the macOS zip is an
-arm64 build; Intel Macs are not covered by this artifact.
+Note: GitHub's `macos-latest` runners are Apple Silicon, so the macOS artifacts
+are arm64 builds; Intel Macs are not covered.
 
 ### One-time PyPI setup — Trusted Publisher (Eric 手動, one-time)
 
@@ -117,8 +136,11 @@ register a **pending** publisher:
 
 ### Unsigned artifacts (decision 2026-06-11)
 
-The desktop zips are **unsigned** for now; signing/notarization is revisited
-when the project has traction. First-launch instructions for readers:
+The desktop artifacts are **unsigned** for now; signing/notarization is
+revisited when the project has traction. The DMG changes how a reader copies the
+app in, not its trust — the first-launch Gatekeeper steps below are the same
+whether they install from the disk image or the zip. First-launch instructions
+for readers:
 
 - **macOS**: right-click `Markwell.app` → **Open** → Open. On newer macOS
   (Sequoia and later) the right-click override is gone: launch once, then

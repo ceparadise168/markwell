@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "markwell"
-version = "0.2.0"
+version = "0.2.1"
 description = "Markwell — back up and export your Kobo highlights and notes to Markdown, JSON, CSV, Anki TSV, and HTML."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -26,7 +26,7 @@ Issues = "https://github.com/ceparadise168/markwell/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
-release = ["pyinstaller>=6,<7"]
+release = ["pyinstaller>=6,<7", "dmgbuild>=1.6,<2; sys_platform == 'darwin'"]
 
 [project.scripts]
 markwell = "markwell.cli:main"
