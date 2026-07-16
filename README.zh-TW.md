@@ -22,10 +22,12 @@
 到[最新版本](https://github.com/ceparadise168/markwell/releases/latest)下載適合
 你電腦的 App：
 
-- **macOS** — [`Markwell-macOS.zip`](https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-macOS.zip)
+- **macOS** — [`Markwell-macOS.dmg`](https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-macOS.dmg)
 - **Windows** — [`Markwell-Windows.zip`](https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-Windows.zip)
 
-解壓縮後打開 App，Markwell 會在你的瀏覽器中開啟，完全在你自己的電腦上運作。
+在 **macOS** 上，打開磁碟映像檔，把 **Markwell** 拖進「應用程式」資料夾，再從
+那裡打開。**Windows** 則是解壓縮後打開 App。不論哪一種，Markwell 都會在你的
+瀏覽器中開啟，完全在你自己的電腦上運作。
 
 <details>
 <summary><strong>第一次打開時電腦猶豫了一下？</strong>——因為下載檔未經簽署</summary>
@@ -59,8 +61,8 @@ markwell-gui             # 與桌面版下載相同的 App
 不喜歡嗎？隨時都能移除——Markwell 不會在背景安裝任何東西：沒有常駐服務、
 不需要帳號、不寫入登錄檔，也從不連線。
 
-- **macOS / Windows** — 把（解壓縮出來的）**Markwell** App 拖到垃圾桶或資源
-  回收筒就好，不會留下任何殘留。
+- **macOS / Windows** — 把 **Markwell** App 拖到垃圾桶或資源回收筒就好，不會
+  留下任何殘留。
 - **Python 套件** — `pipx uninstall markwell`（或 `pip uninstall markwell`）。
 
 你的書櫃與副本存放在另一個資料夾（預設 `~/Markwell`，可在**設定**中看到），

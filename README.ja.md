@@ -24,11 +24,13 @@ JSON・CSV・Anki フラッシュカード・印刷できる HTML ライブラ�
 [最新リリース](https://github.com/ceparadise168/markwell/releases/latest)から、
 お使いのコンピュータ向けのアプリをダウンロードしてください。
 
-- **macOS** — [`Markwell-macOS.zip`](https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-macOS.zip)
+- **macOS** — [`Markwell-macOS.dmg`](https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-macOS.dmg)
 - **Windows** — [`Markwell-Windows.zip`](https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-Windows.zip)
 
-解凍してアプリを開くと、Markwell がブラウザで開きます。動作はすべて、
-あなた自身のコンピュータの中だけです。
+**macOS** では、ディスクイメージを開き、**Markwell** を「アプリケーション」
+フォルダにドラッグして、そこから開きます。**Windows** では、解凍してアプリを
+開きます。どちらの場合も、Markwell はブラウザで開き、動作はすべてあなた自身の
+コンピュータの中だけです。
 
 <details>
 <summary><strong>初回起動でコンピュータが戸惑ったら</strong> — ダウンロードは未署名です</summary>
@@ -66,7 +68,7 @@ markwell-gui             # デスクトップ版と同じアプリ
 インストールしません。常駐サービスも、アカウントも、レジストリへの書き込みも、
 ネットワーク接続も一切ありません。
 
-- **macOS / Windows** — （解凍した）**Markwell** アプリをゴミ箱に移すだけです。
+- **macOS / Windows** — **Markwell** アプリをゴミ箱に移すだけです。
   あとには何も残りません。
 - **Python パッケージ** — `pipx uninstall markwell`（または `pip uninstall markwell`）。
 

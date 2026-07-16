@@ -23,11 +23,13 @@ dependencies (Python standard library only).
 Download the app for your computer from the
 [latest release](https://github.com/ceparadise168/markwell/releases/latest):
 
-- **macOS** — [`Markwell-macOS.zip`](https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-macOS.zip)
+- **macOS** — [`Markwell-macOS.dmg`](https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-macOS.dmg)
 - **Windows** — [`Markwell-Windows.zip`](https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-Windows.zip)
 
-Unzip it and open the app: Markwell opens in your web browser, running
-entirely on your own computer.
+On **macOS**, open the disk image and drag **Markwell** into your
+Applications folder, then open it from there. On **Windows**, unzip the
+download and open the app. Either way, Markwell opens in your web browser,
+running entirely on your own computer.
 
 <details>
 <summary><strong>If your computer hesitates at first launch</strong> — the download is unsigned</summary>
@@ -64,8 +66,8 @@ Don't like it? Remove it any time — Markwell installs nothing in the
 background: no service, no account, no registry entries, and never a network
 connection.
 
-- **macOS / Windows** — move **Markwell** (the app you unzipped) to the Trash
-  or Recycle Bin. Nothing is left behind.
+- **macOS / Windows** — move the **Markwell** app to the Trash or Recycle Bin.
+  Nothing is left behind.
 - **Python package** — `pipx uninstall markwell` (or `pip uninstall markwell`).
 
 Your library and snapshots live in a separate folder (`~/Markwell` by default,
