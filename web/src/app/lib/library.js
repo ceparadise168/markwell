@@ -1,0 +1,277 @@
+/* Markwell web — the library: every book and highlight a reader has brought in.
+
+   One plain object, saved whole (store.js) and exported whole (JSON backup):
+
+     { version: 1,
+       books: [{ id, title, author, sources: ["kindle"], added,
+                 highlights: [{ id, text, note, date, ts, loc, locEnd, page,
+                                chapter, chapterIndex, color, source, fav, limited }] }],
+       vocab: [{ id, word, stem, lang, usage, book, author, date, ts, mastered }] }
+
+   Ids are derived from content, not from position, so importing the same file
+   again — next month, with forty new highlights at the end — adds exactly the
+   forty new ones and keeps every favourite the reader has marked since. */
+
+import { hash, matchKey, clean, today } from "./util.js";
+
+export const LIBRARY_VERSION = 1;
+
+export function emptyLibrary() {
+  return { version: LIBRARY_VERSION, books: [], vocab: [] };
+}
+
+export function bookId(title, author) {
+  return "b" + hash(matchKey(title) + "|" + matchKey(author));
+}
+
+export function highlightId(bId, h) {
+  // A note with no passage is identified by the note itself.
+  return "h" + hash(bId + "|" + matchKey(h.text || ("note:" + h.note)));
+}
+
+export function vocabId(v) {
+  return "v" + hash(matchKey(v.stem || v.word) + "|" + matchKey(v.usage) + "|" + matchKey(v.book));
+}
+
+function orderHighlights(list) {
+  // Reading order: chapter (when the source knows it), then position, then time.
+  list.sort((a, b) =>
+    (a.chapterIndex || 0) - (b.chapterIndex || 0) ||
+    (a.loc ?? Infinity) - (b.loc ?? Infinity) ||
+    (a.ts || 0) - (b.ts || 0));
+}
+
+/**
+ * Merge freshly imported books into the library, in place.
+ * @returns {{newBooks: number, newHighlights: number, updated: number, total: number}}
+ */
+export function mergeBooks(library, books, source) {
+  const index = new Map(library.books.map((b) => [b.id, b]));
+  const report = { newBooks: 0, newHighlights: 0, updated: 0, total: 0 };
+  for (const incoming of books) {
+    const title = clean(incoming.title) || "—";
+    const author = clean(incoming.author);
+    const id = bookId(title, author);
+    let book = index.get(id);
+    if (!book) {
+      book = { id, title, author, sources: [], added: today(), highlights: [] };
+      library.books.push(book);
+      index.set(id, book);
+      report.newBooks++;
+    }
+    const known = new Map(book.highlights.map((h) => [h.id, h]));
+    for (const h of incoming.highlights) {
+      const src = h.source || source;
+      if (src && !book.sources.includes(src)) book.sources.push(src);
+      const hid = highlightId(id, h);
+      report.total++;
+      const prior = known.get(hid);
+      if (prior) {
+        // The same passage again: fill gaps, never overwrite what is there —
+        // above all not a favourite or a note the reader added here.
+        let changed = false;
+        for (const k of ["note", "date", "page", "chapter", "color"]) {
+          if (!prior[k] && h[k]) { prior[k] = h[k]; changed = true; }
+        }
+        if (!prior.ts && h.ts) { prior.ts = h.ts; changed = true; }
+        if (prior.loc == null && h.loc != null) { prior.loc = h.loc; prior.locEnd = h.locEnd; changed = true; }
+        if (h.fav && !prior.fav) { prior.fav = true; changed = true; }
+        if (changed) report.updated++;
+        continue;
+      }
+      const item = {
+        id: hid, text: h.text || "", note: h.note || "", date: h.date || "", ts: h.ts || 0,
+        loc: h.loc ?? null, locEnd: h.locEnd ?? h.loc ?? null, page: h.page || "",
+        chapter: h.chapter || "", chapterIndex: h.chapterIndex || 0, color: h.color || "",
+        source: src || "", fav: !!h.fav, limited: !!h.limited,
+      };
+      book.highlights.push(item);
+      known.set(hid, item);
+      report.newHighlights++;
+    }
+    orderHighlights(book.highlights);
+  }
+  library.books = library.books.filter((b) => b.highlights.length);
+  return report;
+}
+
+/** Merge Vocabulary Builder words; returns how many were new. */
+export function mergeVocab(library, vocab) {
+  if (!library.vocab) library.vocab = [];
+  const known = new Set(library.vocab.map((v) => v.id));
+  let added = 0;
+  for (const v of vocab) {
+    const id = v.id || vocabId(v);
+    if (known.has(id)) continue;
+    known.add(id);
+    library.vocab.push({ ...v, id });
+    added++;
+  }
+  library.vocab.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  return added;
+}
+
+/** Add one hand-typed quote. Returns the stored highlight. */
+export function addManualQuote(library, { title, author, text, note, page }) {
+  const report = mergeBooks(library, [{
+    title: clean(title) || "—", author: clean(author),
+    highlights: [{
+      text: clean(text), note: (note || "").trim(), date: today(), ts: Date.now(),
+      loc: null, locEnd: null, page: clean(page), chapter: "", color: "", limited: false,
+    }],
+  }], "manual");
+  return report;
+}
+
+/* ---------- reading the library ---------- */
+
+/** Highlights that carry something to read (not the clipping-limit stubs). */
+export function readable(book) {
+  return book.highlights.filter((h) => !h.limited && (h.text || h.note));
+}
+
+export function totals(library) {
+  let highlights = 0, notes = 0, favs = 0, limited = 0;
+  for (const b of library.books) {
+    for (const h of b.highlights) {
+      if (h.limited) { limited++; continue; }
+      if (h.text) highlights++;
+      if (h.note) notes++;
+      if (h.fav) favs++;
+    }
+  }
+  return { books: library.books.length, highlights, notes, favs, limited, vocab: (library.vocab || []).length };
+}
+
+/** Every readable highlight with its book attached — the flat list that
+    search, review and export work from. */
+export function flatten(library, filter) {
+  const out = [];
+  for (const b of library.books) {
+    for (const h of b.highlights) {
+      if (h.limited) continue;
+      if (filter && !filter(h, b)) continue;
+      out.push({ h, book: b });
+    }
+  }
+  return out;
+}
+
+/** Latest activity in a book, for "recently highlighted" ordering. */
+export function lastTouched(book) {
+  let ts = 0;
+  for (const h of book.highlights) if (h.ts > ts) ts = h.ts;
+  return ts;
+}
+
+export function yearRange(book) {
+  const years = book.highlights.map((h) => (h.date || "").slice(0, 4)).filter(Boolean).sort();
+  if (!years.length) return "";
+  return years[0] === years[years.length - 1] ? years[0] : `${years[0]}–${years[years.length - 1]}`;
+}
+
+/* Search folds case, accents and width, so "cafe" finds "café" and a
+   half-width query finds full-width text. Every word must appear (in any
+   order) in the passage, the note, the title or the author. */
+export function foldForSearch(s) {
+  return String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+export function search(library, query, { limit = 200 } = {}) {
+  const words = foldForSearch(query).split(/\s+/).filter(Boolean);
+  if (!words.length) return { hits: [], total: 0 };
+  const hits = [];
+  let total = 0;
+  for (const b of library.books) {
+    const head = foldForSearch(b.title + " " + b.author);
+    for (const h of b.highlights) {
+      if (h.limited) continue;
+      const body = foldForSearch(h.text + " " + h.note);
+      if (words.every((w) => body.includes(w) || head.includes(w))) {
+        // a match on title/author alone lists the whole book; keep those
+        // behind matches inside the words of the passage itself
+        const inBody = words.some((w) => body.includes(w));
+        total++;
+        if (hits.length < limit) hits.push({ h, book: b, inBody });
+      }
+    }
+  }
+  hits.sort((a, b) => Number(b.inBody) - Number(a.inBody));
+  return { hits, total };
+}
+
+/* ---------- a line for today ---------- */
+
+/** A small seeded PRNG (mulberry32) so "today's line" is the same all day,
+    on every visit, without storing anything. */
+function seeded(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Lines worth meeting again: real passages, neither fragments nor pages. */
+export function reviewPool(library, bookIdFilter) {
+  return flatten(library, (h, b) => {
+    if (bookIdFilter && b.id !== bookIdFilter) return false;
+    const n = Array.from(h.text).length;
+    return n >= 12 && n <= 600;
+  });
+}
+
+/** The day's picks: deterministic for a given date and library. */
+export function dailyPicks(library, dateStr, count = 1, bookIdFilter) {
+  const pool = reviewPool(library, bookIdFilter);
+  if (!pool.length) return [];
+  const rand = seeded(parseInt(hash(dateStr + "|" + pool.length), 36) % 4294967296);
+  const picks = [], used = new Set();
+  while (picks.length < Math.min(count, pool.length)) {
+    const i = Math.floor(rand() * pool.length);
+    if (used.has(i)) continue;
+    used.add(i);
+    picks.push(pool[i]);
+  }
+  return picks;
+}
+
+/** A line highlighted on this calendar day in an earlier year, if any —
+    "three years ago today you marked this". */
+export function onThisDay(library, dateStr) {
+  const md = dateStr.slice(5), year = Number(dateStr.slice(0, 4));
+  const found = flatten(library, (h) => h.text && h.date && h.date.slice(5) === md && Number(h.date.slice(0, 4)) < year);
+  found.sort((a, b) => a.h.date.localeCompare(b.h.date));
+  return found.map((f) => ({ ...f, yearsAgo: year - Number(f.h.date.slice(0, 4)) }));
+}
+
+/* ---------- your reading, in numbers ---------- */
+
+export function stats(library, year) {
+  const perYear = new Map(), perMonth = new Array(12).fill(0), perBook = [];
+  let first = "", last = "", total = 0, longest = null;
+  for (const b of library.books) {
+    let n = 0;
+    for (const h of b.highlights) {
+      if (h.limited || !h.text) continue;
+      const y = (h.date || "").slice(0, 4);
+      if (y) perYear.set(y, (perYear.get(y) || 0) + 1);
+      if (year && y !== String(year)) continue;
+      n++; total++;
+      if (h.date) {
+        if (!first || h.date < first) first = h.date;
+        if (!last || h.date > last) last = h.date;
+        perMonth[Number(h.date.slice(5, 7)) - 1]++;
+      }
+      if (!longest || h.text.length > longest.h.text.length) longest = { h, book: b };
+    }
+    if (n) perBook.push({ book: b, count: n });
+  }
+  perBook.sort((a, b) => b.count - a.count);
+  const years = Array.from(perYear.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+  let busiest = -1;
+  perMonth.forEach((n, i) => { if (n > 0 && (busiest < 0 || n > perMonth[busiest])) busiest = i; });
+  return { total, books: perBook.length, perBook, years, perMonth, busiestMonth: busiest, first, last, longest };
+}
