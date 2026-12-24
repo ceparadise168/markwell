@@ -107,7 +107,7 @@ tbody tr:last-child > * { border-bottom: 0; }
 @media (max-width: 560px) { .toc ol { columns: 1; } }
 
 .cta-box { margin: 0 0 30px; padding: 22px 22px 14px; background: var(--surface-2); border: 1px solid var(--line); border-radius: calc(var(--r) + 4px); }
-.cta-title { font-size: 1.25rem; margin: 0 0 4px; }
+.cta-box .cta-title { font-size: 1.25rem; margin: 0 0 4px; }
 .cta-box > p { color: var(--ink-soft); margin: 0 0 14px; }
 .cta-box .privacy-note { margin: 0 0 8px; }
 .dropzone-compact { padding: 22px 16px; }

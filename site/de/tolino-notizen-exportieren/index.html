@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tolino-Notizen exportieren: Markierungen aus notes.txt lesen und nutzen</title>
+<meta name="description" content="So bekommst du Markierungen und Notizen vom tolino: die Datei notes.txt per USB kopieren und mit einem kostenlosen Werkzeug lesen, durchsuchen und nach Obsidian, Notion oder Anki exportieren.">
+<link rel="canonical" href="https://markwell.page/de/tolino-notizen-exportieren/">
+<link rel="alternate" hreflang="de" href="https://markwell.page/de/tolino-notizen-exportieren/">
+<link rel="alternate" hreflang="x-default" href="https://markwell.page/de/tolino-notizen-exportieren/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Markwell">
+<meta property="og:title" content="tolino-Notizen exportieren: Markierungen aus notes.txt lesen und nutzen">
+<meta property="og:description" content="So bekommst du Markierungen und Notizen vom tolino: die Datei notes.txt per USB kopieren und mit einem kostenlosen Werkzeug lesen, durchsuchen und nach Obsidian, Notion oder Anki exportieren.">
+<meta property="og:url" content="https://markwell.page/de/tolino-notizen-exportieren/">
+<meta property="og:image" content="https://markwell.page/img/og/de.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"tolino-Markierungen und Notizen exportieren","description":"So bekommst du Markierungen und Notizen vom tolino: die Datei notes.txt per USB kopieren und mit einem kostenlosen Werkzeug lesen, durchsuchen und nach Obsidian, Notion oder Anki exportieren.","inLanguage":"de","mainEntityOfPage":"https://markwell.page/de/tolino-notizen-exportieren/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"publisher":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"image":"https://markwell.page/img/og/de.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/de/"},{"@type":"ListItem","position":2,"name":"tolino-Notizen exportieren","item":"https://markwell.page/de/tolino-notizen-exportieren/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wo finde ich notes.txt auf dem tolino?","acceptedAnswer":{"@type":"Answer","text":"Im obersten Ordner des tolino-Laufwerks, also dort, wo auch der Ordner mit deinen Büchern liegt. Die Datei entsteht mit deiner ersten Markierung oder Notiz."}},{"@type":"Question","name":"Sind selbst aufgespielte Bücher dabei?","acceptedAnswer":{"@type":"Answer","text":"Ja. Der tolino schreibt Markierungen aus allen Büchern in dieselbe Datei, egal, ob du sie bei Thalia, Hugendubel oder Weltbild gekauft oder selbst aufgespielt hast."}},{"@type":"Question","name":"Was ist mit den tolino-Apps?","acceptedAnswer":{"@type":"Answer","text":"Die Apps für Handy und Tablet legen keine notes.txt an, und soweit wir wissen, bieten sie keinen Export der Markierungen als Datei. Stellen, die dir wichtig sind, kannst du in Markwell von Hand eintragen."}},{"@type":"Question","name":"Verändert Markwell etwas auf meinem tolino?","acceptedAnswer":{"@type":"Answer","text":"Nein. Markwell liest nur die Kopie der Datei, die du hineinziehst, und schreibt nie auf das Gerät."}},{"@type":"Question","name":"Wird meine Datei irgendwohin hochgeladen?","acceptedAnswer":{"@type":"Answer","text":"Nein. Die Datei wird in deinem Browser gelesen. An einen Server geht nichts, und es gibt kein Konto."}}]}</script>
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/de/" aria-label="Markwell"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+    <nav class="site-nav" aria-label="Website">
+      <a href="/de/kindle-markierungen-exportieren/">Kindle</a><a href="/de/tolino-notizen-exportieren/" aria-current="page">tolino</a><a href="/de/kobo-markierungen-exportieren/">Kobo</a><a href="/de/zitat-bild-erstellen/">Zitatkarten</a><a href="/de/zettelkasten-lesenotizen/">Lesenotizen</a>
+    </nav>
+    <a class="btn btn-primary btn-small site-cta" href="/app/?lang=de" data-app-link data-returning="Meine Bibliothek öffnen">App öffnen</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <p class="crumbs"><a href="/de/">Markwell</a><span aria-hidden="true"> › </span><span>tolino-Notizen exportieren</span></p>
+    <h1>tolino-Markierungen und Notizen exportieren</h1>
+    <p class="lede">Der tolino schreibt jede Markierung und jede Notiz in eine schlichte Textdatei. Sie liegt offen auf dem Gerät, nur sagt einem das keiner. So kommst du an sie heran, und das lässt sich daraus machen.</p>
+    <p class="byline">Aktualisiert <time datetime="2026-12-24">24. Dezember 2026</time> · 2 Min. Lesezeit</p>
+    
+    
+    <nav class="toc" aria-label="Auf dieser Seite"><h2>Auf dieser Seite</h2><ol><li><a href="#kurzfassung">Kurzfassung</a></li><li><a href="#schritt-fur-schritt">Schritt für Schritt</a></li><li><a href="#was-in-notes-txt-steht">Was in notes.txt steht</a></li><li><a href="#neuere-tolinos-ab-2024">Neuere tolinos (ab 2024)</a></li><li><a href="#onleihe-und-geliehene-bucher">Onleihe und geliehene Bücher</a></li><li><a href="#wohin-damit">Wohin damit?</a></li></ol></nav>
+    <div class="prose">
+<section class="cta-box" aria-label="Hast du die Datei schon?">
+  <h2 class="cta-title">Hast du die Datei schon?</h2>
+  <p>Zieh sie hierher und sieh in wenigen Sekunden jede Markierung.</p>
+  <div class="dropzone dropzone-compact" data-dropzone data-app="/app/?lang=de">
+  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
+  <p class="dropzone-title">Datei mit deinen Markierungen hier ablegen</p>
+  <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
+  <div class="btn-row dropzone-actions">
+    <button class="btn btn-primary btn-large" type="button" data-pick>Datei auswählen</button>
+    <a class="btn btn-large" href="/app/?lang=de&amp;sample=1">Beispielbibliothek ansehen</a>
+  </div>
+  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
+  <noscript><p><a href="/app/?lang=de">App öffnen</a></p></noscript>
+</div>
+<p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Wird in deinem Browser gelesen. Kein Upload. Kein Konto.</span></p>
+</section>
+<h2 id="kurzfassung">Kurzfassung</h2>
+<ul><li>Der tolino führt die Datei <code>notes.txt</code> im obersten Ordner seines Speichers.</li><li>Darin stehen deine Markierungen und Notizen, aus gekauften Büchern ebenso wie aus selbst aufgespielten.</li><li>Kopiere sie per USB auf den Computer und zieh sie in <a href="/app/?lang=de">Markwell</a>. Dort siehst du alles nach Büchern geordnet, durchsuchbar und exportierbar.</li></ul>
+<h2 id="schritt-fur-schritt">Schritt für Schritt</h2>
+<ol class="steps"><li>Verbinde den tolino per USB-Kabel mit dem Computer. Fragt das Gerät nach, bestätige die Verbindung.</li><li>Öffne das Laufwerk des tolino im Explorer oder im Finder.</li><li>Im obersten Ordner liegt <code>notes.txt</code>. Kopiere die Datei auf den Computer. Kopieren, nicht verschieben: Der tolino schreibt weiter hinein.</li><li>Zieh die Kopie in <a href="/app/?lang=de">Markwell</a>.</li></ol>
+<h2 id="was-in-notes-txt-steht">Was in notes.txt steht</h2>
+<p>Für jede Markierung legt der tolino einen Eintrag an: das Buch, die Seite, die markierte Stelle, deine Notiz und das Datum. Lesbar ist das, aber es ist eine einzige lange Liste in der Reihenfolge, in der du markiert hast, quer durch alle Bücher.</p>
+<p>Markwell macht daraus:</p>
+<ul><li><strong>Eine Bibliothek nach Büchern.</strong> Jedes Buch bekommt seine eigene Seite.</li><li><strong>Notizen bei ihrer Stelle.</strong> Deine Anmerkung steht direkt unter dem Satz, zu dem sie gehört.</li><li><strong>Keine Dubletten.</strong> Ziehst du später eine neuere <code>notes.txt</code> hinein, kommt nur Neues dazu; deine Favoriten bleiben.</li><li><strong>Eine Suche über alles.</strong> Jede Stelle, jede Notiz, jeder Titel.</li></ul>
+
+<h2 id="neuere-tolinos-ab-2024">Neuere tolinos (ab 2024)</h2>
+<p>Die 2024 erschienene Generation (tolino shine, shine color und vision color) wird von Kobo gebaut und läuft mit neuer Software. Ob diese Geräte <code>notes.txt</code> noch auf dieselbe Weise führen, konnten wir bisher nicht an einem eigenen Gerät prüfen. Deshalb ehrlich:</p>
+<ul><li>Liegt auf deinem Gerät eine <code>notes.txt</code>, funktioniert alles wie oben beschrieben.</li><li>Findest du keine, lohnt ein Versuch mit dem <a href="/de/kobo-markierungen-exportieren/">Kobo-Weg</a>: Blende versteckte Dateien ein und sieh nach, ob es einen Ordner <code>.kobo</code> mit der Datei <code>KoboReader.sqlite</code> gibt. Markwell liest sie nur und verändert nichts.</li><li>Klappt beides nicht, <a href="https://github.com/ceparadise168/markwell/issues" target="_blank" rel="noopener">schreib uns kurz</a>, welches Modell du hast. Dann wissen wir, was fehlt.</li></ul>
+<h2 id="onleihe-und-geliehene-bucher">Onleihe und geliehene Bücher</h2>
+<p>Auch in Büchern aus der Onleihe kannst du auf dem tolino markieren. Zieh die <code>notes.txt</code> am besten in Markwell, solange die Ausleihe läuft: In deiner Markwell-Bibliothek bleiben die Stellen erhalten, auch wenn das Buch längst zurückgegeben ist.</p>
+<h2 id="wohin-damit">Wohin damit?</h2>
+<ul><li><a href="/de/kindle-markierungen-in-obsidian/">Obsidian</a>: eine Markdown-Notiz pro Buch, der Rohstoff für den Zettelkasten.</li><li><a href="/de/kindle-markierungen-in-notion/">Notion</a>: eine Datenbank mit einer Zeile pro Markierung.</li><li><a href="/de/kindle-markierungen-in-anki/">Anki</a>: Karteikarten für die Stellen, die bleiben sollen.</li><li><a href="/de/zitat-bild-erstellen/">Zitatkarten</a>: ein Bild für die Sätze, die du teilen willst.</li></ul>
+<p>Und wenn du wissen willst, wie aus Markierungen Notizen werden, mit denen sich arbeiten lässt: <a href="/de/zettelkasten-lesenotizen/">Lesenotizen, die bleiben</a>.</p>
+    </div>
+    <section class="faq"><h2 id="faq">Häufige Fragen</h2>
+<details><summary>Wo finde ich notes.txt auf dem tolino?</summary><div class="faq-a"><p>Im obersten Ordner des tolino-Laufwerks, also dort, wo auch der Ordner mit deinen Büchern liegt. Die Datei entsteht mit deiner ersten Markierung oder Notiz.</p></div></details>
+<details><summary>Sind selbst aufgespielte Bücher dabei?</summary><div class="faq-a"><p>Ja. Der tolino schreibt Markierungen aus allen Büchern in dieselbe Datei, egal, ob du sie bei Thalia, Hugendubel oder Weltbild gekauft oder selbst aufgespielt hast.</p></div></details>
+<details><summary>Was ist mit den tolino-Apps?</summary><div class="faq-a"><p>Die Apps für Handy und Tablet legen keine <code>notes.txt</code> an, und soweit wir wissen, bieten sie keinen Export der Markierungen als Datei. Stellen, die dir wichtig sind, kannst du in Markwell von Hand eintragen.</p></div></details>
+<details><summary>Verändert Markwell etwas auf meinem tolino?</summary><div class="faq-a"><p>Nein. Markwell liest nur die Kopie der Datei, die du hineinziehst, und schreibt nie auf das Gerät.</p></div></details>
+<details><summary>Wird meine Datei irgendwohin hochgeladen?</summary><div class="faq-a"><p>Nein. Die Datei wird in deinem Browser gelesen. An einen Server geht nichts, und es gibt kein Konto.</p></div></details>
+</section>
+    <div class="share" data-share>
+  <span class="share-label">Diese Seite teilen</span>
+  <button class="chip" type="button" data-share-native data-title="tolino-Notizen exportieren: Markierungen aus notes.txt lesen und nutzen" hidden>Teilen</button>
+  <a class="chip" href="https://wa.me/?text=tolino-Notizen%20exportieren%3A%20Markierungen%20aus%20notes.txt%20lesen%20und%20nutzen%20https%3A%2F%2Fmarkwell.page%2Fde%2Ftolino-notizen-exportieren%2F" target="_blank" rel="noopener">WhatsApp</a><a class="chip" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmarkwell.page%2Fde%2Ftolino-notizen-exportieren%2F" target="_blank" rel="noopener">Facebook</a><a class="chip" href="https://x.com/intent/post?url=https%3A%2F%2Fmarkwell.page%2Fde%2Ftolino-notizen-exportieren%2F&amp;text=tolino-Notizen%20exportieren%3A%20Markierungen%20aus%20notes.txt%20lesen%20und%20nutzen" target="_blank" rel="noopener">X</a><a class="chip" href="mailto:?subject=tolino-Notizen%20exportieren%3A%20Markierungen%20aus%20notes.txt%20lesen%20und%20nutzen&amp;body=https%3A%2F%2Fmarkwell.page%2Fde%2Ftolino-notizen-exportieren%2F">E-Mail</a>
+  <button class="chip" type="button" data-copy-link data-done="Link kopiert">Link kopieren</button>
+</div>
+    
+    <aside class="madeby">
+  <p class="madeby-kicker">Wer Markwell macht</p>
+  <p class="madeby-body">Markwell ist ein Projekt von WiseMeld Technologies. WiseMeld untersucht, wie Arbeit tatsächlich abläuft, und macht aus diesem Verständnis präzise Werkzeuge mit klarem Zweck.</p>
+  <p><a class="btn btn-small" href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=article_end&utm_content=de" target="_blank" rel="noopener">WiseMeld besuchen →</a></p>
+  <p class="madeby-motto" lang="en">Driven by Human. AI in the Loop.</p>
+</aside>
+    <nav class="related" aria-label="Weiterlesen"><h2>Weiterlesen</h2><ul>
+<li><a href="/de/kindle-markierungen-exportieren/"><span class="related-title">Kindle-Markierungen und Notizen exportieren</span><span class="related-desc">Kindle-Markierungen und Notizen exportieren: My Clippings.txt, der E-Mail-Export und die Kindle-App, Schritt für Schritt. Dazu ein kostenloses Werkzeug, das alle drei Dateien liest.</span></a></li>
+<li><a href="/de/kobo-markierungen-exportieren/"><span class="related-title">Kobo-Markierungen und Notizen exportieren</span><span class="related-desc">Markierungen und Notizen vom Kobo exportieren, auch aus selbst aufgespielten Büchern: KoboReader.sqlite, Kobos eigener Export und eine versteckte Option auf dem Gerät.</span></a></li>
+<li><a href="/de/kindle-markierungen-in-obsidian/"><span class="related-title">Kindle-, tolino- und Kobo-Markierungen in Obsidian importieren</span><span class="related-desc">Mach aus Kindle-, tolino- oder Kobo-Markierungen saubere Markdown-Notizen für Obsidian: eine Notiz pro Buch, mit Eigenschaften, Kapiteln und deinen eigenen Notizen. Ohne Plug-in.</span></a></li>
+<li><a href="/de/zettelkasten-lesenotizen/"><span class="related-title">Lesenotizen, die bleiben: vom Exzerpt zum Zettelkasten</span><span class="related-desc">Warum man Gelesenes vergisst und was dagegen hilft: exzerpieren. Von Lichtenbergs Sudelbüchern über Luhmanns Zettelkasten bis zu Kindle- und tolino-Markierungen, in vier Schritten.</span></a></li>
+</ul></nav>
+  </article>
+</main>
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/de/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+      <p class="foot-tagline">Behalte, was du liest.</p>
+      <p class="foot-made">Gemacht von <a href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=footer&utm_content=de" target="_blank" rel="noopener">WiseMeld Technologies</a><br><span class="foot-motto" lang="en">Driven by Human. AI in the Loop.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="Werkzeuge"><h2>Werkzeuge</h2><ul>
+      <li><a href="/app/?lang=de">App für Markierungen</a></li>
+      <li><a href="/de/zitat-bild-erstellen/">Zitatkarten</a></li><li><a href="/de/desktop/">Desktop-App für Kobo</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="Anleitungen"><h2>Anleitungen</h2><ul>
+      <li><a href="/de/kindle-markierungen-exportieren/">Kindle-Markierungen exportieren</a></li><li><a href="/de/tolino-notizen-exportieren/">tolino-Notizen exportieren</a></li><li><a href="/de/kobo-markierungen-exportieren/">Kobo-Markierungen exportieren</a></li>
+      <li><a href="/de/kindle-markierungen-in-notion/">Notion</a></li><li><a href="/de/kindle-markierungen-in-obsidian/">Obsidian</a></li><li><a href="/de/kindle-markierungen-in-anki/">Anki</a></li>
+      <li><a href="/de/readwise-alternative/">Readwise-Alternative</a></li><li><a href="/de/zettelkasten-lesenotizen/">Lesenotizen</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="Über Markwell"><h2>Über Markwell</h2><ul>
+      <li><a href="/de/ueber-uns/">Impressum &amp; Über uns</a></li><li><a href="/de/datenschutz/">Datenschutz</a></li>
+      <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">Quellcode</a></li>
+      <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">Einen Kaffee spendieren</a></li>
+      
+    </ul></nav>
+  </div>
+  <nav class="foot-langs" aria-label="Sprachen"><ul><li><a href="/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><a href="/ja/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li><li><span aria-current="true" lang="de">Deutsch</span></li></ul></nav>
+  <p class="foot-legal">© 2026 WiseMeld Technologies · Die App ist kostenlos und Open Source (MIT).</p>
+</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="lang-hint" class="lang-hint" hidden></div>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markwell: Kindle-, tolino- und Kobo-Markierungen endlich nutzen</title>
+<meta name="description" content="Markierungsdatei von Kindle, tolino oder Kobo ablegen und in Sekunden jede markierte Stelle sehen: durchsuchen, wiederlesen, teilen, nach Obsidian, Notion und Anki exportieren. Kostenlos.">
+<link rel="canonical" href="https://markwell.page/de/">
+<link rel="alternate" hreflang="en" href="https://markwell.page/">
+<link rel="alternate" hreflang="zh-TW" href="https://markwell.page/zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://markwell.page/ja/">
+<link rel="alternate" hreflang="ko" href="https://markwell.page/ko/">
+<link rel="alternate" hreflang="de" href="https://markwell.page/de/">
+<link rel="alternate" hreflang="x-default" href="https://markwell.page/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Markwell">
+<meta property="og:title" content="Markwell: Kindle-, tolino- und Kobo-Markierungen endlich nutzen">
+<meta property="og:description" content="Markierungsdatei von Kindle, tolino oder Kobo ablegen und in Sekunden jede markierte Stelle sehen: durchsuchen, wiederlesen, teilen, nach Obsidian, Notion und Anki exportieren. Kostenlos.">
+<meta property="og:url" content="https://markwell.page/de/">
+<meta property="og:image" content="https://markwell.page/img/og/de.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Markwell","url":"https://markwell.page/de/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"de","description":"Markierungsdatei von Kindle, tolino oder Kobo ablegen und in Sekunden jede markierte Stelle sehen: durchsuchen, wiederlesen, teilen, nach Obsidian, Notion und Anki exportieren. Kostenlos.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ist Markwell kostenlos?","acceptedAnswer":{"@type":"Answer","text":"Ja. Die App ist kostenlos und Open Source, ohne Konto und ohne Bezahlversion. Auf den Anleitungsseiten dieser Website kann Werbung stehen, um den Betrieb zu bezahlen; in der App selbst nie."}},{"@type":"Question","name":"Wo werden meine Markierungen gespeichert?","acceptedAnswer":{"@type":"Answer","text":"Im Speicher deines Browsers, auf deinem Gerät. An einen Server geht nichts. Weil Browser Websitedaten löschen können, erinnert Markwell dich daran, eine Backup-Datei herunterzuladen. Die kannst du hier oder in jedem anderen Browser wiederherstellen."}},{"@type":"Question","name":"Mit welchen Geräten funktioniert es?","acceptedAnswer":{"@type":"Answer","text":"Mit Kindle-E-Readern und den Kindle-Apps, mit tolino- und mit Kobo-E-Readern. Außerdem liest Markwell CSV-Dateien (auch einen Readwise-Export), und du kannst Zitate von Hand eintragen."}},{"@type":"Question","name":"Sind auch Bücher dabei, die ich nicht im Shop des Geräts gekauft habe?","acceptedAnswer":{"@type":"Answer","text":"Ja. My Clippings.txt , notes.txt und KoboReader.sqlite enthalten die Markierungen aus allen Büchern auf dem Gerät, auch aus EPUBs und Dokumenten, die du selbst aufgespielt hast."}},{"@type":"Question","name":"Was ist mit Büchern aus der Onleihe?","acceptedAnswer":{"@type":"Answer","text":"Auch darin kannst du auf dem E-Reader markieren. Zieh die Datei am besten in Markwell, solange die Ausleihe läuft: In deiner Markwell-Bibliothek bleiben die Stellen erhalten, auch wenn das Buch längst zurückgegeben ist."}},{"@type":"Question","name":"Ist es sicher, KoboReader.sqlite auf einer Website abzulegen?","acceptedAnswer":{"@type":"Answer","text":"Die Datei wird im Arbeitsspeicher deines Browsers geöffnet und nur gelesen. Sie wird nie verändert und nie hochgeladen, und das Original auf deinem Kobo bleibt unberührt."}},{"@type":"Question","name":"Geht das auch am Handy?","acceptedAnswer":{"@type":"Answer","text":"Ja. Zitatkarten und das Wiederlesen funktionieren am Handy gut. Zum Importieren muss die Datei mit den Markierungen auf dem Handy liegen; am einfachsten geht das mit der Notizbuch-E-Mail vom Kindle."}}]}</script>
+</head>
+<body class="home">
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/de/" aria-label="Markwell"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+    <nav class="site-nav" aria-label="Website">
+      <a href="/de/kindle-markierungen-exportieren/">Kindle</a><a href="/de/tolino-notizen-exportieren/">tolino</a><a href="/de/kobo-markierungen-exportieren/">Kobo</a><a href="/de/zitat-bild-erstellen/">Zitatkarten</a><a href="/de/zettelkasten-lesenotizen/">Lesenotizen</a>
+    </nav>
+    <a class="btn btn-primary btn-small site-cta" href="/app/?lang=de" data-app-link data-returning="Meine Bibliothek öffnen">App öffnen</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Für alle, die beim Lesen markieren</p>
+      <h1>Alles, was du je markiert hast, an einem Ort</h1>
+      <p class="lede">Zieh die Datei mit den Markierungen von deinem Kindle, tolino oder Kobo hierher. In Sekunden siehst du jede Stelle, die du je markiert hast: zum Durchsuchen, zum Wiederlesen, zum Teilen als Zitatkarte oder zum Export nach Obsidian, Notion und Anki.</p>
+      <div class="dropzone" data-dropzone data-app="/app/?lang=de">
+  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
+  <p class="dropzone-title">Datei mit deinen Markierungen hier ablegen</p>
+  <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
+  <div class="btn-row dropzone-actions">
+    <button class="btn btn-primary btn-large" type="button" data-pick>Datei auswählen</button>
+    <a class="btn btn-large" href="/app/?lang=de&amp;sample=1">Beispielbibliothek ansehen</a>
+  </div>
+  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
+  <noscript><p><a href="/app/?lang=de">App öffnen</a></p></noscript>
+</div>
+<p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Wird in deinem Browser gelesen. Kein Upload. Kein Konto.</span></p>
+    </div>
+    <div class="hero-demo" aria-hidden="true">
+      <div class="demo-today">
+        <p class="eyebrow">Eine Stelle, die du markiert hast</p>
+        <blockquote class="demo-quote">Was du ererbt von deinen Vätern hast, erwirb es, um es zu besitzen.</blockquote>
+        <p class="demo-meta"><strong>Faust. Der Tragödie erster Teil</strong> Johann Wolfgang von Goethe<span>Heute vor 3 Jahren</span></p>
+      </div>
+      <canvas class="demo-card" width="1080" height="1080" data-card="{&quot;theme&quot;:&quot;paper&quot;,&quot;size&quot;:&quot;square&quot;,&quot;face&quot;:&quot;serif&quot;,&quot;align&quot;:&quot;left&quot;,&quot;vertical&quot;:false,&quot;ornament&quot;:&quot;quote&quot;,&quot;watermark&quot;:false,&quot;text&quot;:&quot;Was du ererbt von deinen Vätern hast, erwirb es, um es zu besitzen.&quot;,&quot;title&quot;:&quot;Faust. Der Tragödie erster Teil&quot;,&quot;author&quot;:&quot;Johann Wolfgang von Goethe&quot;,&quot;locale&quot;:&quot;de&quot;}"></canvas>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-in">
+      <h2 class="band-title">Was passiert, wenn du die Datei ablegst</h2>
+      <ul class="features"><li class="feature"><h3>Du siehst alles</h3><p>Die Markierungen aus Jahren und aus allen Büchern, in der Reihenfolge, in der du gelesen hast, deine Notizen gleich daneben. Ein Suchfeld durchsucht jede Stelle, jede Notiz, jeden Titel und jeden Namen.</p></li><li class="feature"><h3>Du begegnest deinen Stellen wieder</h3><p>Jeden Tag gibt dir Markwell eine deiner Markierungen zurück und zeigt, was du an diesem Tag in früheren Jahren markiert hast. Fünf am Tag genügen, damit Gelesenes bleibt.</p></li><li class="feature"><h3>Du teilst die guten</h3><p>Aus jeder Stelle wird eine Zitatkarte: quadratisch, im Hochformat, als Story oder im Querformat, mit ausgeglichenen Zeilen und sauberer Quellenangabe. <a href="/de/zitat-bild-erstellen/">Zitatkarte ausprobieren</a>.</p></li><li class="feature"><h3>Du nimmst sie überallhin mit</h3><p>Export nach <a href="/de/kindle-markierungen-in-obsidian/">Obsidian</a>, <a href="/de/kindle-markierungen-in-notion/">Notion</a>, <a href="/de/kindle-markierungen-in-anki/">Anki</a>, als Markdown, CSV oder für Readwise. Deine Markierungen waren nie dafür gedacht, auf einem Gerät festzusitzen.</p></li></ul>
+    </div>
+  </section>
+
+  <section class="band band-alt">
+    <div class="band-in">
+      <h2 class="band-title">Funktioniert mit dem E-Reader, den du hast</h2>
+      <p class="band-lede">Kein Plug-in, keine Anmeldung bei Amazon, Thalia oder Kobo. Markwell liest die Datei, die dein Gerät ohnehin führt.</p>
+      <ul class="source-cards"><li class="source-card"><h3>Kindle</h3><p><code>My Clippings.txt</code> per USB, das Notizbuch, das dir dein Kindle per E-Mail schickt, oder der Export aus der Kindle-App. In jeder Menüsprache; Dubletten werden zusammengeführt.</p><a class="more-link" href="/de/kindle-markierungen-exportieren/">Kindle-Markierungen exportieren →</a></li><li class="source-card"><h3>tolino</h3><p><code>notes.txt</code> vom Gerät, mit Notizen und Seitenzahlen. Egal, ob dein tolino von Thalia, Hugendubel, Weltbild oder aus der Buchhandlung um die Ecke kommt.</p><a class="more-link" href="/de/tolino-notizen-exportieren/">tolino-Notizen exportieren →</a></li><li class="source-card"><h3>Kobo</h3><p><code>KoboReader.sqlite</code>, sicher im Browser gelesen. Auch die selbst aufgespielten Bücher sind dabei, die Kobos eigener Export auslässt.</p><a class="more-link" href="/de/kobo-markierungen-exportieren/">Kobo-Markierungen exportieren →</a></li><li class="source-card"><h3>Alles andere</h3><p>Eine CSV-Datei aus Readwise oder aus deiner eigenen Tabelle. Oder du tippst eine Stelle aus einem gedruckten Buch von Hand ein.</p></li></ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-in">
+      <h2 class="band-title">Gemacht für die Art, wie du liest</h2>
+      <ul class="features features-4"><li class="feature"><h3>Wenn du liest, um zu behalten</h3><p>Jeden Tag eine Handvoll eigener Stellen, Erinnerungen „an diesem Tag“ und Anki-Karteikarten für das, was wirklich sitzen soll.</p></li><li class="feature"><h3>Wenn du einen Zettelkasten führst</h3><p>Eine saubere Markdown-Notiz pro Buch für Obsidian oder Logseq, oder eine Tabelle für Notion. Mit Kapiteln, Datum und deinen Notizen: der Rohstoff für deine <a href="/de/zettelkasten-lesenotizen/">Lesenotizen</a>.</p></li><li class="feature"><h3>Wenn du Sätze sammelst</h3><p>Favoriten, sofortige Suche und Platz für Zitate, die du aus gedruckten Büchern abtippst. Ein Zitatenschatz, der sich von selbst füllt.</p></li><li class="feature"><h3>Wenn du teilst, was du liest</h3><p>Zitatkarten mit sauberer Quellenangabe, passend für Feed, Story und Folien. Jede Stelle lässt sich mit einem Tipp samt Quelle kopieren.</p></li></ul>
+    </div>
+  </section>
+
+  <section class="band band-alt">
+    <div class="band-in band-narrow">
+      <h2 class="band-title">Was du liest, geht niemanden etwas an</h2>
+      <p>Markwell läuft vollständig in deinem Browser. Die Datei, die du ablegst, wird auf deinem eigenen Gerät gelesen: kein Upload, kein Konto, und die App-Seite lädt keinerlei Code von Dritten, nicht einmal eine Besucherstatistik.</p>
+<p>Das musst du nicht einfach glauben. Die App ist <a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">Open Source</a>, und im Netzwerk-Tab deines Browsers siehst du selbst, dass nichts dein Gerät verlässt. Mehr dazu unter <a href="/de/datenschutz/">Datenschutz</a>.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-in band-narrow">
+      <section class="faq"><h2 id="faq">Häufige Fragen</h2>
+<details><summary>Ist Markwell kostenlos?</summary><div class="faq-a"><p>Ja. Die App ist kostenlos und Open Source, ohne Konto und ohne Bezahlversion. Auf den Anleitungsseiten dieser Website kann Werbung stehen, um den Betrieb zu bezahlen; in der App selbst nie.</p></div></details>
+<details><summary>Wo werden meine Markierungen gespeichert?</summary><div class="faq-a"><p>Im Speicher deines Browsers, auf deinem Gerät. An einen Server geht nichts. Weil Browser Websitedaten löschen können, erinnert Markwell dich daran, eine Backup-Datei herunterzuladen. Die kannst du hier oder in jedem anderen Browser wiederherstellen.</p></div></details>
+<details><summary>Mit welchen Geräten funktioniert es?</summary><div class="faq-a"><p>Mit Kindle-E-Readern und den Kindle-Apps, mit tolino- und mit Kobo-E-Readern. Außerdem liest Markwell CSV-Dateien (auch einen Readwise-Export), und du kannst Zitate von Hand eintragen.</p></div></details>
+<details><summary>Sind auch Bücher dabei, die ich nicht im Shop des Geräts gekauft habe?</summary><div class="faq-a"><p>Ja. <code>My Clippings.txt</code>, <code>notes.txt</code> und <code>KoboReader.sqlite</code> enthalten die Markierungen aus allen Büchern auf dem Gerät, auch aus EPUBs und Dokumenten, die du selbst aufgespielt hast.</p></div></details>
+<details><summary>Was ist mit Büchern aus der Onleihe?</summary><div class="faq-a"><p>Auch darin kannst du auf dem E-Reader markieren. Zieh die Datei am besten in Markwell, solange die Ausleihe läuft: In deiner Markwell-Bibliothek bleiben die Stellen erhalten, auch wenn das Buch längst zurückgegeben ist.</p></div></details>
+<details><summary>Ist es sicher, KoboReader.sqlite auf einer Website abzulegen?</summary><div class="faq-a"><p>Die Datei wird im Arbeitsspeicher deines Browsers geöffnet und nur gelesen. Sie wird nie verändert und nie hochgeladen, und das Original auf deinem Kobo bleibt unberührt.</p></div></details>
+<details><summary>Geht das auch am Handy?</summary><div class="faq-a"><p>Ja. Zitatkarten und das Wiederlesen funktionieren am Handy gut. Zum Importieren muss die Datei mit den Markierungen auf dem Handy liegen; am einfachsten geht das mit der Notizbuch-E-Mail vom Kindle.</p></div></details>
+</section>
+    </div>
+  </section>
+
+  <section class="band closing">
+    <div class="band-in band-narrow">
+      <h2 class="band-title">Probier es mit deinen eigenen Markierungen</h2>
+      <p class="band-lede">Es dauert kürzer, als diesen Satz zweimal zu lesen.</p>
+      <p class="btn-row closing-actions">
+        <a class="btn btn-primary btn-large" href="/app/?lang=de" data-app-link data-returning="Meine Bibliothek öffnen">App öffnen</a>
+        <a class="btn btn-large" href="/app/?lang=de&amp;sample=1">Beispielbibliothek ansehen</a>
+      </p>
+      <p class="muted">Lieber eine Offline-App für regelmäßige Kobo-Backups? Dafür gibt es <a href="/de/desktop/">Markwell für den Desktop</a>.</p>
+      <div class="share" data-share>
+  <span class="share-label">Diese Seite teilen</span>
+  <button class="chip" type="button" data-share-native data-title="Markwell: Kindle-, tolino- und Kobo-Markierungen endlich nutzen" hidden>Teilen</button>
+  <a class="chip" href="https://wa.me/?text=Markwell%3A%20Kindle-%2C%20tolino-%20und%20Kobo-Markierungen%20endlich%20nutzen%20https%3A%2F%2Fmarkwell.page%2Fde%2F" target="_blank" rel="noopener">WhatsApp</a><a class="chip" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmarkwell.page%2Fde%2F" target="_blank" rel="noopener">Facebook</a><a class="chip" href="https://x.com/intent/post?url=https%3A%2F%2Fmarkwell.page%2Fde%2F&amp;text=Markwell%3A%20Kindle-%2C%20tolino-%20und%20Kobo-Markierungen%20endlich%20nutzen" target="_blank" rel="noopener">X</a><a class="chip" href="mailto:?subject=Markwell%3A%20Kindle-%2C%20tolino-%20und%20Kobo-Markierungen%20endlich%20nutzen&amp;body=https%3A%2F%2Fmarkwell.page%2Fde%2F">E-Mail</a>
+  <button class="chip" type="button" data-copy-link data-done="Link kopiert">Link kopieren</button>
+</div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/de/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+      <p class="foot-tagline">Behalte, was du liest.</p>
+      <p class="foot-made">Gemacht von <a href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=footer&utm_content=de" target="_blank" rel="noopener">WiseMeld Technologies</a><br><span class="foot-motto" lang="en">Driven by Human. AI in the Loop.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="Werkzeuge"><h2>Werkzeuge</h2><ul>
+      <li><a href="/app/?lang=de">App für Markierungen</a></li>
+      <li><a href="/de/zitat-bild-erstellen/">Zitatkarten</a></li><li><a href="/de/desktop/">Desktop-App für Kobo</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="Anleitungen"><h2>Anleitungen</h2><ul>
+      <li><a href="/de/kindle-markierungen-exportieren/">Kindle-Markierungen exportieren</a></li><li><a href="/de/tolino-notizen-exportieren/">tolino-Notizen exportieren</a></li><li><a href="/de/kobo-markierungen-exportieren/">Kobo-Markierungen exportieren</a></li>
+      <li><a href="/de/kindle-markierungen-in-notion/">Notion</a></li><li><a href="/de/kindle-markierungen-in-obsidian/">Obsidian</a></li><li><a href="/de/kindle-markierungen-in-anki/">Anki</a></li>
+      <li><a href="/de/readwise-alternative/">Readwise-Alternative</a></li><li><a href="/de/zettelkasten-lesenotizen/">Lesenotizen</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="Über Markwell"><h2>Über Markwell</h2><ul>
+      <li><a href="/de/ueber-uns/">Impressum &amp; Über uns</a></li><li><a href="/de/datenschutz/">Datenschutz</a></li>
+      <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">Quellcode</a></li>
+      <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">Einen Kaffee spendieren</a></li>
+      
+    </ul></nav>
+  </div>
+  <nav class="foot-langs" aria-label="Sprachen"><ul><li><a href="/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><a href="/ja/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li><li><span aria-current="true" lang="de">Deutsch</span></li></ul></nav>
+  <p class="foot-legal">© 2026 WiseMeld Technologies · Die App ist kostenlos und Open Source (MIT).</p>
+</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="lang-hint" class="lang-hint" hidden></div>
+</body>
+</html>

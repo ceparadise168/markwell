@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kindle-Markierungen exportieren: alle Wege, die funktionieren</title>
+<meta name="description" content="Kindle-Markierungen und Notizen exportieren: My Clippings.txt, der E-Mail-Export und die Kindle-App, Schritt für Schritt. Dazu ein kostenloses Werkzeug, das alle drei Dateien liest.">
+<link rel="canonical" href="https://markwell.page/de/kindle-markierungen-exportieren/">
+<link rel="alternate" hreflang="en" href="https://markwell.page/kindle-highlights-export/">
+<link rel="alternate" hreflang="zh-TW" href="https://markwell.page/zh-tw/kindle-highlights-export/">
+<link rel="alternate" hreflang="ja" href="https://markwell.page/ja/kindle-highlights-export/">
+<link rel="alternate" hreflang="ko" href="https://markwell.page/ko/kindle-highlights-export/">
+<link rel="alternate" hreflang="de" href="https://markwell.page/de/kindle-markierungen-exportieren/">
+<link rel="alternate" hreflang="x-default" href="https://markwell.page/kindle-highlights-export/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Markwell">
+<meta property="og:title" content="Kindle-Markierungen exportieren: alle Wege, die funktionieren">
+<meta property="og:description" content="Kindle-Markierungen und Notizen exportieren: My Clippings.txt, der E-Mail-Export und die Kindle-App, Schritt für Schritt. Dazu ein kostenloses Werkzeug, das alle drei Dateien liest.">
+<meta property="og:url" content="https://markwell.page/de/kindle-markierungen-exportieren/">
+<meta property="og:image" content="https://markwell.page/img/og/de.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Kindle-Markierungen und Notizen exportieren","description":"Kindle-Markierungen und Notizen exportieren: My Clippings.txt, der E-Mail-Export und die Kindle-App, Schritt für Schritt. Dazu ein kostenloses Werkzeug, das alle drei Dateien liest.","inLanguage":"de","mainEntityOfPage":"https://markwell.page/de/kindle-markierungen-exportieren/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"publisher":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"image":"https://markwell.page/img/og/de.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/de/"},{"@type":"ListItem","position":2,"name":"Kindle-Markierungen exportieren","item":"https://markwell.page/de/kindle-markierungen-exportieren/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wo liegt My Clippings.txt auf dem Kindle?","acceptedAnswer":{"@type":"Answer","text":"Im Ordner documents auf der obersten Ebene des Kindle-Speichers. Die Datei entsteht mit deiner ersten Markierung. Auf manchen deutsch eingestellten Geräten heißt sie Meine Clippings.txt ."}},{"@type":"Question","name":"Sind auch Bücher dabei, die ich nicht bei Amazon gekauft habe?","acceptedAnswer":{"@type":"Answer","text":"Ja. Die Datei hält die Markierungen aus allem fest, was auf dem Gerät liegt, auch aus EPUBs, PDFs und Dokumenten, die du mit „Send to Kindle“ geschickt hast. Amazons Notizbuch in der Cloud tut das nicht."}},{"@type":"Question","name":"Warum fehlen manche Markierungen oder sind abgeschnitten?","acceptedAnswer":{"@type":"Answer","text":"Das ist das Exportlimit des Verlags. Sobald du mehr von einem Buch markiert hast, als der Verlag zum Export freigibt, schreibt der Kindle nicht mehr den vollen Text in die Datei."}},{"@type":"Question","name":"Kann ich Kindle-Markierungen ohne Computer exportieren?","acceptedAnswer":{"@type":"Answer","text":"Ja. Lass dir das Notizbuch vom Kindle per E-Mail schicken (Weg 2), öffne markwell.page auf dem Handy und wähle die angehängte CSV-Datei aus."}},{"@type":"Question","name":"Bleiben Markierungen aus Kindle-Unlimited-Büchern nach der Rückgabe erhalten?","acceptedAnswer":{"@type":"Answer","text":"In My Clippings.txt ja. Die Datei wird nie gekürzt; die Markierungen stehen also auch dann noch drin, wenn das geliehene Buch zurückgegeben ist."}},{"@type":"Question","name":"Wird meine Datei irgendwohin hochgeladen?","acceptedAnswer":{"@type":"Answer","text":"Nein. Markwell liest die Datei in deinem Browser. An einen Server geht nichts, und es gibt kein Konto."}}]}</script>
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/de/" aria-label="Markwell"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+    <nav class="site-nav" aria-label="Website">
+      <a href="/de/kindle-markierungen-exportieren/" aria-current="page">Kindle</a><a href="/de/tolino-notizen-exportieren/">tolino</a><a href="/de/kobo-markierungen-exportieren/">Kobo</a><a href="/de/zitat-bild-erstellen/">Zitatkarten</a><a href="/de/zettelkasten-lesenotizen/">Lesenotizen</a>
+    </nav>
+    <a class="btn btn-primary btn-small site-cta" href="/app/?lang=de" data-app-link data-returning="Meine Bibliothek öffnen">App öffnen</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <p class="crumbs"><a href="/de/">Markwell</a><span aria-hidden="true"> › </span><span>Kindle-Markierungen exportieren</span></p>
+    <h1>Kindle-Markierungen und Notizen exportieren</h1>
+    <p class="lede">Amazon bietet drei Wege, Markierungen vom Kindle herunterzubekommen, und keiner davon liegt auf der Hand. Hier steht jeder einzeln: was er liefert und wo er zu kurz greift.</p>
+    <p class="byline">Aktualisiert <time datetime="2026-12-24">24. Dezember 2026</time> · 3 Min. Lesezeit</p>
+    
+    
+    <nav class="toc" aria-label="Auf dieser Seite"><h2>Auf dieser Seite</h2><ol><li><a href="#kurzfassung">Kurzfassung</a></li><li><a href="#weg-1-my-clippings-txt-per-usb">Weg 1: My Clippings.txt per USB</a></li><li><a href="#weg-2-der-kindle-schickt-dir-eine-e-mail">Weg 2: Der Kindle schickt dir eine E-Mail</a></li><li><a href="#weg-3-die-kindle-app">Weg 3: Die Kindle-App</a></li><li><a href="#und-lesen-amazon-de-notebook">Und lesen.amazon.de/notebook?</a></li><li><a href="#das-exportlimit-erklart">Das Exportlimit, erklärt</a></li><li><a href="#worter-die-du-nachgeschlagen-hast">Wörter, die du nachgeschlagen hast</a></li><li><a href="#wohin-damit">Wohin damit?</a></li></ol></nav>
+    <div class="prose">
+<section class="cta-box" aria-label="Hast du die Datei schon?">
+  <h2 class="cta-title">Hast du die Datei schon?</h2>
+  <p>Zieh sie hierher und sieh in wenigen Sekunden jede Markierung.</p>
+  <div class="dropzone dropzone-compact" data-dropzone data-app="/app/?lang=de">
+  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
+  <p class="dropzone-title">Datei mit deinen Markierungen hier ablegen</p>
+  <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
+  <div class="btn-row dropzone-actions">
+    <button class="btn btn-primary btn-large" type="button" data-pick>Datei auswählen</button>
+    <a class="btn btn-large" href="/app/?lang=de&amp;sample=1">Beispielbibliothek ansehen</a>
+  </div>
+  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
+  <noscript><p><a href="/app/?lang=de">App öffnen</a></p></noscript>
+</div>
+<p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Wird in deinem Browser gelesen. Kein Upload. Kein Konto.</span></p>
+</section>
+<h2 id="kurzfassung">Kurzfassung</h2>
+<ul><li><strong>Alles, aus jedem Buch:</strong> Kopiere <code>My Clippings.txt</code> per USB vom Kindle. Darin stehen auch Bücher, die du nicht bei Amazon gekauft hast.</li><li><strong>Ohne Kabel:</strong> Lass dir das Notizbuch eines Buches vom Kindle per E-Mail schicken. Immer ein Buch auf einmal.</li><li><strong>Ohne Kindle-Gerät:</strong> Exportiere das Notizbuch aus der Kindle-App auf Handy, Tablet oder Computer.</li></ul>
+<p>Egal, welche Datei am Ende dabei herauskommt: Zieh sie in <a href="/app/?lang=de">Markwell</a>, um sie zu lesen, zu durchsuchen und zu exportieren.</p>
+<h2 id="weg-1-my-clippings-txt-per-usb">Weg 1: My Clippings.txt per USB</h2>
+<p>Jeder Kindle-E-Reader führt eine einfache Textdatei mit allem, was du markierst, notierst oder mit einem Lesezeichen versiehst. Das gilt für jedes Buch, auch für Dokumente, die du selbst aufs Gerät geladen hast.</p>
+<ol class="steps"><li>Verbinde den Kindle per USB-Kabel mit dem Computer. Das Kabel muss Daten übertragen können; reine Ladekabel tun das nicht.</li><li>Öffne den Kindle im Explorer oder im Finder und geh in den Ordner <code>documents</code>.</li><li>Kopiere <code>My Clippings.txt</code> auf den Computer. Kopieren, nicht verschieben: Der Kindle schreibt weiter in diese Datei. Auf manchen deutsch eingestellten Geräten heißt sie <code>Meine Clippings.txt</code>.</li><li>Zieh die Kopie in <a href="/app/?lang=de">Markwell</a>.</li></ol>
+<p class="callout"><strong>Am Mac mit einem neueren Kindle.</strong> Modelle ab 2024 (Kindle, Paperwhite, Colorsoft, Scribe) melden sich als Mediengerät an und erscheinen nicht im Finder. Installiere Amazons kostenlose App „Send to Kindle“ und öffne dort <strong>Tools → USB File Manager</strong>, oder nimm das quelloffene OpenMTP. Unter Windows tauchen sie wie gewohnt im Explorer auf.</p>
+<h3>Was an der Datei hakt und was Markwell daraus macht</h3>
+<ul><li><strong>Sie wächst nur.</strong> Verlängerst du eine Markierung, stehen beide Fassungen drin; löschst du eine, bleibt sie trotzdem stehen. Markwell führt überlappende Fassungen zusammen und behält die neueste.</li><li><strong>Notizen stehen getrennt von ihrer Stelle.</strong> Markwell setzt jede Notiz wieder unter die Zeile, zu der sie gehört.</li><li><strong>Ihr Wortlaut folgt der Menüsprache des Kindle.</strong> Viele Werkzeuge verstehen deshalb nur die englische Form. Markwell liest die deutsche genauso wie alle anderen.</li><li><strong>Verlage begrenzen, wie viel exportiert werden darf.</strong> Ist die Grenze überschritten, schreibt der Kindle einen Platzhalter statt deines Textes. Markwell kennzeichnet solche Einträge, damit du weißt, warum eine Stelle fehlt.</li></ul>
+<h2 id="weg-2-der-kindle-schickt-dir-eine-e-mail">Weg 2: Der Kindle schickt dir eine E-Mail</h2>
+<ol class="steps"><li>Öffne das Buch auf dem Kindle und tippe oben auf den Bildschirm.</li><li>Öffne das Notizbuch des Buches (das Seitensymbol).</li><li>Tippe auf das Teilen-Symbol und bestätige das Senden.</li><li>Amazon schickt eine E-Mail an die Adresse deines Kontos, mit den Notizen als PDF und als CSV-Datei im Anhang.</li><li>Zieh den <code>.csv</code>-Anhang in <a href="/app/?lang=de">Markwell</a>.</li></ol>
+<p>Das braucht weder Kabel noch Computer und ist deshalb der bequeme Weg am Handy. Der Preis: Du wiederholst es für jedes Buch.</p>
+<h2 id="weg-3-die-kindle-app">Weg 3: Die Kindle-App</h2>
+<ol class="steps"><li>Öffne das Buch in der Kindle-App (iPhone, iPad, Android, Mac oder PC) und dann sein Notizbuch.</li><li>Tippe auf das Teilen-Symbol und wähle den Export des Notizbuchs. Fragt die App nach einem Zitierstil, wähle keinen.</li><li>Sende oder sichere die <code>.html</code>-Datei, die dabei entsteht.</li><li>Zieh diese Datei in <a href="/app/?lang=de">Markwell</a>.</li></ol>
+
+<h2 id="und-lesen-amazon-de-notebook">Und lesen.amazon.de/notebook?</h2>
+<p>Amazons Notizbuch im Web zeigt die Markierungen aus Büchern, die du bei Amazon gekauft hast. Einen Knopf zum Exportieren gibt es dort nicht, und selbst geladene Dokumente fehlen. Das ist praktisch, um zu prüfen, ob die Synchronisierung läuft. Um die Markierungen herauszubekommen, nimm einen der drei Wege oben.</p>
+<h2 id="das-exportlimit-erklart">Das Exportlimit, erklärt</h2>
+<p>Verlage legen fest, wie viel eines Buches herauskopiert werden darf, oft etwa ein Zehntel des Textes. Bis dahin wird alles normal exportiert. Danach ist die Markierung auf dem Kindle weiterhin zu sehen, in der exportierten Datei steht aber nur ein Platzhalter oder eine gekürzte Stelle. Diesen Text kann weder Amazon noch irgendein Werkzeug zurückholen. Was hilft: den einen Satz markieren, auf den es ankommt, statt der ganzen Seite.</p>
+<h2 id="worter-die-du-nachgeschlagen-hast">Wörter, die du nachgeschlagen hast</h2>
+<p>Wenn du in einer Fremdsprache liest, merkt sich dein Kindle im Vokabeltrainer außerdem jedes Wort, das du nachschlägst, samt dem Satz, in dem es stand. Die Datei heißt <code>vocab.db</code> und liegt im Ordner <code>system/vocabulary</code>. Zieh sie in Markwell, und aus den Wörtern werden <a href="/de/kindle-markierungen-in-anki/">Anki-Karteikarten</a>, jede mit ihrem Satz.</p>
+<h2 id="wohin-damit">Wohin damit?</h2>
+<ul><li><a href="/de/kindle-markierungen-in-obsidian/">Obsidian</a>: eine Markdown-Notiz pro Buch.</li><li><a href="/de/kindle-markierungen-in-notion/">Notion</a>: eine Datenbank mit einer Zeile pro Markierung.</li><li><a href="/de/kindle-markierungen-in-anki/">Anki</a>: Karteikarten für die Stellen, die bleiben sollen.</li><li><a href="/de/zitat-bild-erstellen/">Zitatkarten</a>: ein Bild für die Sätze, die du teilen willst.</li></ul>
+    </div>
+    <section class="faq"><h2 id="faq">Häufige Fragen</h2>
+<details><summary>Wo liegt My Clippings.txt auf dem Kindle?</summary><div class="faq-a"><p>Im Ordner <code>documents</code> auf der obersten Ebene des Kindle-Speichers. Die Datei entsteht mit deiner ersten Markierung. Auf manchen deutsch eingestellten Geräten heißt sie <code>Meine Clippings.txt</code>.</p></div></details>
+<details><summary>Sind auch Bücher dabei, die ich nicht bei Amazon gekauft habe?</summary><div class="faq-a"><p>Ja. Die Datei hält die Markierungen aus allem fest, was auf dem Gerät liegt, auch aus EPUBs, PDFs und Dokumenten, die du mit „Send to Kindle“ geschickt hast. Amazons Notizbuch in der Cloud tut das nicht.</p></div></details>
+<details><summary>Warum fehlen manche Markierungen oder sind abgeschnitten?</summary><div class="faq-a"><p>Das ist das Exportlimit des Verlags. Sobald du mehr von einem Buch markiert hast, als der Verlag zum Export freigibt, schreibt der Kindle nicht mehr den vollen Text in die Datei.</p></div></details>
+<details><summary>Kann ich Kindle-Markierungen ohne Computer exportieren?</summary><div class="faq-a"><p>Ja. Lass dir das Notizbuch vom Kindle per E-Mail schicken (Weg 2), öffne markwell.page auf dem Handy und wähle die angehängte CSV-Datei aus.</p></div></details>
+<details><summary>Bleiben Markierungen aus Kindle-Unlimited-Büchern nach der Rückgabe erhalten?</summary><div class="faq-a"><p>In <code>My Clippings.txt</code> ja. Die Datei wird nie gekürzt; die Markierungen stehen also auch dann noch drin, wenn das geliehene Buch zurückgegeben ist.</p></div></details>
+<details><summary>Wird meine Datei irgendwohin hochgeladen?</summary><div class="faq-a"><p>Nein. Markwell liest die Datei in deinem Browser. An einen Server geht nichts, und es gibt kein Konto.</p></div></details>
+</section>
+    <div class="share" data-share>
+  <span class="share-label">Diese Seite teilen</span>
+  <button class="chip" type="button" data-share-native data-title="Kindle-Markierungen exportieren: alle Wege, die funktionieren" hidden>Teilen</button>
+  <a class="chip" href="https://wa.me/?text=Kindle-Markierungen%20exportieren%3A%20alle%20Wege%2C%20die%20funktionieren%20https%3A%2F%2Fmarkwell.page%2Fde%2Fkindle-markierungen-exportieren%2F" target="_blank" rel="noopener">WhatsApp</a><a class="chip" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmarkwell.page%2Fde%2Fkindle-markierungen-exportieren%2F" target="_blank" rel="noopener">Facebook</a><a class="chip" href="https://x.com/intent/post?url=https%3A%2F%2Fmarkwell.page%2Fde%2Fkindle-markierungen-exportieren%2F&amp;text=Kindle-Markierungen%20exportieren%3A%20alle%20Wege%2C%20die%20funktionieren" target="_blank" rel="noopener">X</a><a class="chip" href="mailto:?subject=Kindle-Markierungen%20exportieren%3A%20alle%20Wege%2C%20die%20funktionieren&amp;body=https%3A%2F%2Fmarkwell.page%2Fde%2Fkindle-markierungen-exportieren%2F">E-Mail</a>
+  <button class="chip" type="button" data-copy-link data-done="Link kopiert">Link kopieren</button>
+</div>
+    
+    <aside class="madeby">
+  <p class="madeby-kicker">Wer Markwell macht</p>
+  <p class="madeby-body">Markwell ist ein Projekt von WiseMeld Technologies. WiseMeld untersucht, wie Arbeit tatsächlich abläuft, und macht aus diesem Verständnis präzise Werkzeuge mit klarem Zweck.</p>
+  <p><a class="btn btn-small" href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=article_end&utm_content=de" target="_blank" rel="noopener">WiseMeld besuchen →</a></p>
+  <p class="madeby-motto" lang="en">Driven by Human. AI in the Loop.</p>
+</aside>
+    <nav class="related" aria-label="Weiterlesen"><h2>Weiterlesen</h2><ul>
+<li><a href="/de/tolino-notizen-exportieren/"><span class="related-title">tolino-Markierungen und Notizen exportieren</span><span class="related-desc">So bekommst du Markierungen und Notizen vom tolino: die Datei notes.txt per USB kopieren und mit einem kostenlosen Werkzeug lesen, durchsuchen und nach Obsidian, Notion oder Anki exportieren.</span></a></li>
+<li><a href="/de/kobo-markierungen-exportieren/"><span class="related-title">Kobo-Markierungen und Notizen exportieren</span><span class="related-desc">Markierungen und Notizen vom Kobo exportieren, auch aus selbst aufgespielten Büchern: KoboReader.sqlite, Kobos eigener Export und eine versteckte Option auf dem Gerät.</span></a></li>
+<li><a href="/de/kindle-markierungen-in-obsidian/"><span class="related-title">Kindle-, tolino- und Kobo-Markierungen in Obsidian importieren</span><span class="related-desc">Mach aus Kindle-, tolino- oder Kobo-Markierungen saubere Markdown-Notizen für Obsidian: eine Notiz pro Buch, mit Eigenschaften, Kapiteln und deinen eigenen Notizen. Ohne Plug-in.</span></a></li>
+<li><a href="/de/kindle-markierungen-in-notion/"><span class="related-title">Kindle-, tolino- und Kobo-Markierungen in Notion importieren</span><span class="related-desc">Kindle-, tolino- oder Kobo-Markierungen ohne kostenpflichtigen Sync-Dienst in eine Notion-Datenbank bringen: mit Markwell als CSV exportieren und in einer Minute importieren.</span></a></li>
+</ul></nav>
+  </article>
+</main>
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/de/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+      <p class="foot-tagline">Behalte, was du liest.</p>
+      <p class="foot-made">Gemacht von <a href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=footer&utm_content=de" target="_blank" rel="noopener">WiseMeld Technologies</a><br><span class="foot-motto" lang="en">Driven by Human. AI in the Loop.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="Werkzeuge"><h2>Werkzeuge</h2><ul>
+      <li><a href="/app/?lang=de">App für Markierungen</a></li>
+      <li><a href="/de/zitat-bild-erstellen/">Zitatkarten</a></li><li><a href="/de/desktop/">Desktop-App für Kobo</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="Anleitungen"><h2>Anleitungen</h2><ul>
+      <li><a href="/de/kindle-markierungen-exportieren/">Kindle-Markierungen exportieren</a></li><li><a href="/de/tolino-notizen-exportieren/">tolino-Notizen exportieren</a></li><li><a href="/de/kobo-markierungen-exportieren/">Kobo-Markierungen exportieren</a></li>
+      <li><a href="/de/kindle-markierungen-in-notion/">Notion</a></li><li><a href="/de/kindle-markierungen-in-obsidian/">Obsidian</a></li><li><a href="/de/kindle-markierungen-in-anki/">Anki</a></li>
+      <li><a href="/de/readwise-alternative/">Readwise-Alternative</a></li><li><a href="/de/zettelkasten-lesenotizen/">Lesenotizen</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="Über Markwell"><h2>Über Markwell</h2><ul>
+      <li><a href="/de/ueber-uns/">Impressum &amp; Über uns</a></li><li><a href="/de/datenschutz/">Datenschutz</a></li>
+      <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">Quellcode</a></li>
+      <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">Einen Kaffee spendieren</a></li>
+      
+    </ul></nav>
+  </div>
+  <nav class="foot-langs" aria-label="Sprachen"><ul><li><a href="/kindle-highlights-export/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/kindle-highlights-export/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><a href="/ja/kindle-highlights-export/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><a href="/ko/kindle-highlights-export/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li><li><span aria-current="true" lang="de">Deutsch</span></li></ul></nav>
+  <p class="foot-legal">© 2026 WiseMeld Technologies · Die App ist kostenlos und Open Source (MIT).</p>
+</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="lang-hint" class="lang-hint" hidden></div>
+</body>
+</html>

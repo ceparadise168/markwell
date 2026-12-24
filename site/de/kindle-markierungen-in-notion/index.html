@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kindle-Markierungen in Notion importieren: kostenlos, ohne Abo</title>
+<meta name="description" content="Kindle-, tolino- oder Kobo-Markierungen ohne kostenpflichtigen Sync-Dienst in eine Notion-Datenbank bringen: mit Markwell als CSV exportieren und in einer Minute importieren.">
+<link rel="canonical" href="https://markwell.page/de/kindle-markierungen-in-notion/">
+<link rel="alternate" hreflang="en" href="https://markwell.page/kindle-highlights-to-notion/">
+<link rel="alternate" hreflang="zh-TW" href="https://markwell.page/zh-tw/kindle-highlights-to-notion/">
+<link rel="alternate" hreflang="ja" href="https://markwell.page/ja/kindle-highlights-to-notion/">
+<link rel="alternate" hreflang="ko" href="https://markwell.page/ko/kindle-highlights-to-notion/">
+<link rel="alternate" hreflang="de" href="https://markwell.page/de/kindle-markierungen-in-notion/">
+<link rel="alternate" hreflang="x-default" href="https://markwell.page/kindle-highlights-to-notion/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Markwell">
+<meta property="og:title" content="Kindle-Markierungen in Notion importieren: kostenlos, ohne Abo">
+<meta property="og:description" content="Kindle-, tolino- oder Kobo-Markierungen ohne kostenpflichtigen Sync-Dienst in eine Notion-Datenbank bringen: mit Markwell als CSV exportieren und in einer Minute importieren.">
+<meta property="og:url" content="https://markwell.page/de/kindle-markierungen-in-notion/">
+<meta property="og:image" content="https://markwell.page/img/og/de.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Kindle-, tolino- und Kobo-Markierungen in Notion importieren","description":"Kindle-, tolino- oder Kobo-Markierungen ohne kostenpflichtigen Sync-Dienst in eine Notion-Datenbank bringen: mit Markwell als CSV exportieren und in einer Minute importieren.","inLanguage":"de","mainEntityOfPage":"https://markwell.page/de/kindle-markierungen-in-notion/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"publisher":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"image":"https://markwell.page/img/og/de.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/de/"},{"@type":"ListItem","position":2,"name":"Markierungen in Notion","item":"https://markwell.page/de/kindle-markierungen-in-notion/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Funktioniert das mit Markierungen von tolino und Kobo?","acceptedAnswer":{"@type":"Answer","text":"Ja. Die Schritte sind dieselben, egal, von welchem E-Reader die Markierungen stammen."}},{"@type":"Question","name":"Brauche ich einen bezahlten Notion-Tarif?","acceptedAnswer":{"@type":"Answer","text":"Nein. Der CSV-Import gehört zum kostenlosen Tarif."}},{"@type":"Question","name":"Warum steht die Stelle in der ersten Spalte?","acceptedAnswer":{"@type":"Answer","text":"Notion macht aus der ersten Spalte den Titel jeder Zeile, und die Stelle selbst ist der nützlichste Titel."}},{"@type":"Question","name":"Kann Markwell automatisch mit Notion synchronisieren?","acceptedAnswer":{"@type":"Answer","text":"Nein. Markwell hat keinen Server und verbindet sich nie mit deinen Konten. Genau deshalb bleibt es privat und kostenlos."}}]}</script>
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/de/" aria-label="Markwell"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+    <nav class="site-nav" aria-label="Website">
+      <a href="/de/kindle-markierungen-exportieren/">Kindle</a><a href="/de/tolino-notizen-exportieren/">tolino</a><a href="/de/kobo-markierungen-exportieren/">Kobo</a><a href="/de/zitat-bild-erstellen/">Zitatkarten</a><a href="/de/zettelkasten-lesenotizen/">Lesenotizen</a>
+    </nav>
+    <a class="btn btn-primary btn-small site-cta" href="/app/?lang=de" data-app-link data-returning="Meine Bibliothek öffnen">App öffnen</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <p class="crumbs"><a href="/de/">Markwell</a><span aria-hidden="true"> › </span><span>Markierungen in Notion</span></p>
+    <h1>Kindle-, tolino- und Kobo-Markierungen in Notion importieren</h1>
+    <p class="lede">Um deine Markierungen in Notion zu haben, brauchst du keinen kostenpflichtigen Sync-Dienst. Exportiere sie als Tabelle, importiere die Datei, und du hast eine Datenbank, die du nach Büchern filtern kannst.</p>
+    <p class="byline">Aktualisiert <time datetime="2026-12-24">24. Dezember 2026</time> · 1 Min. Lesezeit</p>
+    
+    
+    <nav class="toc" aria-label="Auf dieser Seite"><h2>Auf dieser Seite</h2><ol><li><a href="#was-am-ende-dasteht">Was am Ende dasteht</a></li><li><a href="#schritte">Schritte</a></li><li><a href="#ansichten-die-sich-lohnen">Ansichten, die sich lohnen</a></li><li><a href="#spater-neue-markierungen-erganzen">Später neue Markierungen ergänzen</a></li><li><a href="#kostenlos-oder-automatisch">Kostenlos oder automatisch?</a></li></ol></nav>
+    <div class="prose">
+<section class="cta-box" aria-label="Hast du die Datei schon?">
+  <h2 class="cta-title">Hast du die Datei schon?</h2>
+  <p>Zieh sie hierher und sieh in wenigen Sekunden jede Markierung.</p>
+  <div class="dropzone dropzone-compact" data-dropzone data-app="/app/?lang=de">
+  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
+  <p class="dropzone-title">Datei mit deinen Markierungen hier ablegen</p>
+  <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
+  <div class="btn-row dropzone-actions">
+    <button class="btn btn-primary btn-large" type="button" data-pick>Datei auswählen</button>
+    <a class="btn btn-large" href="/app/?lang=de&amp;sample=1">Beispielbibliothek ansehen</a>
+  </div>
+  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
+  <noscript><p><a href="/app/?lang=de">App öffnen</a></p></noscript>
+</div>
+<p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Wird in deinem Browser gelesen. Kein Upload. Kein Konto.</span></p>
+</section>
+<h2 id="was-am-ende-dasteht">Was am Ende dasteht</h2>
+<p>Eine Notion-Datenbank mit einer Zeile pro Markierung: die Stelle, das Buch, Autorin oder Autor, deine Notiz, das Datum, die Seite oder Position und ob du sie als Favorit markiert hast.</p>
+<h2 id="schritte">Schritte</h2>
+<ol class="steps"><li>Hol die Datei mit den Markierungen von deinem <a href="/de/kindle-markierungen-exportieren/">Kindle</a>, <a href="/de/tolino-notizen-exportieren/">tolino</a> oder <a href="/de/kobo-markierungen-exportieren/">Kobo</a>.</li><li>Zieh sie in <a href="/app/?lang=de">Markwell</a> und öffne <strong>Exportieren</strong>.</li><li>Wähle <strong>Notion</strong> und lade die CSV-Datei herunter.</li><li>Wähle in Notion in der Seitenleiste <strong>Importieren</strong>, dann <strong>CSV</strong>, und such die Datei aus.</li><li>Notion legt eine Datenbank an. Stell die Spalte <strong>Book</strong> auf den Typ „Auswahl“ und <strong>Date</strong> auf „Datum“, dann kannst du gruppieren, sortieren und filtern.</li></ol>
+<h2 id="ansichten-die-sich-lohnen">Ansichten, die sich lohnen</h2>
+<ul><li><strong>Nach Buch:</strong> eine Liste oder ein Board, gruppiert nach der Spalte Book.</li><li><strong>Beste Stellen:</strong> ein Filter, bei dem Favorite „Yes“ ist.</li><li><strong>Dieses Jahr:</strong> ein Filter auf Date, das Neueste zuerst.</li></ul>
+
+<h2 id="spater-neue-markierungen-erganzen">Später neue Markierungen ergänzen</h2>
+<p>Öffne das Menü der Datenbank und wähle <strong>Mit CSV zusammenführen</strong> (englisch „Merge with CSV“), um Zeilen aus einem neueren Export anzuhängen. Notion entfernt dabei keine Dubletten. Exportiere deshalb nur die neuen Bücher (in Markwell unter <strong>Ausgewählte Bücher</strong>) oder ersetze die Datenbank durch einen frischen Import.</p>
+<h2 id="kostenlos-oder-automatisch">Kostenlos oder automatisch?</h2>
+<p>Dienste wie Readwise synchronisieren von selbst nach Notion, gegen eine monatliche Gebühr. Der Weg oben kostet nichts und dauert pro Import etwa zwei Minuten. Wer ein paar Mal im Jahr importiert, macht damit ein gutes Geschäft. Hier steht <a href="/de/readwise-alternative/">ein ehrlicher Vergleich</a>.</p>
+    </div>
+    <section class="faq"><h2 id="faq">Häufige Fragen</h2>
+<details><summary>Funktioniert das mit Markierungen von tolino und Kobo?</summary><div class="faq-a"><p>Ja. Die Schritte sind dieselben, egal, von welchem E-Reader die Markierungen stammen.</p></div></details>
+<details><summary>Brauche ich einen bezahlten Notion-Tarif?</summary><div class="faq-a"><p>Nein. Der CSV-Import gehört zum kostenlosen Tarif.</p></div></details>
+<details><summary>Warum steht die Stelle in der ersten Spalte?</summary><div class="faq-a"><p>Notion macht aus der ersten Spalte den Titel jeder Zeile, und die Stelle selbst ist der nützlichste Titel.</p></div></details>
+<details><summary>Kann Markwell automatisch mit Notion synchronisieren?</summary><div class="faq-a"><p>Nein. Markwell hat keinen Server und verbindet sich nie mit deinen Konten. Genau deshalb bleibt es privat und kostenlos.</p></div></details>
+</section>
+    <div class="share" data-share>
+  <span class="share-label">Diese Seite teilen</span>
+  <button class="chip" type="button" data-share-native data-title="Kindle-Markierungen in Notion importieren: kostenlos, ohne Abo" hidden>Teilen</button>
+  <a class="chip" href="https://wa.me/?text=Kindle-Markierungen%20in%20Notion%20importieren%3A%20kostenlos%2C%20ohne%20Abo%20https%3A%2F%2Fmarkwell.page%2Fde%2Fkindle-markierungen-in-notion%2F" target="_blank" rel="noopener">WhatsApp</a><a class="chip" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmarkwell.page%2Fde%2Fkindle-markierungen-in-notion%2F" target="_blank" rel="noopener">Facebook</a><a class="chip" href="https://x.com/intent/post?url=https%3A%2F%2Fmarkwell.page%2Fde%2Fkindle-markierungen-in-notion%2F&amp;text=Kindle-Markierungen%20in%20Notion%20importieren%3A%20kostenlos%2C%20ohne%20Abo" target="_blank" rel="noopener">X</a><a class="chip" href="mailto:?subject=Kindle-Markierungen%20in%20Notion%20importieren%3A%20kostenlos%2C%20ohne%20Abo&amp;body=https%3A%2F%2Fmarkwell.page%2Fde%2Fkindle-markierungen-in-notion%2F">E-Mail</a>
+  <button class="chip" type="button" data-copy-link data-done="Link kopiert">Link kopieren</button>
+</div>
+    
+    <aside class="madeby">
+  <p class="madeby-kicker">Wer Markwell macht</p>
+  <p class="madeby-body">Markwell ist ein Projekt von WiseMeld Technologies. WiseMeld untersucht, wie Arbeit tatsächlich abläuft, und macht aus diesem Verständnis präzise Werkzeuge mit klarem Zweck.</p>
+  <p><a class="btn btn-small" href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=article_end&utm_content=de" target="_blank" rel="noopener">WiseMeld besuchen →</a></p>
+  <p class="madeby-motto" lang="en">Driven by Human. AI in the Loop.</p>
+</aside>
+    <nav class="related" aria-label="Weiterlesen"><h2>Weiterlesen</h2><ul>
+<li><a href="/de/kindle-markierungen-exportieren/"><span class="related-title">Kindle-Markierungen und Notizen exportieren</span><span class="related-desc">Kindle-Markierungen und Notizen exportieren: My Clippings.txt, der E-Mail-Export und die Kindle-App, Schritt für Schritt. Dazu ein kostenloses Werkzeug, das alle drei Dateien liest.</span></a></li>
+<li><a href="/de/tolino-notizen-exportieren/"><span class="related-title">tolino-Markierungen und Notizen exportieren</span><span class="related-desc">So bekommst du Markierungen und Notizen vom tolino: die Datei notes.txt per USB kopieren und mit einem kostenlosen Werkzeug lesen, durchsuchen und nach Obsidian, Notion oder Anki exportieren.</span></a></li>
+<li><a href="/de/kindle-markierungen-in-obsidian/"><span class="related-title">Kindle-, tolino- und Kobo-Markierungen in Obsidian importieren</span><span class="related-desc">Mach aus Kindle-, tolino- oder Kobo-Markierungen saubere Markdown-Notizen für Obsidian: eine Notiz pro Buch, mit Eigenschaften, Kapiteln und deinen eigenen Notizen. Ohne Plug-in.</span></a></li>
+<li><a href="/de/readwise-alternative/"><span class="related-title">Eine kostenlose Readwise-Alternative für E-Reader-Markierungen</span><span class="related-desc">Readwise ist ausgezeichnet, kostet aber monatlich. Wenn du die Markierungen deines E-Readers nur durchsuchen, wiederlesen und exportieren willst, ist Markwell kostenlos und braucht kein Konto.</span></a></li>
+</ul></nav>
+  </article>
+</main>
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/de/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+      <p class="foot-tagline">Behalte, was du liest.</p>
+      <p class="foot-made">Gemacht von <a href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=footer&utm_content=de" target="_blank" rel="noopener">WiseMeld Technologies</a><br><span class="foot-motto" lang="en">Driven by Human. AI in the Loop.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="Werkzeuge"><h2>Werkzeuge</h2><ul>
+      <li><a href="/app/?lang=de">App für Markierungen</a></li>
+      <li><a href="/de/zitat-bild-erstellen/">Zitatkarten</a></li><li><a href="/de/desktop/">Desktop-App für Kobo</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="Anleitungen"><h2>Anleitungen</h2><ul>
+      <li><a href="/de/kindle-markierungen-exportieren/">Kindle-Markierungen exportieren</a></li><li><a href="/de/tolino-notizen-exportieren/">tolino-Notizen exportieren</a></li><li><a href="/de/kobo-markierungen-exportieren/">Kobo-Markierungen exportieren</a></li>
+      <li><a href="/de/kindle-markierungen-in-notion/">Notion</a></li><li><a href="/de/kindle-markierungen-in-obsidian/">Obsidian</a></li><li><a href="/de/kindle-markierungen-in-anki/">Anki</a></li>
+      <li><a href="/de/readwise-alternative/">Readwise-Alternative</a></li><li><a href="/de/zettelkasten-lesenotizen/">Lesenotizen</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="Über Markwell"><h2>Über Markwell</h2><ul>
+      <li><a href="/de/ueber-uns/">Impressum &amp; Über uns</a></li><li><a href="/de/datenschutz/">Datenschutz</a></li>
+      <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">Quellcode</a></li>
+      <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">Einen Kaffee spendieren</a></li>
+      
+    </ul></nav>
+  </div>
+  <nav class="foot-langs" aria-label="Sprachen"><ul><li><a href="/kindle-highlights-to-notion/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/kindle-highlights-to-notion/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><a href="/ja/kindle-highlights-to-notion/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><a href="/ko/kindle-highlights-to-notion/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li><li><span aria-current="true" lang="de">Deutsch</span></li></ul></nav>
+  <p class="foot-legal">© 2026 WiseMeld Technologies · Die App ist kostenlos und Open Source (MIT).</p>
+</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="lang-hint" class="lang-hint" hidden></div>
+</body>
+</html>

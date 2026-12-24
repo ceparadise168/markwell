@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markwell für den Desktop: Kobo-Markierungen offline sichern</title>
+<meta name="description" content="Eine kostenlose Open-Source-App für macOS und Windows, die deine Kobo-Markierungen sichert und daraus eine lesbare Bibliothek, Markdown, CSV und Anki-Karten macht. Ohne Cloud, ohne Konto.">
+<link rel="canonical" href="https://markwell.page/de/desktop/">
+<link rel="alternate" hreflang="en" href="https://markwell.page/desktop/">
+<link rel="alternate" hreflang="zh-TW" href="https://markwell.page/zh-tw/desktop/">
+<link rel="alternate" hreflang="ja" href="https://markwell.page/ja/desktop/">
+<link rel="alternate" hreflang="ko" href="https://markwell.page/ko/desktop/">
+<link rel="alternate" hreflang="de" href="https://markwell.page/de/desktop/">
+<link rel="alternate" hreflang="x-default" href="https://markwell.page/desktop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Markwell">
+<meta property="og:title" content="Markwell für den Desktop: Kobo-Markierungen offline sichern">
+<meta property="og:description" content="Eine kostenlose Open-Source-App für macOS und Windows, die deine Kobo-Markierungen sichert und daraus eine lesbare Bibliothek, Markdown, CSV und Anki-Karten macht. Ohne Cloud, ohne Konto.">
+<meta property="og:url" content="https://markwell.page/de/desktop/">
+<meta property="og:image" content="https://markwell.page/img/og/de.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Markwell für den Desktop","description":"Eine kostenlose Open-Source-App für macOS und Windows, die deine Kobo-Markierungen sichert und daraus eine lesbare Bibliothek, Markdown, CSV und Anki-Karten macht. Ohne Cloud, ohne Konto.","inLanguage":"de","mainEntityOfPage":"https://markwell.page/de/desktop/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"publisher":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"image":"https://markwell.page/img/og/de.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/de/"},{"@type":"ListItem","position":2,"name":"Desktop-App","item":"https://markwell.page/de/desktop/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Unterstützt die Desktop-App Kindle oder tolino?","acceptedAnswer":{"@type":"Answer","text":"Noch nicht. Für Markierungen von Kindle und tolino nimmst du die Web-App; sie liest deren Dateien direkt."}},{"@type":"Question","name":"Verbindet sie sich mit dem Internet?","acceptedAnswer":{"@type":"Answer","text":"Nein. Sie liefert ihre Seiten nur an deinen eigenen Computer aus und baut keine Verbindungen nach außen auf."}},{"@type":"Question","name":"Ist sie wirklich kostenlos?","acceptedAnswer":{"@type":"Answer","text":"Ja, und Open Source unter der MIT-Lizenz."}}]}</script>
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/de/" aria-label="Markwell"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+    <nav class="site-nav" aria-label="Website">
+      <a href="/de/kindle-markierungen-exportieren/">Kindle</a><a href="/de/tolino-notizen-exportieren/">tolino</a><a href="/de/kobo-markierungen-exportieren/">Kobo</a><a href="/de/zitat-bild-erstellen/">Zitatkarten</a><a href="/de/zettelkasten-lesenotizen/">Lesenotizen</a>
+    </nav>
+    <a class="btn btn-primary btn-small site-cta" href="/app/?lang=de" data-app-link data-returning="Meine Bibliothek öffnen">App öffnen</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <p class="crumbs"><a href="/de/">Markwell</a><span aria-hidden="true"> › </span><span>Desktop-App</span></p>
+    <h1>Markwell für den Desktop</h1>
+    <p class="lede">Eine kleine App für macOS und Windows, die die Markierungen deines Kobo sichert und daraus eine Bibliothek macht, die du lesen, durchsuchen und behalten kannst. Alles läuft auf deinem eigenen Computer.</p>
+    <p class="byline">Aktualisiert <time datetime="2026-12-24">24. Dezember 2026</time> · 1 Min. Lesezeit</p>
+    
+    
+    <nav class="toc" aria-label="Auf dieser Seite"><h2>Auf dieser Seite</h2><ol><li><a href="#was-sie-kann">Was sie kann</a></li><li><a href="#desktop-oder-web">Desktop oder Web?</a></li><li><a href="#wenn-dein-computer-beim-ersten-start-zogert">Wenn dein Computer beim ersten Start zögert</a></li><li><a href="#jederzeit-wieder-weg">Jederzeit wieder weg</a></li></ol></nav>
+    <div class="prose">
+<p class="btn-row downloads">
+  <a class="btn btn-primary" href="https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-macOS.dmg">Für macOS herunterladen</a>
+  <a class="btn" href="https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-Windows.zip">Für Windows herunterladen</a>
+  <a class="btn btn-quiet" href="https://github.com/ceparadise168/markwell/releases/latest" target="_blank" rel="noopener">Alle Downloads</a>
+</p>
+<p>Unter macOS öffnest du das Disk-Image und ziehst Markwell in den Ordner „Programme“. Unter Windows entpackst du die Datei und startest Markwell. Die App öffnet sich im Browser. Wer lieber die Kommandozeile nimmt: <code>pipx install markwell</code> installiert dieselbe App.</p>
+<h2 id="was-sie-kann">Was sie kann</h2>
+<ul><li><strong>Sichere Backups.</strong> Jedes Backup ist eine Kopie mit Zeitstempel und wird nie überschrieben. Markwell liest deinen Kobo nur und schreibt nichts auf das Gerät.</li><li><strong>Eine lesbare Bibliothek.</strong> Eine Seite pro Buch, in Lesereihenfolge, die Notizen direkt darunter. Jede Zeile ist durchsuchbar.</li><li><strong>Stellen kommen zurück.</strong> Jeden Tag kehrt eine Stelle aus deiner Lektüre zurück, und aus jeder Markierung wird auf Wunsch eine Zitatkarte.</li><li><strong>Fünf Exportformate.</strong> Markdown, JSON, CSV, Anki-Karteikarten und eine druckbare HTML-Bibliothek.</li><li><strong>Dein Ordner.</strong> Alles liegt in einem gewöhnlichen Ordner. Zum Synchronisieren legst du ihn in iCloud Drive, Google Drive, Dropbox oder OneDrive. Markwell selbst lädt nichts hoch.</li></ul>
+<h2 id="desktop-oder-web">Desktop oder Web?</h2>
+<p>Nimm die <a href="/app/?lang=de">Web-App</a>, wenn du deine Markierungen sofort sehen willst, wenn sie von einem Kindle oder tolino stammen oder wenn du am Handy bist. Nimm die Desktop-App, wenn du über Jahre datierte Backups deines Kobo behalten oder eine druckbare Bibliothek haben willst.</p>
+<h2 id="wenn-dein-computer-beim-ersten-start-zogert">Wenn dein Computer beim ersten Start zögert</h2>
+<p>Markwell ist freie Software, und die Downloads tragen kein Code-Signing-Zertifikat. Deshalb fragt das Betriebssystem beim ersten Start einmal nach.</p>
+<ul><li><strong>macOS:</strong> Klick mit der rechten Maustaste auf Markwell, wähle <strong>Öffnen</strong> und dann noch einmal <strong>Öffnen</strong>. Ab macOS Sequoia öffnest du Markwell einmal und klickst dann unter <strong>Systemeinstellungen → Datenschutz &amp; Sicherheit</strong> auf <strong>Dennoch öffnen</strong>.</li><li><strong>Windows:</strong> Erscheint SmartScreen, klick auf <strong>Weitere Informationen</strong> und dann auf <strong>Trotzdem ausführen</strong>.</li></ul>
+<h2 id="jederzeit-wieder-weg">Jederzeit wieder weg</h2>
+<p>Markwell installiert nichts im Hintergrund: keinen Dienst, kein Konto, keine Netzwerkverbindung. Zieh die App in den Papierkorb, und es bleibt nichts zurück. Deine Bibliothek liegt in ihrem eigenen Ordner (voreingestellt <code>~/Markwell</code>) und bleibt, wo sie ist.</p>
+    </div>
+    <section class="faq"><h2 id="faq">Häufige Fragen</h2>
+<details><summary>Unterstützt die Desktop-App Kindle oder tolino?</summary><div class="faq-a"><p>Noch nicht. Für Markierungen von Kindle und tolino nimmst du die Web-App; sie liest deren Dateien direkt.</p></div></details>
+<details><summary>Verbindet sie sich mit dem Internet?</summary><div class="faq-a"><p>Nein. Sie liefert ihre Seiten nur an deinen eigenen Computer aus und baut keine Verbindungen nach außen auf.</p></div></details>
+<details><summary>Ist sie wirklich kostenlos?</summary><div class="faq-a"><p>Ja, und Open Source unter der MIT-Lizenz.</p></div></details>
+</section>
+    <div class="share" data-share>
+  <span class="share-label">Diese Seite teilen</span>
+  <button class="chip" type="button" data-share-native data-title="Markwell für den Desktop: Kobo-Markierungen offline sichern" hidden>Teilen</button>
+  <a class="chip" href="https://wa.me/?text=Markwell%20f%C3%BCr%20den%20Desktop%3A%20Kobo-Markierungen%20offline%20sichern%20https%3A%2F%2Fmarkwell.page%2Fde%2Fdesktop%2F" target="_blank" rel="noopener">WhatsApp</a><a class="chip" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmarkwell.page%2Fde%2Fdesktop%2F" target="_blank" rel="noopener">Facebook</a><a class="chip" href="https://x.com/intent/post?url=https%3A%2F%2Fmarkwell.page%2Fde%2Fdesktop%2F&amp;text=Markwell%20f%C3%BCr%20den%20Desktop%3A%20Kobo-Markierungen%20offline%20sichern" target="_blank" rel="noopener">X</a><a class="chip" href="mailto:?subject=Markwell%20f%C3%BCr%20den%20Desktop%3A%20Kobo-Markierungen%20offline%20sichern&amp;body=https%3A%2F%2Fmarkwell.page%2Fde%2Fdesktop%2F">E-Mail</a>
+  <button class="chip" type="button" data-copy-link data-done="Link kopiert">Link kopieren</button>
+</div>
+    
+    <aside class="madeby">
+  <p class="madeby-kicker">Wer Markwell macht</p>
+  <p class="madeby-body">Markwell ist ein Projekt von WiseMeld Technologies. WiseMeld untersucht, wie Arbeit tatsächlich abläuft, und macht aus diesem Verständnis präzise Werkzeuge mit klarem Zweck.</p>
+  <p><a class="btn btn-small" href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=article_end&utm_content=de" target="_blank" rel="noopener">WiseMeld besuchen →</a></p>
+  <p class="madeby-motto" lang="en">Driven by Human. AI in the Loop.</p>
+</aside>
+    <nav class="related" aria-label="Weiterlesen"><h2>Weiterlesen</h2><ul>
+<li><a href="/de/kobo-markierungen-exportieren/"><span class="related-title">Kobo-Markierungen und Notizen exportieren</span><span class="related-desc">Markierungen und Notizen vom Kobo exportieren, auch aus selbst aufgespielten Büchern: KoboReader.sqlite, Kobos eigener Export und eine versteckte Option auf dem Gerät.</span></a></li>
+<li><a href="/de/kindle-markierungen-in-obsidian/"><span class="related-title">Kindle-, tolino- und Kobo-Markierungen in Obsidian importieren</span><span class="related-desc">Mach aus Kindle-, tolino- oder Kobo-Markierungen saubere Markdown-Notizen für Obsidian: eine Notiz pro Buch, mit Eigenschaften, Kapiteln und deinen eigenen Notizen. Ohne Plug-in.</span></a></li>
+<li><a href="/de/kindle-markierungen-in-anki/"><span class="related-title">Kindle-, tolino- und Kobo-Markierungen in Anki-Karteikarten verwandeln</span><span class="related-desc">Mach aus Kindle-, tolino- oder Kobo-Markierungen Anki-Karteikarten und aus den Wörtern im Kindle-Vokabeltrainer Vokabelkarten. Kostenlos, im Browser, Import mit zwei Klicks.</span></a></li>
+</ul></nav>
+  </article>
+</main>
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/de/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+      <p class="foot-tagline">Behalte, was du liest.</p>
+      <p class="foot-made">Gemacht von <a href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=footer&utm_content=de" target="_blank" rel="noopener">WiseMeld Technologies</a><br><span class="foot-motto" lang="en">Driven by Human. AI in the Loop.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="Werkzeuge"><h2>Werkzeuge</h2><ul>
+      <li><a href="/app/?lang=de">App für Markierungen</a></li>
+      <li><a href="/de/zitat-bild-erstellen/">Zitatkarten</a></li><li><a href="/de/desktop/">Desktop-App für Kobo</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="Anleitungen"><h2>Anleitungen</h2><ul>
+      <li><a href="/de/kindle-markierungen-exportieren/">Kindle-Markierungen exportieren</a></li><li><a href="/de/tolino-notizen-exportieren/">tolino-Notizen exportieren</a></li><li><a href="/de/kobo-markierungen-exportieren/">Kobo-Markierungen exportieren</a></li>
+      <li><a href="/de/kindle-markierungen-in-notion/">Notion</a></li><li><a href="/de/kindle-markierungen-in-obsidian/">Obsidian</a></li><li><a href="/de/kindle-markierungen-in-anki/">Anki</a></li>
+      <li><a href="/de/readwise-alternative/">Readwise-Alternative</a></li><li><a href="/de/zettelkasten-lesenotizen/">Lesenotizen</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="Über Markwell"><h2>Über Markwell</h2><ul>
+      <li><a href="/de/ueber-uns/">Impressum &amp; Über uns</a></li><li><a href="/de/datenschutz/">Datenschutz</a></li>
+      <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">Quellcode</a></li>
+      <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">Einen Kaffee spendieren</a></li>
+      
+    </ul></nav>
+  </div>
+  <nav class="foot-langs" aria-label="Sprachen"><ul><li><a href="/desktop/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/desktop/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><a href="/ja/desktop/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><a href="/ko/desktop/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li><li><span aria-current="true" lang="de">Deutsch</span></li></ul></nav>
+  <p class="foot-legal">© 2026 WiseMeld Technologies · Die App ist kostenlos und Open Source (MIT).</p>
+</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="lang-hint" class="lang-hint" hidden></div>
+</body>
+</html>
