@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markwell: 킨들·코보 하이라이트를 한곳에 모아 다시 읽기</title>
+<meta name="description" content="킨들(Kindle), 코보(Kobo), tolino의 하이라이트 파일을 놓으면 밑줄 친 모든 문장이 몇 초 만에 펼쳐집니다. 검색, 복습, 문장 카드, Notion·Obsidian·Anki 내보내기까지 무료.">
+<link rel="canonical" href="https://markwell.page/ko/">
+<link rel="alternate" hreflang="en" href="https://markwell.page/">
+<link rel="alternate" hreflang="zh-TW" href="https://markwell.page/zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://markwell.page/ja/">
+<link rel="alternate" hreflang="ko" href="https://markwell.page/ko/">
+<link rel="alternate" hreflang="x-default" href="https://markwell.page/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Markwell">
+<meta property="og:title" content="Markwell: 킨들·코보 하이라이트를 한곳에 모아 다시 읽기">
+<meta property="og:description" content="킨들(Kindle), 코보(Kobo), tolino의 하이라이트 파일을 놓으면 밑줄 친 모든 문장이 몇 초 만에 펼쳐집니다. 검색, 복습, 문장 카드, Notion·Obsidian·Anki 내보내기까지 무료.">
+<meta property="og:url" content="https://markwell.page/ko/">
+<meta property="og:image" content="https://markwell.page/img/og/ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Markwell","url":"https://markwell.page/ko/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ko","description":"킨들(Kindle), 코보(Kobo), tolino의 하이라이트 파일을 놓으면 밑줄 친 모든 문장이 몇 초 만에 펼쳐집니다. 검색, 복습, 문장 카드, Notion·Obsidian·Anki 내보내기까지 무료.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Markwell은 무료인가요?","acceptedAnswer":{"@type":"Answer","text":"네. 앱은 무료이고 오픈 소스이며, 계정도 유료 요금제도 없습니다. 이 사이트의 안내 글에는 운영비를 위해 광고가 실릴 수 있지만, 앱에는 광고가 없습니다."}},{"@type":"Question","name":"하이라이트는 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"내 기기의 브라우저 저장 공간에 저장됩니다. 서버로 보내는 것은 없습니다. 브라우저가 사이트 데이터를 지울 수 있으므로 Markwell은 백업 파일을 내려받으라고 알려 줍니다. 백업은 여기서도, 다른 브라우저에서도 복원할 수 있습니다."}},{"@type":"Question","name":"어떤 기기를 지원하나요?","acceptedAnswer":{"@type":"Answer","text":"킨들 단말기와 Kindle 앱, 코보 단말기, tolino 단말기입니다. CSV 파일(Readwise에서 내보낸 파일 포함)도 읽고, 문장을 직접 입력할 수도 있습니다."}},{"@type":"Question","name":"리디, 밀리의 서재, 크레마도 되나요?","acceptedAnswer":{"@type":"Answer","text":"아직 안 됩니다. 이 서비스들의 하이라이트를 Markwell이 읽을 수 있는 파일로 꺼내는 방법을 아직 확인하지 못했습니다. 그동안에는 남기고 싶은 문장을 직접 입력하거나, CSV로 정리해 넣을 수 있습니다."}},{"@type":"Question","name":"아마존이나 Kobo에서 사지 않은 책도 포함되나요?","acceptedAnswer":{"@type":"Answer","text":"네. My Clippings.txt 와 KoboReader.sqlite 에는 직접 넣은 EPUB과 문서를 포함해 기기에 있는 모든 책의 하이라이트가 기록됩니다. 한글 책에 그은 밑줄도 그대로 읽습니다."}},{"@type":"Question","name":"KoboReader.sqlite를 웹사이트에 놓아도 안전한가요?","acceptedAnswer":{"@type":"Answer","text":"파일은 브라우저 메모리에서 열어 읽기만 합니다. 바꾸지도 업로드하지도 않으며, 코보에 있는 원본은 건드리지 않습니다."}},{"@type":"Question","name":"휴대폰에서도 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 문장 카드와 복습은 휴대폰에서 잘 동작합니다. 가져오려면 하이라이트 파일이 휴대폰에 있어야 하는데, 킨들이 보내 주는 노트북 이메일이 가장 쉬운 방법입니다."}}]}</script>
+</head>
+<body class="home">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/ko/" aria-label="Markwell"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+    <nav class="site-nav" aria-label="사이트">
+      <a href="/ko/kindle-highlights-export/">Kindle</a><a href="/ko/kobo-highlights-export/">Kobo</a><a href="/ko/quote-card-maker/">문장 카드</a><a href="/ko/reading-notes/">독서 노트</a>
+    </nav>
+    <a class="btn btn-primary btn-small site-cta" href="/app/?lang=ko" data-app-link data-returning="내 서재 열기">앱 열기</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">밑줄 그으며 읽는 사람을 위해</p>
+      <h1>밑줄 친 모든 문장을 한곳에</h1>
+      <p class="lede">킨들, 코보, tolino의 하이라이트 파일을 놓으세요. 지금까지 밑줄 친 모든 구절이 몇 초 만에 펼쳐집니다. 검색하고, 다시 만나고, 문장 카드로 나누고, Notion·Obsidian·Anki로 보낼 수 있습니다.</p>
+      <div class="dropzone" data-dropzone data-app="/app/?lang=ko">
+  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
+  <p class="dropzone-title">하이라이트 파일을 여기에 놓으세요</p>
+  <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
+  <div class="btn-row dropzone-actions">
+    <button class="btn btn-primary btn-large" type="button" data-pick>파일 선택</button>
+    <a class="btn btn-large" href="/app/?lang=ko&amp;sample=1">샘플 서재 보기</a>
+  </div>
+  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
+  <noscript><p><a href="/app/?lang=ko">앱 열기</a></p></noscript>
+</div>
+<p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>브라우저 안에서만 읽습니다. 업로드도, 가입도 없습니다.</span></p>
+    </div>
+    <div class="hero-demo" aria-hidden="true">
+      <div class="demo-today">
+        <p class="eyebrow">내가 밑줄 친 문장</p>
+        <blockquote class="demo-quote">죽는 날까지 하늘을 우러러 한 점 부끄럼이 없기를, 잎새에 이는 바람에도 나는 괴로워했다.</blockquote>
+        <p class="demo-meta"><strong>하늘과 바람과 별과 시</strong> 윤동주<span>3년 전 오늘</span></p>
+      </div>
+      <canvas class="demo-card" width="1080" height="1080" data-card="{&quot;theme&quot;:&quot;dawn&quot;,&quot;size&quot;:&quot;square&quot;,&quot;face&quot;:&quot;serif&quot;,&quot;align&quot;:&quot;center&quot;,&quot;vertical&quot;:false,&quot;ornament&quot;:&quot;fleuron&quot;,&quot;watermark&quot;:false,&quot;text&quot;:&quot;죽는 날까지 하늘을 우러러 한 점 부끄럼이 없기를, 잎새에 이는 바람에도 나는 괴로워했다.&quot;,&quot;title&quot;:&quot;하늘과 바람과 별과 시&quot;,&quot;author&quot;:&quot;윤동주&quot;,&quot;locale&quot;:&quot;ko&quot;}"></canvas>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-in">
+      <h2 class="band-title">파일을 놓으면 일어나는 일</h2>
+      <ul class="features"><li class="feature"><h3>전부가 한눈에 보입니다</h3><p>몇 년 치 하이라이트가 책마다, 읽은 순서대로, 내 메모와 함께 펼쳐집니다. 검색창 하나로 모든 문장, 메모, 제목, 저자를 찾습니다.</p></li><li class="feature"><h3>밑줄 친 문장을 다시 만납니다</h3><p>Markwell은 매일 내가 밑줄 친 문장 하나를 돌려주고, 지난 해들의 오늘 그은 밑줄을 보여 줍니다. 하루 다섯 문장이면 읽은 것이 남습니다.</p></li><li class="feature"><h3>좋은 문장은 나눕니다</h3><p>어떤 문장이든 문장 카드가 됩니다. 정사각형, 세로, 스토리, 가로 크기로, 한글에 어울리는 글자와 줄바꿈으로. <a href="/ko/quote-card-maker/">문장 카드 만들어 보기</a>.</p></li><li class="feature"><h3>어디로든 가져갑니다</h3><p><a href="/ko/kindle-highlights-to-notion/">Notion</a>, <a href="/ko/kindle-highlights-to-obsidian/">Obsidian</a>, <a href="/ko/kindle-highlights-to-anki/">Anki</a>, Markdown, CSV, Readwise로 내보냅니다. 하이라이트는 기기 하나에 갇혀 있으라고 그은 것이 아닙니다.</p></li></ul>
+    </div>
+  </section>
+
+  <section class="band band-alt">
+    <div class="band-in">
+      <h2 class="band-title">지금 쓰는 단말기 그대로</h2>
+      <p class="band-lede">플러그인도, 아마존이나 Kobo 계정 로그인도 필요 없습니다. Markwell은 단말기가 이미 가지고 있는 파일을 읽습니다.</p>
+      <ul class="source-cards"><li class="source-card"><h3>Kindle</h3><p>USB로 꺼내는 <code>My Clippings.txt</code>, 킨들이 이메일로 보내 주는 노트북, Kindle 앱의 내보내기 파일. 메뉴 언어가 무엇이든 읽고, 중복은 합칩니다.</p><a class="more-link" href="/ko/kindle-highlights-export/">킨들 하이라이트 내보내는 방법 →</a></li><li class="source-card"><h3>Kobo</h3><p><code>KoboReader.sqlite</code>를 브라우저 안에서 안전하게 읽습니다. Kobo 자체 내보내기에서는 빠지는, 직접 넣은 책까지 포함합니다.</p><a class="more-link" href="/ko/kobo-highlights-export/">코보 하이라이트 내보내는 방법 →</a></li><li class="source-card"><h3>그 밖에</h3><p>Readwise에서 내보낸 CSV나 직접 정리한 스프레드시트도 읽습니다. 종이책에서 만난 문장은 손으로 입력해 넣을 수 있습니다. 리디, 밀리의 서재, 크레마의 하이라이트는 아직 읽지 못합니다.</p></li></ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-in">
+      <h2 class="band-title">읽는 방식에 맞게</h2>
+      <ul class="features features-4"><li class="feature"><h3>기억하려고 읽는다면</h3><p>매일 돌아오는 내 문장 몇 줄, ‘그해 오늘’의 기억, 그리고 꼭 남기고 싶은 구절을 위한 Anki 암기 카드.</p></li><li class="feature"><h3>원서로 영어를 공부한다면</h3><p>킨들에서 찾아본 단어를 그 단어가 나온 문장과 함께 Anki 단어 카드로 만듭니다. 내가 책에서 실제로 만난 단어만 담긴 단어장입니다.</p></li><li class="feature"><h3>노트로 생각한다면</h3><p>Notion에는 하이라이트가 한 행씩 담긴 표, Obsidian이나 Logseq에는 책 한 권에 Markdown 노트 하나. 장 제목, 날짜, 내 메모까지 담습니다.</p></li><li class="feature"><h3>문장을 모으고 나눈다면</h3><p>즐겨찾기와 검색, 종이책 문장을 직접 넣는 자리, 그리고 저자와 책 제목을 제대로 밝힌 문장 카드. 저절로 채워지는 <a href="/ko/reading-notes/">독서 노트</a>입니다.</p></li></ul>
+    </div>
+  </section>
+
+  <section class="band band-alt">
+    <div class="band-in band-narrow">
+      <h2 class="band-title">무엇을 읽는지는 당신만의 일입니다</h2>
+      <p>Markwell은 전부 브라우저 안에서 동작합니다. 놓은 파일은 내 기기에서 읽을 뿐 업로드하지 않습니다. 계정이 없고, 앱 페이지는 외부 코드를 전혀 불러오지 않습니다. 방문 통계조차 없습니다.</p>
+<p>믿어 달라고만 하지 않겠습니다. 앱은 <a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">오픈 소스</a>이고, 브라우저의 네트워크 패널을 열어 보면 아무것도 밖으로 나가지 않는 것을 직접 확인할 수 있습니다. 자세한 내용은 <a href="/ko/privacy/">개인정보 보호 안내</a>에 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-in band-narrow">
+      <section class="faq"><h2 id="faq">자주 묻는 질문</h2>
+<details><summary>Markwell은 무료인가요?</summary><div class="faq-a"><p>네. 앱은 무료이고 오픈 소스이며, 계정도 유료 요금제도 없습니다. 이 사이트의 안내 글에는 운영비를 위해 광고가 실릴 수 있지만, 앱에는 광고가 없습니다.</p></div></details>
+<details><summary>하이라이트는 어디에 저장되나요?</summary><div class="faq-a"><p>내 기기의 브라우저 저장 공간에 저장됩니다. 서버로 보내는 것은 없습니다. 브라우저가 사이트 데이터를 지울 수 있으므로 Markwell은 백업 파일을 내려받으라고 알려 줍니다. 백업은 여기서도, 다른 브라우저에서도 복원할 수 있습니다.</p></div></details>
+<details><summary>어떤 기기를 지원하나요?</summary><div class="faq-a"><p>킨들 단말기와 Kindle 앱, 코보 단말기, tolino 단말기입니다. CSV 파일(Readwise에서 내보낸 파일 포함)도 읽고, 문장을 직접 입력할 수도 있습니다.</p></div></details>
+<details><summary>리디, 밀리의 서재, 크레마도 되나요?</summary><div class="faq-a"><p>아직 안 됩니다. 이 서비스들의 하이라이트를 Markwell이 읽을 수 있는 파일로 꺼내는 방법을 아직 확인하지 못했습니다. 그동안에는 남기고 싶은 문장을 직접 입력하거나, CSV로 정리해 넣을 수 있습니다.</p></div></details>
+<details><summary>아마존이나 Kobo에서 사지 않은 책도 포함되나요?</summary><div class="faq-a"><p>네. <code>My Clippings.txt</code>와 <code>KoboReader.sqlite</code>에는 직접 넣은 EPUB과 문서를 포함해 기기에 있는 모든 책의 하이라이트가 기록됩니다. 한글 책에 그은 밑줄도 그대로 읽습니다.</p></div></details>
+<details><summary>KoboReader.sqlite를 웹사이트에 놓아도 안전한가요?</summary><div class="faq-a"><p>파일은 브라우저 메모리에서 열어 읽기만 합니다. 바꾸지도 업로드하지도 않으며, 코보에 있는 원본은 건드리지 않습니다.</p></div></details>
+<details><summary>휴대폰에서도 쓸 수 있나요?</summary><div class="faq-a"><p>네. 문장 카드와 복습은 휴대폰에서 잘 동작합니다. 가져오려면 하이라이트 파일이 휴대폰에 있어야 하는데, 킨들이 보내 주는 노트북 이메일이 가장 쉬운 방법입니다.</p></div></details>
+</section>
+    </div>
+  </section>
+
+  <section class="band closing">
+    <div class="band-in band-narrow">
+      <h2 class="band-title">내 하이라이트로 직접 해 보세요</h2>
+      <p class="band-lede">이 문장을 두 번 읽는 것보다 빨리 끝납니다.</p>
+      <p class="btn-row closing-actions">
+        <a class="btn btn-primary btn-large" href="/app/?lang=ko" data-app-link data-returning="내 서재 열기">앱 열기</a>
+        <a class="btn btn-large" href="/app/?lang=ko&amp;sample=1">샘플 서재 보기</a>
+      </p>
+      <p class="muted">코보를 정기적으로 백업해 두는 오프라인 앱을 원한다면 <a href="/ko/desktop/">Markwell 데스크톱</a>이 있습니다.</p>
+      <div class="share" data-share>
+  <span class="share-label">이 페이지 공유</span>
+  <button class="chip" type="button" data-share-native data-title="Markwell: 킨들·코보 하이라이트를 한곳에 모아 다시 읽기" hidden>공유</button>
+  <a class="chip" href="https://x.com/intent/post?url=https%3A%2F%2Fmarkwell.page%2Fko%2F&amp;text=Markwell%3A%20%ED%82%A8%EB%93%A4%C2%B7%EC%BD%94%EB%B3%B4%20%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8%EB%A5%BC%20%ED%95%9C%EA%B3%B3%EC%97%90%20%EB%AA%A8%EC%95%84%20%EB%8B%A4%EC%8B%9C%20%EC%9D%BD%EA%B8%B0" target="_blank" rel="noopener">X</a><a class="chip" href="https://www.threads.net/intent/post?text=Markwell%3A%20%ED%82%A8%EB%93%A4%C2%B7%EC%BD%94%EB%B3%B4%20%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8%EB%A5%BC%20%ED%95%9C%EA%B3%B3%EC%97%90%20%EB%AA%A8%EC%95%84%20%EB%8B%A4%EC%8B%9C%20%EC%9D%BD%EA%B8%B0%20https%3A%2F%2Fmarkwell.page%2Fko%2F" target="_blank" rel="noopener">Threads</a><a class="chip" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmarkwell.page%2Fko%2F" target="_blank" rel="noopener">Facebook</a><a class="chip" href="https://band.us/plugin/share?body=Markwell%3A%20%ED%82%A8%EB%93%A4%C2%B7%EC%BD%94%EB%B3%B4%20%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8%EB%A5%BC%20%ED%95%9C%EA%B3%B3%EC%97%90%20%EB%AA%A8%EC%95%84%20%EB%8B%A4%EC%8B%9C%20%EC%9D%BD%EA%B8%B0%0Ahttps%3A%2F%2Fmarkwell.page%2Fko%2F&amp;route=markwell.page" target="_blank" rel="noopener">BAND</a>
+  <button class="chip" type="button" data-copy-link data-done="링크를 복사했습니다">링크 복사</button>
+</div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/ko/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+      <p class="foot-tagline">읽은 문장을 오래 간직하세요.</p>
+      <p class="foot-made">만든 곳 <a href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=footer&utm_content=ko" target="_blank" rel="noopener">WiseMeld Technologies</a><br><span class="foot-motto" lang="en">Driven by Human. AI in the Loop.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="도구"><h2>도구</h2><ul>
+      <li><a href="/app/?lang=ko">하이라이트 앱</a></li>
+      <li><a href="/ko/quote-card-maker/">문장 카드</a></li><li><a href="/ko/desktop/">Kobo용 데스크톱 앱</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="안내"><h2>안내</h2><ul>
+      <li><a href="/ko/kindle-highlights-export/">킨들 하이라이트 내보내기</a></li><li><a href="/ko/kobo-highlights-export/">코보 하이라이트 내보내기</a></li>
+      <li><a href="/ko/kindle-highlights-to-notion/">Notion</a></li><li><a href="/ko/kindle-highlights-to-obsidian/">Obsidian</a></li><li><a href="/ko/kindle-highlights-to-anki/">Anki</a></li>
+      <li><a href="/ko/readwise-alternative/">Readwise 대안</a></li><li><a href="/ko/reading-notes/">독서 노트</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="소개"><h2>소개</h2><ul>
+      <li><a href="/ko/about/">Markwell 소개</a></li><li><a href="/ko/privacy/">개인정보 보호</a></li>
+      <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">소스 코드</a></li>
+      <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">커피 한 잔 사기</a></li>
+      
+    </ul></nav>
+  </div>
+  <nav class="foot-langs" aria-label="언어"><ul><li><a href="/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><a href="/ja/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><span aria-current="true" lang="ko">한국어</span></li></ul></nav>
+  <p class="foot-legal">© 2026 WiseMeld Technologies · 앱은 무료이며 오픈 소스(MIT)입니다.</p>
+</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="lang-hint" class="lang-hint" hidden></div>
+</body>
+</html>

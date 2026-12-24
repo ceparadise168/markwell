@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코보 하이라이트 내보내기: 직접 넣은 책까지 꺼내는 3가지 방법</title>
+<meta name="description" content="코보(Kobo) 단말기의 하이라이트와 메모를 내보내는 방법. KoboReader.sqlite, Kobo 자체 내보내기, 기기에 숨겨진 옵션을 비교합니다. 직접 넣은 책도 포함됩니다.">
+<link rel="canonical" href="https://markwell.page/ko/kobo-highlights-export/">
+<link rel="alternate" hreflang="en" href="https://markwell.page/kobo-highlights-export/">
+<link rel="alternate" hreflang="zh-TW" href="https://markwell.page/zh-tw/kobo-highlights-export/">
+<link rel="alternate" hreflang="ja" href="https://markwell.page/ja/kobo-highlights-export/">
+<link rel="alternate" hreflang="ko" href="https://markwell.page/ko/kobo-highlights-export/">
+<link rel="alternate" hreflang="x-default" href="https://markwell.page/kobo-highlights-export/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Markwell">
+<meta property="og:title" content="코보 하이라이트 내보내기: 직접 넣은 책까지 꺼내는 3가지 방법">
+<meta property="og:description" content="코보(Kobo) 단말기의 하이라이트와 메모를 내보내는 방법. KoboReader.sqlite, Kobo 자체 내보내기, 기기에 숨겨진 옵션을 비교합니다. 직접 넣은 책도 포함됩니다.">
+<meta property="og:url" content="https://markwell.page/ko/kobo-highlights-export/">
+<meta property="og:image" content="https://markwell.page/img/og/ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"코보 하이라이트와 메모를 내보내는 방법","description":"코보(Kobo) 단말기의 하이라이트와 메모를 내보내는 방법. KoboReader.sqlite, Kobo 자체 내보내기, 기기에 숨겨진 옵션을 비교합니다. 직접 넣은 책도 포함됩니다.","inLanguage":"ko","mainEntityOfPage":"https://markwell.page/ko/kobo-highlights-export/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"publisher":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"image":"https://markwell.page/img/og/ko.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/ko/"},{"@type":"ListItem","position":2,"name":"코보 하이라이트 내보내기","item":"https://markwell.page/ko/kobo-highlights-export/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"KoboReader.sqlite는 어디에 있나요?","acceptedAnswer":{"@type":"Answer","text":"코보 저장 공간 맨 위의 숨겨진 .kobo 폴더 안에 있습니다. 폴더가 보이지 않으면 먼저 숨김 파일 표시를 켜세요."}},{"@type":"Question","name":"KoboReader.sqlite를 웹사이트에서 열어도 안전한가요?","acceptedAnswer":{"@type":"Answer","text":"Markwell은 WebAssembly로 컴파일한 SQLite를 써서 파일의 사본을 브라우저 메모리에서 엽니다. 읽기만 합니다. 업로드되는 것은 없고 코보에 있는 파일은 건드리지 않습니다."}},{"@type":"Question","name":"직접 넣은 EPUB에서도 되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 데이터베이스에는 출처와 상관없이 기기의 모든 EPUB과 KEPUB의 하이라이트가 들어 있습니다. 손글씨와 펜 표시는 글자가 아니라 그림으로 저장되어 포함되지 않습니다."}},{"@type":"Question","name":"Kobo 앱에서 그은 하이라이트는 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"Kobo에서 산 책의 하이라이트는 단말기로 동기화됩니다. 단말기에 들어온 뒤에는 방법 1에 포함됩니다."}},{"@type":"Question","name":"코보에서 무언가 바뀌나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. Markwell은 기기에도 파일에도 아무것도 쓰지 않습니다."}}]}</script>
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/ko/" aria-label="Markwell"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+    <nav class="site-nav" aria-label="사이트">
+      <a href="/ko/kindle-highlights-export/">Kindle</a><a href="/ko/kobo-highlights-export/" aria-current="page">Kobo</a><a href="/ko/quote-card-maker/">문장 카드</a><a href="/ko/reading-notes/">독서 노트</a>
+    </nav>
+    <a class="btn btn-primary btn-small site-cta" href="/app/?lang=ko" data-app-link data-returning="내 서재 열기">앱 열기</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <p class="crumbs"><a href="/ko/">Markwell</a><span aria-hidden="true"> › </span><span>코보 하이라이트 내보내기</span></p>
+    <h1>코보 하이라이트와 메모를 내보내는 방법</h1>
+    <p class="lede">코보는 모든 하이라이트를 단말기 안의 데이터베이스 하나에 보관합니다. 몇 초면 읽을 수 있고, Kobo 자체 내보내기에서는 빠지는, Kobo에서 사지 않은 책까지 들어 있습니다.</p>
+    <p class="byline">최종 수정 <time datetime="2026-12-24">2026년 12월 24일</time> · 읽는 데 2분</p>
+    
+    
+    <nav class="toc" aria-label="이 글의 순서"><h2>이 글의 순서</h2><ol><li><a href="#요약">요약</a></li><li><a href="#방법-1-koboreader-sqlite-추천">방법 1: KoboReader.sqlite (추천)</a></li><li><a href="#방법-2-kobo-자체-내보내기">방법 2: Kobo 자체 내보내기</a></li><li><a href="#방법-3-숨겨진-export-highlights-옵션">방법 3: 숨겨진 “Export highlights” 옵션</a></li><li><a href="#어느-방법을-쓸까">어느 방법을 쓸까</a></li><li><a href="#다음에는-어디로">다음에는 어디로</a></li></ol></nav>
+    <div class="prose">
+<section class="cta-box" aria-label="파일이 이미 있나요?">
+  <h2 class="cta-title">파일이 이미 있나요?</h2>
+  <p>여기에 놓으면 몇 초 만에 모든 하이라이트가 펼쳐집니다.</p>
+  <div class="dropzone dropzone-compact" data-dropzone data-app="/app/?lang=ko">
+  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
+  <p class="dropzone-title">하이라이트 파일을 여기에 놓으세요</p>
+  <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
+  <div class="btn-row dropzone-actions">
+    <button class="btn btn-primary btn-large" type="button" data-pick>파일 선택</button>
+    <a class="btn btn-large" href="/app/?lang=ko&amp;sample=1">샘플 서재 보기</a>
+  </div>
+  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
+  <noscript><p><a href="/app/?lang=ko">앱 열기</a></p></noscript>
+</div>
+<p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>브라우저 안에서만 읽습니다. 업로드도, 가입도 없습니다.</span></p>
+</section>
+<p class="callout">한국에서 쓰는 코보는 메뉴가 대개 영어입니다. 그래서 아래에는 화면에 보이는 영어 메뉴 이름을 그대로 적고 뜻을 덧붙였습니다.</p>
+<h2 id="요약">요약</h2>
+<ul><li><strong>모든 책, 직접 넣은 책까지:</strong> 단말기에서 <code>KoboReader.sqlite</code>를 복사해 <a href="/app/?lang=ko">Markwell</a>에 놓습니다.</li><li><strong>Kobo 스토어에서 산 책만:</strong> kobo.com의 “Export annotations”를 씁니다.</li><li><strong>기기에서 책 한 권씩:</strong> 숨겨진 옵션을 켜서 텍스트 파일을 받습니다.</li></ul>
+<h2 id="방법-1-koboreader-sqlite-추천">방법 1: KoboReader.sqlite (추천)</h2>
+<ol class="steps"><li>코보를 USB로 컴퓨터에 연결하고 화면에서 <strong>Connect</strong>(연결)를 누릅니다.</li><li><code>KOBOeReader</code> 드라이브를 엽니다.</li><li>숨김 파일을 표시합니다. Mac에서는 Finder에서 <strong>⌘ + Shift + .</strong> 를 누르고, Windows에서는 <strong>보기 → 표시 → 숨긴 항목</strong>을 고릅니다.</li><li><code>.kobo</code> 폴더를 열고 <code>KoboReader.sqlite</code>를 찾습니다.</li><li>그 파일을 <a href="/app/?lang=ko">Markwell</a>에 놓습니다.</li></ol>
+<p>기기에 있는 모든 책의 하이라이트와 메모가 읽은 순서대로, 장별로 묶여, 날짜와 함께 나타납니다.</p>
+<p class="callout">파일은 브라우저 메모리에서 열어 읽기만 합니다. 바꾸지도 업로드하지도 않습니다. 다만 기기에 있는 원본을 고치거나 지우지는 마세요. 코보의 서재 전체가 담긴 데이터베이스입니다.</p>
+<h2 id="방법-2-kobo-자체-내보내기">방법 2: Kobo 자체 내보내기</h2>
+<ol class="steps"><li>kobo.com에 로그인해 <strong>My Books</strong>를 엽니다.</li><li>책 옆의 <strong>Actions</strong> 메뉴에서 <strong>Export annotations</strong>를 고릅니다.</li><li>형식을 골라 파일을 내려받습니다.</li></ol>
+<p>케이블 없이 되지만 한계가 있습니다. Kobo에서 샀거나 Kobo Plus로 읽은 책만 되고, 한 번에 한 권씩이며, 출판사에 따라 안 되는 책이 있고, 손글씨 표시는 빠집니다. 내보낸 파일은 30일 동안 보관됩니다.</p>
+<h2 id="방법-3-숨겨진-export-highlights-옵션">방법 3: 숨겨진 “Export highlights” 옵션</h2>
+<ol class="steps"><li>코보를 연결하고 <code>.kobo/Kobo/Kobo eReader.conf</code>를 일반 텍스트 편집기로 엽니다.</li><li><code>[FeatureSettings]</code> 줄을 찾습니다. 없으면 파일 끝에 추가합니다. 그 아래에 <code>ExportHighlights=true</code> 줄을 넣습니다.</li><li>저장하고 코보를 꺼낸 뒤, 서재에서 책을 길게 눌러 <strong>Export highlights</strong>를 고릅니다.</li></ol>
+<p>코보가 그 책 한 권의 텍스트 파일을 만듭니다. 비공식 설정이라 소프트웨어 업데이트로 사라질 수 있고, 파일에는 날짜와 장 정보가 없습니다.</p>
+
+<h2 id="어느-방법을-쓸까">어느 방법을 쓸까</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col"></th><th scope="col">KoboReader.sqlite + Markwell</th><th scope="col">kobo.com 내보내기</th><th scope="col">숨겨진 옵션</th></tr></thead><tbody><tr><th scope="row">직접 넣은 책</th><td>됨</td><td>안 됨</td><td>됨</td></tr><tr><th scope="row">모든 책을 한 번에</th><td>됨</td><td>안 됨</td><td>안 됨</td></tr><tr><th scope="row">메모, 날짜, 장</th><td>됨</td><td>일부</td><td>본문과 메모</td></tr><tr><th scope="row">케이블</th><td>필요</td><td>필요 없음</td><td>켤 때 한 번</td></tr></tbody></table></div>
+<h2 id="다음에는-어디로">다음에는 어디로</h2>
+<ul><li><a href="/ko/kindle-highlights-to-notion/">Notion</a>: 하이라이트 하나가 한 행인 데이터베이스.</li><li><a href="/ko/kindle-highlights-to-obsidian/">Obsidian</a>: 책 한 권에 Markdown 노트 하나, 장은 제목으로.</li><li><a href="/ko/kindle-highlights-to-anki/">Anki</a>: 기억하고 싶은 구절을 암기 카드로.</li><li><a href="/ko/quote-card-maker/">문장 카드</a>: 나누고 싶은 문장을 이미지로.</li></ul>
+<p>백업이 알아서 쌓이기를 원한다면 <a href="/ko/desktop/">Markwell 데스크톱</a>이 코보를 연결할 때마다 하이라이트의 사본을 남깁니다.</p>
+    </div>
+    <section class="faq"><h2 id="faq">자주 묻는 질문</h2>
+<details><summary>KoboReader.sqlite는 어디에 있나요?</summary><div class="faq-a"><p>코보 저장 공간 맨 위의 숨겨진 <code>.kobo</code> 폴더 안에 있습니다. 폴더가 보이지 않으면 먼저 숨김 파일 표시를 켜세요.</p></div></details>
+<details><summary>KoboReader.sqlite를 웹사이트에서 열어도 안전한가요?</summary><div class="faq-a"><p>Markwell은 WebAssembly로 컴파일한 SQLite를 써서 파일의 사본을 브라우저 메모리에서 엽니다. 읽기만 합니다. 업로드되는 것은 없고 코보에 있는 파일은 건드리지 않습니다.</p></div></details>
+<details><summary>직접 넣은 EPUB에서도 되나요?</summary><div class="faq-a"><p>네. 데이터베이스에는 출처와 상관없이 기기의 모든 EPUB과 KEPUB의 하이라이트가 들어 있습니다. 손글씨와 펜 표시는 글자가 아니라 그림으로 저장되어 포함되지 않습니다.</p></div></details>
+<details><summary>Kobo 앱에서 그은 하이라이트는 어떻게 되나요?</summary><div class="faq-a"><p>Kobo에서 산 책의 하이라이트는 단말기로 동기화됩니다. 단말기에 들어온 뒤에는 방법 1에 포함됩니다.</p></div></details>
+<details><summary>코보에서 무언가 바뀌나요?</summary><div class="faq-a"><p>아니요. Markwell은 기기에도 파일에도 아무것도 쓰지 않습니다.</p></div></details>
+</section>
+    <div class="share" data-share>
+  <span class="share-label">이 페이지 공유</span>
+  <button class="chip" type="button" data-share-native data-title="코보 하이라이트 내보내기: 직접 넣은 책까지 꺼내는 3가지 방법" hidden>공유</button>
+  <a class="chip" href="https://x.com/intent/post?url=https%3A%2F%2Fmarkwell.page%2Fko%2Fkobo-highlights-export%2F&amp;text=%EC%BD%94%EB%B3%B4%20%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8%20%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0%3A%20%EC%A7%81%EC%A0%91%20%EB%84%A3%EC%9D%80%20%EC%B1%85%EA%B9%8C%EC%A7%80%20%EA%BA%BC%EB%82%B4%EB%8A%94%203%EA%B0%80%EC%A7%80%20%EB%B0%A9%EB%B2%95" target="_blank" rel="noopener">X</a><a class="chip" href="https://www.threads.net/intent/post?text=%EC%BD%94%EB%B3%B4%20%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8%20%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0%3A%20%EC%A7%81%EC%A0%91%20%EB%84%A3%EC%9D%80%20%EC%B1%85%EA%B9%8C%EC%A7%80%20%EA%BA%BC%EB%82%B4%EB%8A%94%203%EA%B0%80%EC%A7%80%20%EB%B0%A9%EB%B2%95%20https%3A%2F%2Fmarkwell.page%2Fko%2Fkobo-highlights-export%2F" target="_blank" rel="noopener">Threads</a><a class="chip" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmarkwell.page%2Fko%2Fkobo-highlights-export%2F" target="_blank" rel="noopener">Facebook</a><a class="chip" href="https://band.us/plugin/share?body=%EC%BD%94%EB%B3%B4%20%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8%20%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0%3A%20%EC%A7%81%EC%A0%91%20%EB%84%A3%EC%9D%80%20%EC%B1%85%EA%B9%8C%EC%A7%80%20%EA%BA%BC%EB%82%B4%EB%8A%94%203%EA%B0%80%EC%A7%80%20%EB%B0%A9%EB%B2%95%0Ahttps%3A%2F%2Fmarkwell.page%2Fko%2Fkobo-highlights-export%2F&amp;route=markwell.page" target="_blank" rel="noopener">BAND</a>
+  <button class="chip" type="button" data-copy-link data-done="링크를 복사했습니다">링크 복사</button>
+</div>
+    
+    <aside class="madeby">
+  <p class="madeby-kicker">Markwell을 만드는 곳</p>
+  <p class="madeby-body">Markwell은 WiseMeld Technologies의 프로젝트입니다. WiseMeld는 일이 실제로 어떻게 이루어지는지 들여다보고, 그 이해를 목적이 분명하고 정밀한 도구로 만듭니다.</p>
+  <p><a class="btn btn-small" href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=article_end&utm_content=ko" target="_blank" rel="noopener">WiseMeld 방문하기 →</a></p>
+  <p class="madeby-motto" lang="en">Driven by Human. AI in the Loop.</p>
+</aside>
+    <nav class="related" aria-label="이어서 읽기"><h2>이어서 읽기</h2><ul>
+<li><a href="/ko/kindle-highlights-export/"><span class="related-title">킨들 하이라이트와 메모를 내보내는 방법</span><span class="related-desc">킨들(Kindle)에서 밑줄 친 문장과 메모를 꺼내는 방법. My Clippings.txt, 이메일 내보내기, Kindle 앱을 단계별로 설명하고, 이 파일을 모두 읽는 무료 도구를 소개합니다.</span></a></li>
+<li><a href="/ko/kindle-highlights-to-notion/"><span class="related-title">킨들·코보 하이라이트를 노션(Notion)으로 옮기는 방법</span><span class="related-desc">유료 동기화 서비스 없이 킨들·코보 하이라이트를 노션(Notion) 데이터베이스로 만드는 방법. Markwell로 CSV를 내보내 1분 만에 가져옵니다.</span></a></li>
+<li><a href="/ko/kindle-highlights-to-obsidian/"><span class="related-title">킨들·코보 하이라이트를 옵시디언(Obsidian)으로 가져오는 방법</span><span class="related-desc">킨들이나 코보의 하이라이트를 옵시디언(Obsidian)용 Markdown 노트로 만듭니다. 책 한 권에 노트 하나, 속성과 장 제목, 내 메모까지. 플러그인이 필요 없습니다.</span></a></li>
+<li><a href="/ko/kindle-highlights-to-anki/"><span class="related-title">킨들·코보 하이라이트를 Anki 암기 카드로 만드는 방법</span><span class="related-desc">킨들이나 코보의 하이라이트를 Anki 암기 카드로 만듭니다. 킨들에서 찾아본 영어 단어는 예문이 붙은 단어 카드가 됩니다. 무료이고, 브라우저 안에서 끝나며, 가져오기는 클릭 두 번입니다.</span></a></li>
+</ul></nav>
+  </article>
+</main>
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/ko/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+      <p class="foot-tagline">읽은 문장을 오래 간직하세요.</p>
+      <p class="foot-made">만든 곳 <a href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=footer&utm_content=ko" target="_blank" rel="noopener">WiseMeld Technologies</a><br><span class="foot-motto" lang="en">Driven by Human. AI in the Loop.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="도구"><h2>도구</h2><ul>
+      <li><a href="/app/?lang=ko">하이라이트 앱</a></li>
+      <li><a href="/ko/quote-card-maker/">문장 카드</a></li><li><a href="/ko/desktop/">Kobo용 데스크톱 앱</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="안내"><h2>안내</h2><ul>
+      <li><a href="/ko/kindle-highlights-export/">킨들 하이라이트 내보내기</a></li><li><a href="/ko/kobo-highlights-export/">코보 하이라이트 내보내기</a></li>
+      <li><a href="/ko/kindle-highlights-to-notion/">Notion</a></li><li><a href="/ko/kindle-highlights-to-obsidian/">Obsidian</a></li><li><a href="/ko/kindle-highlights-to-anki/">Anki</a></li>
+      <li><a href="/ko/readwise-alternative/">Readwise 대안</a></li><li><a href="/ko/reading-notes/">독서 노트</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="소개"><h2>소개</h2><ul>
+      <li><a href="/ko/about/">Markwell 소개</a></li><li><a href="/ko/privacy/">개인정보 보호</a></li>
+      <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">소스 코드</a></li>
+      <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">커피 한 잔 사기</a></li>
+      
+    </ul></nav>
+  </div>
+  <nav class="foot-langs" aria-label="언어"><ul><li><a href="/kobo-highlights-export/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/kobo-highlights-export/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><a href="/ja/kobo-highlights-export/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><span aria-current="true" lang="ko">한국어</span></li></ul></nav>
+  <p class="foot-legal">© 2026 WiseMeld Technologies · 앱은 무료이며 오픈 소스(MIT)입니다.</p>
+</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="lang-hint" class="lang-hint" hidden></div>
+</body>
+</html>

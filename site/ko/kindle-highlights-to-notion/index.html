@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>킨들 하이라이트를 노션으로 옮기기: 무료, 구독 없이</title>
+<meta name="description" content="유료 동기화 서비스 없이 킨들·코보 하이라이트를 노션(Notion) 데이터베이스로 만드는 방법. Markwell로 CSV를 내보내 1분 만에 가져옵니다.">
+<link rel="canonical" href="https://markwell.page/ko/kindle-highlights-to-notion/">
+<link rel="alternate" hreflang="en" href="https://markwell.page/kindle-highlights-to-notion/">
+<link rel="alternate" hreflang="zh-TW" href="https://markwell.page/zh-tw/kindle-highlights-to-notion/">
+<link rel="alternate" hreflang="ja" href="https://markwell.page/ja/kindle-highlights-to-notion/">
+<link rel="alternate" hreflang="ko" href="https://markwell.page/ko/kindle-highlights-to-notion/">
+<link rel="alternate" hreflang="x-default" href="https://markwell.page/kindle-highlights-to-notion/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Markwell">
+<meta property="og:title" content="킨들 하이라이트를 노션으로 옮기기: 무료, 구독 없이">
+<meta property="og:description" content="유료 동기화 서비스 없이 킨들·코보 하이라이트를 노션(Notion) 데이터베이스로 만드는 방법. Markwell로 CSV를 내보내 1분 만에 가져옵니다.">
+<meta property="og:url" content="https://markwell.page/ko/kindle-highlights-to-notion/">
+<meta property="og:image" content="https://markwell.page/img/og/ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"킨들·코보 하이라이트를 노션(Notion)으로 옮기는 방법","description":"유료 동기화 서비스 없이 킨들·코보 하이라이트를 노션(Notion) 데이터베이스로 만드는 방법. Markwell로 CSV를 내보내 1분 만에 가져옵니다.","inLanguage":"ko","mainEntityOfPage":"https://markwell.page/ko/kindle-highlights-to-notion/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"publisher":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"image":"https://markwell.page/img/og/ko.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/ko/"},{"@type":"ListItem","position":2,"name":"하이라이트를 Notion으로","item":"https://markwell.page/ko/kindle-highlights-to-notion/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"코보나 tolino의 하이라이트로도 되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 어느 단말기의 하이라이트든 순서는 같습니다."}},{"@type":"Question","name":"노션 유료 요금제가 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. CSV 가져오기는 무료 요금제에 포함되어 있습니다."}},{"@type":"Question","name":"왜 구절이 첫 번째 열인가요?","acceptedAnswer":{"@type":"Answer","text":"노션은 첫 번째 열을 각 행의 제목으로 삼습니다. 구절 그 자체가 가장 쓸모 있는 제목이기 때문입니다."}},{"@type":"Question","name":"Markwell에서 노션으로 자동 동기화할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"할 수 없습니다. Markwell에는 서버가 없고 내 계정에 접속하지도 않습니다. 그래서 개인정보가 지켜지고 무료일 수 있습니다."}}]}</script>
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/ko/" aria-label="Markwell"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+    <nav class="site-nav" aria-label="사이트">
+      <a href="/ko/kindle-highlights-export/">Kindle</a><a href="/ko/kobo-highlights-export/">Kobo</a><a href="/ko/quote-card-maker/">문장 카드</a><a href="/ko/reading-notes/">독서 노트</a>
+    </nav>
+    <a class="btn btn-primary btn-small site-cta" href="/app/?lang=ko" data-app-link data-returning="내 서재 열기">앱 열기</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <p class="crumbs"><a href="/ko/">Markwell</a><span aria-hidden="true"> › </span><span>하이라이트를 Notion으로</span></p>
+    <h1>킨들·코보 하이라이트를 노션(Notion)으로 옮기는 방법</h1>
+    <p class="lede">하이라이트를 노션에 모아 두는 데 유료 동기화 서비스가 꼭 필요한 것은 아닙니다. 표로 내보내 가져오면 책별로 걸러 볼 수 있는 데이터베이스가 만들어집니다.</p>
+    <p class="byline">최종 수정 <time datetime="2026-12-24">2026년 12월 24일</time> · 읽는 데 1분</p>
+    
+    
+    <nav class="toc" aria-label="이 글의 순서"><h2>이 글의 순서</h2><ol><li><a href="#만들어지는-것">만들어지는 것</a></li><li><a href="#순서">순서</a></li><li><a href="#만들어-두면-좋은-보기">만들어 두면 좋은 보기</a></li><li><a href="#나중에-늘어난-하이라이트-더하기">나중에 늘어난 하이라이트 더하기</a></li><li><a href="#무료냐-자동이냐">무료냐, 자동이냐</a></li></ol></nav>
+    <div class="prose">
+<section class="cta-box" aria-label="파일이 이미 있나요?">
+  <h2 class="cta-title">파일이 이미 있나요?</h2>
+  <p>여기에 놓으면 몇 초 만에 모든 하이라이트가 펼쳐집니다.</p>
+  <div class="dropzone dropzone-compact" data-dropzone data-app="/app/?lang=ko">
+  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
+  <p class="dropzone-title">하이라이트 파일을 여기에 놓으세요</p>
+  <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
+  <div class="btn-row dropzone-actions">
+    <button class="btn btn-primary btn-large" type="button" data-pick>파일 선택</button>
+    <a class="btn btn-large" href="/app/?lang=ko&amp;sample=1">샘플 서재 보기</a>
+  </div>
+  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
+  <noscript><p><a href="/app/?lang=ko">앱 열기</a></p></noscript>
+</div>
+<p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>브라우저 안에서만 읽습니다. 업로드도, 가입도 없습니다.</span></p>
+</section>
+<h2 id="만들어지는-것">만들어지는 것</h2>
+<p>하이라이트 하나가 한 행인 노션 데이터베이스입니다. 구절, 책 제목, 저자, 내 메모, 날짜, 쪽수 또는 위치, 즐겨찾기 여부가 들어갑니다.</p>
+<h2 id="순서">순서</h2>
+<ol class="steps"><li><a href="/ko/kindle-highlights-export/">킨들</a>이나 <a href="/ko/kobo-highlights-export/">코보</a>에서 하이라이트 파일을 꺼냅니다.</li><li><a href="/app/?lang=ko">Markwell</a>에 놓고 <strong>내보내기</strong>를 엽니다.</li><li><strong>Notion</strong>을 골라 CSV 파일을 내려받습니다.</li><li>노션 사이드바에서 <strong>가져오기</strong>를 누르고 <strong>CSV</strong>를 골라 파일을 선택합니다.</li><li>데이터베이스가 만들어집니다. <strong>Book</strong> 열을 ‘선택’ 유형으로, <strong>Date</strong> 열을 ‘날짜’ 유형으로 바꾸면 그룹화, 정렬, 필터를 쓸 수 있습니다.</li></ol>
+<h2 id="만들어-두면-좋은-보기">만들어 두면 좋은 보기</h2>
+<ul><li><strong>책별로:</strong> Book 열로 그룹화한 리스트나 보드.</li><li><strong>아끼는 문장:</strong> Favorite가 ‘Yes’인 것만 필터.</li><li><strong>올해 읽은 것:</strong> Date로 필터하고 최신순으로 정렬.</li></ul>
+
+<h2 id="나중에-늘어난-하이라이트-더하기">나중에 늘어난 하이라이트 더하기</h2>
+<p>데이터베이스 메뉴에서 <strong>CSV 병합</strong>(Merge with CSV)을 고르면 새로 내보낸 행을 추가할 수 있습니다. 노션은 병합할 때 중복을 걸러 주지 않으므로, 새 책만 내보내거나(Markwell의 <strong>고른 책</strong>에서 지정합니다) 데이터베이스를 새로 가져와 바꾸세요.</p>
+<h2 id="무료냐-자동이냐">무료냐, 자동이냐</h2>
+<p>Readwise 같은 서비스는 월 구독료를 받고 노션으로 자동 동기화해 줍니다. 위의 방법은 무료이고, 가져오기 한 번에 2분쯤 걸립니다. 일 년에 몇 번 하는 일이라면 충분히 남는 장사입니다. <a href="/ko/readwise-alternative/">솔직한 비교</a>도 읽어 보세요.</p>
+    </div>
+    <section class="faq"><h2 id="faq">자주 묻는 질문</h2>
+<details><summary>코보나 tolino의 하이라이트로도 되나요?</summary><div class="faq-a"><p>네. 어느 단말기의 하이라이트든 순서는 같습니다.</p></div></details>
+<details><summary>노션 유료 요금제가 필요한가요?</summary><div class="faq-a"><p>아니요. CSV 가져오기는 무료 요금제에 포함되어 있습니다.</p></div></details>
+<details><summary>왜 구절이 첫 번째 열인가요?</summary><div class="faq-a"><p>노션은 첫 번째 열을 각 행의 제목으로 삼습니다. 구절 그 자체가 가장 쓸모 있는 제목이기 때문입니다.</p></div></details>
+<details><summary>Markwell에서 노션으로 자동 동기화할 수 있나요?</summary><div class="faq-a"><p>할 수 없습니다. Markwell에는 서버가 없고 내 계정에 접속하지도 않습니다. 그래서 개인정보가 지켜지고 무료일 수 있습니다.</p></div></details>
+</section>
+    <div class="share" data-share>
+  <span class="share-label">이 페이지 공유</span>
+  <button class="chip" type="button" data-share-native data-title="킨들 하이라이트를 노션으로 옮기기: 무료, 구독 없이" hidden>공유</button>
+  <a class="chip" href="https://x.com/intent/post?url=https%3A%2F%2Fmarkwell.page%2Fko%2Fkindle-highlights-to-notion%2F&amp;text=%ED%82%A8%EB%93%A4%20%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8%EB%A5%BC%20%EB%85%B8%EC%85%98%EC%9C%BC%EB%A1%9C%20%EC%98%AE%EA%B8%B0%EA%B8%B0%3A%20%EB%AC%B4%EB%A3%8C%2C%20%EA%B5%AC%EB%8F%85%20%EC%97%86%EC%9D%B4" target="_blank" rel="noopener">X</a><a class="chip" href="https://www.threads.net/intent/post?text=%ED%82%A8%EB%93%A4%20%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8%EB%A5%BC%20%EB%85%B8%EC%85%98%EC%9C%BC%EB%A1%9C%20%EC%98%AE%EA%B8%B0%EA%B8%B0%3A%20%EB%AC%B4%EB%A3%8C%2C%20%EA%B5%AC%EB%8F%85%20%EC%97%86%EC%9D%B4%20https%3A%2F%2Fmarkwell.page%2Fko%2Fkindle-highlights-to-notion%2F" target="_blank" rel="noopener">Threads</a><a class="chip" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmarkwell.page%2Fko%2Fkindle-highlights-to-notion%2F" target="_blank" rel="noopener">Facebook</a><a class="chip" href="https://band.us/plugin/share?body=%ED%82%A8%EB%93%A4%20%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8%EB%A5%BC%20%EB%85%B8%EC%85%98%EC%9C%BC%EB%A1%9C%20%EC%98%AE%EA%B8%B0%EA%B8%B0%3A%20%EB%AC%B4%EB%A3%8C%2C%20%EA%B5%AC%EB%8F%85%20%EC%97%86%EC%9D%B4%0Ahttps%3A%2F%2Fmarkwell.page%2Fko%2Fkindle-highlights-to-notion%2F&amp;route=markwell.page" target="_blank" rel="noopener">BAND</a>
+  <button class="chip" type="button" data-copy-link data-done="링크를 복사했습니다">링크 복사</button>
+</div>
+    
+    <aside class="madeby">
+  <p class="madeby-kicker">Markwell을 만드는 곳</p>
+  <p class="madeby-body">Markwell은 WiseMeld Technologies의 프로젝트입니다. WiseMeld는 일이 실제로 어떻게 이루어지는지 들여다보고, 그 이해를 목적이 분명하고 정밀한 도구로 만듭니다.</p>
+  <p><a class="btn btn-small" href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=article_end&utm_content=ko" target="_blank" rel="noopener">WiseMeld 방문하기 →</a></p>
+  <p class="madeby-motto" lang="en">Driven by Human. AI in the Loop.</p>
+</aside>
+    <nav class="related" aria-label="이어서 읽기"><h2>이어서 읽기</h2><ul>
+<li><a href="/ko/kindle-highlights-export/"><span class="related-title">킨들 하이라이트와 메모를 내보내는 방법</span><span class="related-desc">킨들(Kindle)에서 밑줄 친 문장과 메모를 꺼내는 방법. My Clippings.txt, 이메일 내보내기, Kindle 앱을 단계별로 설명하고, 이 파일을 모두 읽는 무료 도구를 소개합니다.</span></a></li>
+<li><a href="/ko/kobo-highlights-export/"><span class="related-title">코보 하이라이트와 메모를 내보내는 방법</span><span class="related-desc">코보(Kobo) 단말기의 하이라이트와 메모를 내보내는 방법. KoboReader.sqlite, Kobo 자체 내보내기, 기기에 숨겨진 옵션을 비교합니다. 직접 넣은 책도 포함됩니다.</span></a></li>
+<li><a href="/ko/kindle-highlights-to-obsidian/"><span class="related-title">킨들·코보 하이라이트를 옵시디언(Obsidian)으로 가져오는 방법</span><span class="related-desc">킨들이나 코보의 하이라이트를 옵시디언(Obsidian)용 Markdown 노트로 만듭니다. 책 한 권에 노트 하나, 속성과 장 제목, 내 메모까지. 플러그인이 필요 없습니다.</span></a></li>
+<li><a href="/ko/readwise-alternative/"><span class="related-title">하이라이트 정리만 필요하다면, 무료 Readwise 대안</span><span class="related-desc">Readwise는 훌륭한 서비스지만 구독제입니다. 단말기의 하이라이트를 검색하고, 복습하고, 내보내는 것으로 충분하다면 Markwell은 무료이고 가입도 필요 없습니다.</span></a></li>
+</ul></nav>
+  </article>
+</main>
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/ko/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+      <p class="foot-tagline">읽은 문장을 오래 간직하세요.</p>
+      <p class="foot-made">만든 곳 <a href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=footer&utm_content=ko" target="_blank" rel="noopener">WiseMeld Technologies</a><br><span class="foot-motto" lang="en">Driven by Human. AI in the Loop.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="도구"><h2>도구</h2><ul>
+      <li><a href="/app/?lang=ko">하이라이트 앱</a></li>
+      <li><a href="/ko/quote-card-maker/">문장 카드</a></li><li><a href="/ko/desktop/">Kobo용 데스크톱 앱</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="안내"><h2>안내</h2><ul>
+      <li><a href="/ko/kindle-highlights-export/">킨들 하이라이트 내보내기</a></li><li><a href="/ko/kobo-highlights-export/">코보 하이라이트 내보내기</a></li>
+      <li><a href="/ko/kindle-highlights-to-notion/">Notion</a></li><li><a href="/ko/kindle-highlights-to-obsidian/">Obsidian</a></li><li><a href="/ko/kindle-highlights-to-anki/">Anki</a></li>
+      <li><a href="/ko/readwise-alternative/">Readwise 대안</a></li><li><a href="/ko/reading-notes/">독서 노트</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="소개"><h2>소개</h2><ul>
+      <li><a href="/ko/about/">Markwell 소개</a></li><li><a href="/ko/privacy/">개인정보 보호</a></li>
+      <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">소스 코드</a></li>
+      <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">커피 한 잔 사기</a></li>
+      
+    </ul></nav>
+  </div>
+  <nav class="foot-langs" aria-label="언어"><ul><li><a href="/kindle-highlights-to-notion/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/kindle-highlights-to-notion/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><a href="/ja/kindle-highlights-to-notion/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><span aria-current="true" lang="ko">한국어</span></li></ul></nav>
+  <p class="foot-legal">© 2026 WiseMeld Technologies · 앱은 무료이며 오픈 소스(MIT)입니다.</p>
+</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="lang-hint" class="lang-hint" hidden></div>
+</body>
+</html>
