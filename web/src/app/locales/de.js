@@ -257,7 +257,7 @@ export default {
   "export.opt_frontmatter": "Eigenschaften (YAML-Frontmatter) zu jeder Notiz hinzufügen",
   "export.opt_meta": "Seite und Datum angeben",
   "export.opt_bullets": "Aufzählung statt Zitatblöcken",
-  "export.download": "{format}-Datei herunterladen",
+  "export.download": "Datei herunterladen ({format})",
   "export.copy": "In die Zwischenablage kopieren",
   "export.copied": "In die Zwischenablage kopiert",
   "export.summary": "{highlights} · {books}",

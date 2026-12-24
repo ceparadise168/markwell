@@ -120,7 +120,15 @@ body {
 /* Chinese headings break after punctuation, not in the middle of a phrase;
    a phrase too long for the line may still break rather than overflow. */
 :lang(zh-TW) :is(h1, h2, h3) { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
-:lang(de), :lang(nl) { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4; }
+/* Only really long words, and never closer than five letters to either end:
+   with looser limits the browser's dictionaries split loanwords and names in
+   the wrong place ("flas-hcards", "Paperw-hite"). File names are never split. */
+:lang(de), :lang(nl) {
+  hyphens: auto; -webkit-hyphens: auto;
+  hyphenate-limit-chars: 14 5 5;
+  -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 5;
+}
+:root :is(code, kbd, samp, pre) { hyphens: none; -webkit-hyphens: none; }
 :lang(zh-TW), :lang(ja) { text-autospace: normal; }
 
 h1, h2, h3 {
