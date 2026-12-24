@@ -2,7 +2,10 @@
    has the same pages and keys, but is written for its own readers, not
    translated line by line. */
 
-export default {
+import { typo } from "../../app/locales/en.js";
+import { mapStrings } from "../strings.mjs";
+
+export default mapStrings({
   locale: "en",
   order: ["kindle", "kobo"],          // which e-readers lead in this market
   share: ["x", "facebook", "whatsapp", "email"],
@@ -625,4 +628,4 @@ Markwell currently shows no advertising. If guide pages carry ads in the future,
 Some guide pages (never the app) show advertisements served by Google AdSense. Google and its partners use cookies or similar identifiers to show and measure ads and, where you agree, to personalise them. If you are in the European Economic Area, the United Kingdom or Switzerland, you are asked for your choice before that happens, and you can change it at any time under "Privacy and cookie settings" at the foot of those pages. Google explains [how it uses information from sites that use its services](https://policies.google.com/technologies/partner-sites), and you can adjust ad personalisation in [Google's ad settings](https://adssettings.google.com/).`,
     },
   },
-};
+}, typo);

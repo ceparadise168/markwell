@@ -1,5 +1,12 @@
-/* Markwell web — English (the source every other locale is held to, key for key). */
-export default {
+/* Markwell web — English (the source every other locale is held to, key for key).
+   Written with plain apostrophes so the file stays easy to type; `typo()` sets
+   them as typographic ones (you’ve, the publisher’s) when the file loads. */
+
+export function typo(text) {
+  return text.replace(/(\p{L})'(?=\p{L}|[\s.,;:!?)]|$)/gu, "$1’");
+}
+
+const strings = {
   "common.ok": "OK",
   "common.cancel": "Cancel",
   "common.close": "Close",
@@ -320,3 +327,5 @@ export default {
   "vocab.empty": "No vocabulary yet. Drop vocab.db from a Kindle (in system/vocabulary) to see the words you looked up.",
   "vocab.more": "…and {n} more in the export",
 };
+
+export default Object.fromEntries(Object.entries(strings).map(([key, text]) => [key, typo(text)]));

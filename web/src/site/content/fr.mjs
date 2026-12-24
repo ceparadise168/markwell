@@ -11,15 +11,9 @@
    guillemets) au chargement. */
 
 import { typo } from "../../app/locales/fr.js";
+import { mapStrings } from "../strings.mjs";
 
-const deep = (value) => (
-  typeof value === "string" ? typo(value)
-    : Array.isArray(value) ? value.map(deep)
-    : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, deep(v)]))
-    : value
-);
-
-export default deep({
+export default mapStrings({
   locale: "fr",
   order: ["kindle", "kobo"],
   share: ["whatsapp", "facebook", "x", "email"],
@@ -650,4 +644,4 @@ Markwell n’affiche actuellement aucune publicité. Si des pages de guides en a
 Certaines pages de guides (jamais l’application) affichent des annonces diffusées par Google AdSense. Google et ses partenaires utilisent des cookies ou des identifiants similaires pour diffuser et mesurer les annonces et, si vous l’acceptez, pour les personnaliser. Dans l’Espace économique européen, au Royaume-Uni et en Suisse, votre choix vous est demandé au préalable (article 6, paragraphe 1, point a, du RGPD), et vous pouvez le modifier à tout moment sous « Confidentialité et cookies », au bas de ces pages. Google explique [comment il utilise les informations provenant des sites qui recourent à ses services](https://policies.google.com/technologies/partner-sites), et la personnalisation des annonces se règle dans les [paramètres des annonces de Google](https://adssettings.google.com/).`,
     },
   },
-});
+}, typo);
