@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kobo 劃線、筆記匯出教學：三種方法，含自己放的書</title>
+<meta name="description" content="把 Kobo 閱讀器裡的劃線和筆記匯出來，連自己放進去的 EPUB 也包含：KoboReader.sqlite、Kobo 官方匯出，以及機器上的隱藏選項，逐步教學。">
+<link rel="canonical" href="https://markwell.page/zh-tw/kobo-highlights-export/">
+<link rel="alternate" hreflang="en" href="https://markwell.page/kobo-highlights-export/">
+<link rel="alternate" hreflang="zh-TW" href="https://markwell.page/zh-tw/kobo-highlights-export/">
+<link rel="alternate" hreflang="ja" href="https://markwell.page/ja/kobo-highlights-export/">
+<link rel="alternate" hreflang="x-default" href="https://markwell.page/kobo-highlights-export/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Markwell">
+<meta property="og:title" content="Kobo 劃線、筆記匯出教學：三種方法，含自己放的書">
+<meta property="og:description" content="把 Kobo 閱讀器裡的劃線和筆記匯出來，連自己放進去的 EPUB 也包含：KoboReader.sqlite、Kobo 官方匯出，以及機器上的隱藏選項，逐步教學。">
+<meta property="og:url" content="https://markwell.page/zh-tw/kobo-highlights-export/">
+<meta property="og:image" content="https://markwell.page/img/og/zh-tw.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Kobo 的劃線與筆記，怎麼匯出？","description":"把 Kobo 閱讀器裡的劃線和筆記匯出來，連自己放進去的 EPUB 也包含：KoboReader.sqlite、Kobo 官方匯出，以及機器上的隱藏選項，逐步教學。","inLanguage":"zh-TW","mainEntityOfPage":"https://markwell.page/zh-tw/kobo-highlights-export/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"publisher":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"image":"https://markwell.page/img/og/zh-tw.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/zh-tw/"},{"@type":"ListItem","position":2,"name":"匯出 Kobo 劃線","item":"https://markwell.page/zh-tw/kobo-highlights-export/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"KoboReader.sqlite 在哪裡？","acceptedAnswer":{"@type":"Answer","text":"在 Kobo 儲存空間最上層、隱藏的 .kobo 資料夾裡。如果看不到這個資料夾，請先打開「顯示隱藏檔」。"}},{"@type":"Question","name":"在網站上打開 KoboReader.sqlite 安全嗎？","acceptedAnswer":{"@type":"Answer","text":"Markwell 用編譯成 WebAssembly 的 SQLite，在瀏覽器的記憶體裡打開檔案的副本，只讀不寫。沒有任何東西會上傳，Kobo 上的檔案也不會被碰到。"}},{"@type":"Question","name":"自己放進去的 EPUB、圖書館借的書也有嗎？","acceptedAnswer":{"@type":"Answer","text":"有。資料庫裡有裝置上每一本 EPUB 和 KEPUB 的劃線，不管書是從哪裡來的。手寫和觸控筆的標記是以圖形儲存，不是文字，所以不包含在內。"}},{"@type":"Question","name":"在 Kobo App 裡劃的線呢？","acceptedAnswer":{"@type":"Answer","text":"在 Kobo 書城買的書，App 裡的劃線會同步到閱讀器。同步過去之後，方法一就讀得到。"}},{"@type":"Question","name":"這會改到我 Kobo 上的任何東西嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。Markwell 從不寫入裝置，也不寫入那個檔案。"}}]}</script>
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/zh-tw/" aria-label="Markwell"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+    <nav class="site-nav" aria-label="網站導覽">
+      <a href="/zh-tw/kobo-highlights-export/" aria-current="page">Kobo</a><a href="/zh-tw/kindle-highlights-export/">Kindle</a><a href="/zh-tw/quote-card-maker/">金句圖卡</a><a href="/zh-tw/reading-notes/">讀書筆記</a>
+    </nav>
+    <a class="btn btn-primary btn-small site-cta" href="/app/?lang=zh-TW" data-app-link data-returning="打開我的書櫃">開始使用</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <p class="crumbs"><a href="/zh-tw/">Markwell</a><span aria-hidden="true"> › </span><span>匯出 Kobo 劃線</span></p>
+    <h1>Kobo 的劃線與筆記，怎麼匯出？</h1>
+    <p class="lede">Kobo 把每一則劃線都存在閱讀器裡的一個資料庫。幾秒鐘就能把它讀出來，連不是在 Kobo 買的書也在裡面，這正是官方匯出做不到的。</p>
+    <p class="byline">更新於 <time datetime="2026-12-24">2026年12月24日</time> · 閱讀約 2 分鐘</p>
+    
+    
+    <nav class="toc" aria-label="本頁內容"><h2>本頁內容</h2><ol><li><a href="#先講結論">先講結論</a></li><li><a href="#方法一-koboreader-sqlite-推薦">方法一：KoboReader.sqlite（推薦）</a></li><li><a href="#方法二-kobo-官方的匯出">方法二：Kobo 官方的匯出</a></li><li><a href="#方法三-隱藏的-匯出劃線-選項">方法三：隱藏的「匯出劃線」選項</a></li><li><a href="#該用哪一種">該用哪一種？</a></li><li><a href="#接下來可以帶去哪裡">接下來可以帶去哪裡</a></li></ol></nav>
+    <div class="prose">
+<section class="cta-box" aria-label="檔案已經在手邊了？">
+  <h2 class="cta-title">檔案已經在手邊了？</h2>
+  <p>拖進來，幾秒鐘就能看到每一則劃線。</p>
+  <div class="dropzone dropzone-compact" data-dropzone data-app="/app/?lang=zh-TW">
+  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
+  <p class="dropzone-title">把劃線檔拖到這裡</p>
+  <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
+  <div class="btn-row dropzone-actions">
+    <button class="btn btn-primary btn-large" type="button" data-pick>選擇檔案</button>
+    <a class="btn btn-large" href="/app/?lang=zh-TW&amp;sample=1">看看範例書櫃</a>
+  </div>
+  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
+  <noscript><p><a href="/app/?lang=zh-TW">打開工具</a></p></noscript>
+</div>
+<p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>只在你的瀏覽器裡讀取。不上傳，免帳號。</span></p>
+</section>
+<h2 id="先講結論">先講結論</h2>
+<ul><li><strong>所有的書，包含自己放進去的：</strong> 從閱讀器複製 <code>KoboReader.sqlite</code>，拖進 <a href="/app/?lang=zh-TW">Markwell</a>。</li><li><strong>只要 Kobo 書城買的書：</strong> 用 kobo.com 上的匯出功能。</li><li><strong>只要一本書、想在機器上完成：</strong> 打開一個隱藏選項，直接拿到文字檔。</li></ul>
+<h2 id="方法一-koboreader-sqlite-推薦">方法一：KoboReader.sqlite（推薦）</h2>
+<ol class="steps"><li>用 USB 線把 Kobo 接上電腦，在閱讀器螢幕上點<strong>連接</strong>。</li><li>打開名為 <code>KOBOeReader</code> 的磁碟。</li><li>顯示隱藏檔。Mac 在 Finder 裡按 <strong>⌘ + Shift + .</strong>；Windows 在檔案總管選<strong>檢視 → 顯示 → 隱藏的項目</strong>。</li><li>打開 <code>.kobo</code> 資料夾，找到 <code>KoboReader.sqlite</code>。</li><li>把它拖進 <a href="/app/?lang=zh-TW">Markwell</a>。</li></ol>
+<p>裝置上每一本書的劃線和筆記都會出現，照閱讀順序排列、依章節分組，還附上日期。</p>
+<p class="callout">這個檔案是在瀏覽器的記憶體裡打開的，只讀不寫，不會被更動，也不會被上傳。不過請不要在閱讀器上編輯或刪除它：那是 Kobo 整個書櫃的資料庫。</p>
+<h2 id="方法二-kobo-官方的匯出">方法二：Kobo 官方的匯出</h2>
+<ol class="steps"><li>登入 kobo.com，打開<strong>我的書籍</strong>。</li><li>點書本旁邊的選單（Actions），選擇匯出註釋（Export annotations）。</li><li>選一種格式，下載檔案。</li></ol>
+<p>不必接線是它的優點，但限制不少：只有在 Kobo 書城買的書或 Kobo Plus 讀的書、一次只能一本、不是每家出版社都開放，手寫的標記也不會匯出。匯出的檔案只保留 30 天。這項功能在各地區開放的時間不一，如果你的帳號裡沒有，就用方法一。</p>
+<h2 id="方法三-隱藏的-匯出劃線-選項">方法三：隱藏的「匯出劃線」選項</h2>
+<ol class="steps"><li>把 Kobo 接上電腦，用純文字編輯器打開 <code>.kobo/Kobo/Kobo eReader.conf</code>。</li><li>找到 <code>[FeatureSettings]</code> 這一行；如果沒有，就自己加在檔案最後。在它下面加一行 <code>ExportHighlights=true</code>。</li><li>存檔、退出 Kobo。接著在書櫃裡長按一本書，選單裡會多出匯出劃線（Export highlights）的選項。</li></ol>
+<p>Kobo 會幫那一本書寫出一個文字檔。這是非官方的設定，系統更新後可能會消失，而且匯出的檔案沒有日期，也沒有章節。</p>
+
+<h2 id="該用哪一種">該用哪一種？</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col"></th><th scope="col">KoboReader.sqlite + Markwell</th><th scope="col">kobo.com 匯出</th><th scope="col">隱藏選項</th></tr></thead><tbody><tr><th scope="row">自己放進去的書</th><td>有</td><td>沒有</td><td>有</td></tr><tr><th scope="row">一次匯出所有的書</th><td>可以</td><td>不行</td><td>不行</td></tr><tr><th scope="row">筆記、日期、章節</th><td>都有</td><td>部分</td><td>只有文字和筆記</td></tr><tr><th scope="row">需要接線</th><td>需要</td><td>不用</td><td>開啟設定時接一次</td></tr></tbody></table></div>
+<h2 id="接下來可以帶去哪裡">接下來可以帶去哪裡</h2>
+<ul><li><a href="/zh-tw/kindle-highlights-to-obsidian/">Obsidian</a>：每本書一則 Markdown 筆記，章節變成標題。</li><li><a href="/zh-tw/kindle-highlights-to-notion/">Notion</a>：一則劃線一列的資料庫。</li><li><a href="/zh-tw/kindle-highlights-to-anki/">Anki</a>：把值得記住的段落做成字卡。</li><li><a href="/zh-tw/quote-card-maker/">金句圖卡</a>：把值得分享的句子做成圖。</li></ul>
+<p>想要自動留存每一次備份？<a href="/zh-tw/desktop/">桌面版 Markwell</a> 會在你每次接上 Kobo 時，幫劃線存一份快照。</p>
+    </div>
+    <section class="faq"><h2 id="faq">常見問題</h2>
+<details><summary>KoboReader.sqlite 在哪裡？</summary><div class="faq-a"><p>在 Kobo 儲存空間最上層、隱藏的 <code>.kobo</code> 資料夾裡。如果看不到這個資料夾，請先打開「顯示隱藏檔」。</p></div></details>
+<details><summary>在網站上打開 KoboReader.sqlite 安全嗎？</summary><div class="faq-a"><p>Markwell 用編譯成 WebAssembly 的 SQLite，在瀏覽器的記憶體裡打開檔案的副本，只讀不寫。沒有任何東西會上傳，Kobo 上的檔案也不會被碰到。</p></div></details>
+<details><summary>自己放進去的 EPUB、圖書館借的書也有嗎？</summary><div class="faq-a"><p>有。資料庫裡有裝置上每一本 EPUB 和 KEPUB 的劃線，不管書是從哪裡來的。手寫和觸控筆的標記是以圖形儲存，不是文字，所以不包含在內。</p></div></details>
+<details><summary>在 Kobo App 裡劃的線呢？</summary><div class="faq-a"><p>在 Kobo 書城買的書，App 裡的劃線會同步到閱讀器。同步過去之後，方法一就讀得到。</p></div></details>
+<details><summary>這會改到我 Kobo 上的任何東西嗎？</summary><div class="faq-a"><p>不會。Markwell 從不寫入裝置，也不寫入那個檔案。</p></div></details>
+</section>
+    <div class="share" data-share>
+  <span class="share-label">分享這一頁</span>
+  <button class="chip" type="button" data-share-native data-title="Kobo 劃線、筆記匯出教學：三種方法，含自己放的書" hidden>分享</button>
+  <a class="chip" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fmarkwell.page%2Fzh-tw%2Fkobo-highlights-export%2F" target="_blank" rel="noopener">LINE</a><a class="chip" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmarkwell.page%2Fzh-tw%2Fkobo-highlights-export%2F" target="_blank" rel="noopener">Facebook</a><a class="chip" href="https://www.threads.net/intent/post?text=Kobo%20%E5%8A%83%E7%B7%9A%E3%80%81%E7%AD%86%E8%A8%98%E5%8C%AF%E5%87%BA%E6%95%99%E5%AD%B8%EF%BC%9A%E4%B8%89%E7%A8%AE%E6%96%B9%E6%B3%95%EF%BC%8C%E5%90%AB%E8%87%AA%E5%B7%B1%E6%94%BE%E7%9A%84%E6%9B%B8%20https%3A%2F%2Fmarkwell.page%2Fzh-tw%2Fkobo-highlights-export%2F" target="_blank" rel="noopener">Threads</a>
+  <button class="chip" type="button" data-copy-link data-done="連結已複製">複製連結</button>
+</div>
+    
+    <aside class="madeby">
+  <p class="madeby-kicker">誰做了 Markwell</p>
+  <p class="madeby-body">Markwell 是 WiseMeld Technologies 的作品。WiseMeld 研究工作實際上是怎麼進行的，再把這份理解做成精準、有目的的工具。</p>
+  <p><a class="btn btn-small" href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=article_end&utm_content=zh-TW" target="_blank" rel="noopener">認識 WiseMeld →</a></p>
+  <p class="madeby-motto" lang="en">Driven by Human. AI in the Loop.</p>
+</aside>
+    <nav class="related" aria-label="延伸閱讀"><h2>延伸閱讀</h2><ul>
+<li><a href="/zh-tw/kindle-highlights-export/"><span class="related-title">Kindle 的劃線與筆記，怎麼匯出？</span><span class="related-desc">把 Kindle 的劃線和筆記拿出來：My Clippings.txt、寄送筆記本、Kindle App 匯出，三種方法逐步教學，還有一個全部讀得懂的免費工具。</span></a></li>
+<li><a href="/zh-tw/kindle-highlights-to-obsidian/"><span class="related-title">怎麼把 Kindle、Kobo 的劃線放進 Obsidian？</span><span class="related-desc">把 Kindle 或 Kobo 的劃線變成乾淨的 Markdown 筆記，放進 Obsidian：每本書一則，附屬性、章節和你自己的筆記。不必裝外掛。</span></a></li>
+<li><a href="/zh-tw/kindle-highlights-to-notion/"><span class="related-title">怎麼把 Kindle、Kobo 的劃線放進 Notion？</span><span class="related-desc">不靠付費的同步服務，也能把 Kindle 或 Kobo 的劃線放進 Notion 資料庫：用 Markwell 匯出 CSV，一分鐘匯入完成。</span></a></li>
+<li><a href="/zh-tw/kindle-highlights-to-anki/"><span class="related-title">怎麼把 Kindle、Kobo 的劃線變成 Anki 字卡？</span><span class="related-desc">把 Kindle 或 Kobo 的劃線做成 Anki 字卡，Kindle 查過的單字也能變成單字卡。免費、在瀏覽器裡完成，匯入只要點兩下。</span></a></li>
+</ul></nav>
+  </article>
+</main>
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/zh-tw/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+      <p class="foot-tagline">把讀過的，好好記下。</p>
+      <p class="foot-made">製作： <a href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=footer&utm_content=zh-TW" target="_blank" rel="noopener">WiseMeld Technologies</a><br><span class="foot-motto" lang="en">Driven by Human. AI in the Loop.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="工具"><h2>工具</h2><ul>
+      <li><a href="/app/?lang=zh-TW">劃線整理工具</a></li>
+      <li><a href="/zh-tw/quote-card-maker/">金句圖卡</a></li><li><a href="/zh-tw/desktop/">Kobo 桌面備份版</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="教學"><h2>教學</h2><ul>
+      <li><a href="/zh-tw/kobo-highlights-export/">匯出 Kobo 劃線</a></li><li><a href="/zh-tw/kindle-highlights-export/">匯出 Kindle 劃線</a></li>
+      <li><a href="/zh-tw/kindle-highlights-to-notion/">Notion</a></li><li><a href="/zh-tw/kindle-highlights-to-obsidian/">Obsidian</a></li><li><a href="/zh-tw/kindle-highlights-to-anki/">Anki</a></li>
+      <li><a href="/zh-tw/readwise-alternative/">Readwise 替代方案</a></li><li><a href="/zh-tw/reading-notes/">讀書筆記</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="關於"><h2>關於</h2><ul>
+      <li><a href="/zh-tw/about/">關於 Markwell</a></li><li><a href="/zh-tw/privacy/">隱私權</a></li>
+      <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">原始碼</a></li>
+      <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">請我喝杯咖啡</a></li>
+      
+    </ul></nav>
+  </div>
+  <nav class="foot-langs" aria-label="語言"><ul><li><a href="/kobo-highlights-export/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><span aria-current="true" lang="zh-TW">繁體中文</span></li><li><a href="/ja/kobo-highlights-export/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li></ul></nav>
+  <p class="foot-legal">© 2026 WiseMeld Technologies · 工具免費，並以 MIT 授權開放原始碼。</p>
+</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="lang-hint" class="lang-hint" hidden></div>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kindle のハイライトを Anki の暗記カードにする方法（無料）</title>
+<meta name="description" content="Kindle や Kobo のハイライトを Anki の暗記カードに。Kindle で調べた単語は単語カードになります。無料、ブラウザの中で完結、インポートは 2 クリックです。">
+<link rel="canonical" href="https://markwell.page/ja/kindle-highlights-to-anki/">
+<link rel="alternate" hreflang="en" href="https://markwell.page/kindle-highlights-to-anki/">
+<link rel="alternate" hreflang="zh-TW" href="https://markwell.page/zh-tw/kindle-highlights-to-anki/">
+<link rel="alternate" hreflang="ja" href="https://markwell.page/ja/kindle-highlights-to-anki/">
+<link rel="alternate" hreflang="x-default" href="https://markwell.page/kindle-highlights-to-anki/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Markwell">
+<meta property="og:title" content="Kindle のハイライトを Anki の暗記カードにする方法（無料）">
+<meta property="og:description" content="Kindle や Kobo のハイライトを Anki の暗記カードに。Kindle で調べた単語は単語カードになります。無料、ブラウザの中で完結、インポートは 2 クリックです。">
+<meta property="og:url" content="https://markwell.page/ja/kindle-highlights-to-anki/">
+<meta property="og:image" content="https://markwell.page/img/og/ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Kindle や Kobo のハイライトを Anki の暗記カードにする方法","description":"Kindle や Kobo のハイライトを Anki の暗記カードに。Kindle で調べた単語は単語カードになります。無料、ブラウザの中で完結、インポートは 2 クリックです。","inLanguage":"ja","mainEntityOfPage":"https://markwell.page/ja/kindle-highlights-to-anki/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"publisher":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"image":"https://markwell.page/img/og/ja.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/ja/"},{"@type":"ListItem","position":2,"name":"ハイライトを Anki へ","item":"https://markwell.page/ja/kindle-highlights-to-anki/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Anki のどのバージョンが必要ですか？","acceptedAnswer":{"@type":"Answer","text":"最近のデスクトップ版なら、どれでもかまいません。2.1.55 以降は、区切り文字、HTML の設定、タグの列をファイルから読み取るので、インポートは 2 クリックで済みます。"}},{"@type":"Question","name":"スマートフォンでインポートできますか？","acceptedAnswer":{"@type":"Answer","text":"パソコンでインポートしてから、同期してください。AnkiMobile や AnkiDroid にカードが現れます。"}},{"@type":"Question","name":"Kobo や tolino のハイライトでもできますか？","acceptedAnswer":{"@type":"Answer","text":"はい。どの端末のハイライトでも、書き出しの形式は同じです。"}},{"@type":"Question","name":"Markwell 自体に復習の機能はありますか？","acceptedAnswer":{"@type":"Answer","text":"あります。アプリの中で、1 日に 5 つ、自分の一節を読み返せます。スケジュールつきの本格的な間隔反復には Anki のほうが向いているので、この書き出しを用意しています。"}}]}</script>
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/ja/" aria-label="Markwell"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+    <nav class="site-nav" aria-label="サイト内メニュー">
+      <a href="/ja/kindle-highlights-export/">Kindle</a><a href="/ja/kobo-highlights-export/">Kobo</a><a href="/ja/quote-card-maker/">引用カード</a><a href="/ja/reading-notes/">読書ノート</a>
+    </nav>
+    <a class="btn btn-primary btn-small site-cta" href="/app/?lang=ja" data-app-link data-returning="ライブラリを開く">アプリを開く</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <p class="crumbs"><a href="/ja/">Markwell</a><span aria-hidden="true"> › </span><span>ハイライトを Anki へ</span></p>
+    <h1>Kindle や Kobo のハイライトを Anki の暗記カードにする方法</h1>
+    <p class="lede">線を引くと、学んだ気になります。けれども、身につくのは思い出そうとするときです。残したい一節を Anki に入れて、あとは間隔反復に任せましょう。</p>
+    <p class="byline">更新日 <time datetime="2026-12-24">2026年12月24日</time> · 約 1 分で読めます</p>
+    
+    
+    <nav class="toc" aria-label="このページの内容"><h2>このページの内容</h2><ol><li><a href="#て-きあか-るもの">できあがるもの</a></li><li><a href="#手順">手順</a></li><li><a href="#役に立つカート-にするコツ">役に立つカードにするコツ</a></li><li><a href="#kindle-て-調へ-た単語を単語カート-に">Kindle で調べた単語を単語カードに</a></li></ol></nav>
+    <div class="prose">
+<section class="cta-box" aria-label="ファイルはもう手元にありますか？">
+  <h2 class="cta-title">ファイルはもう手元にありますか？</h2>
+  <p>ここにドロップすれば、数秒ですべてのハイライトが並びます。</p>
+  <div class="dropzone dropzone-compact" data-dropzone data-app="/app/?lang=ja">
+  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
+  <p class="dropzone-title">ハイライトのファイルをここにドロップ</p>
+  <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
+  <div class="btn-row dropzone-actions">
+    <button class="btn btn-primary btn-large" type="button" data-pick>ファイルを選ぶ</button>
+    <a class="btn btn-large" href="/app/?lang=ja&amp;sample=1">サンプルを見てみる</a>
+  </div>
+  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
+  <noscript><p><a href="/app/?lang=ja">アプリを開く</a></p></noscript>
+</div>
+<p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>ブラウザの中だけで読み込みます。アップロードなし、アカウント不要。</span></p>
+</section>
+<h2 id="て-きあか-るもの">できあがるもの</h2>
+<p>Anki がそのまま読み込めるテキストファイルです。カードの表が一節、裏が自分のメモで、その下に書名と著者が入ります。カードには書名のタグが付くので、1 冊ずつ学習することもできます。</p>
+<h2 id="手順">手順</h2>
+<ol class="steps"><li><a href="/ja/kindle-highlights-export/">Kindle</a> または <a href="/ja/kobo-highlights-export/">Kobo</a> からハイライトのファイルを取り出し、<a href="/app/?lang=ja">Markwell</a> にドロップします。</li><li>本を見返して、覚えておきたい一節のハートをタップします。基準は厳しめに。どうでもいいカードは、あとで重荷になります。</li><li><strong>書き出し</strong>を開き、<strong>お気に入りのみ</strong>、<strong>Anki</strong> の順に選びます。</li><li>パソコンの Anki で<strong>ファイル → 読み込む</strong>を選び、ファイルを指定します。最近の Anki（2.1.55 以降）は、設定をファイルから読み取ります。</li><li>デッキを確認して、<strong>読み込む</strong>をクリックします。</li></ol>
+<h2 id="役に立つカート-にするコツ">役に立つカードにするコツ</h2>
+<ul><li><strong>1 枚のカードに、1 つのこと。</strong> 長い一節は分けます。</li><li><strong>できれば問いの形に。</strong> Anki でカードを編集し、表を質問にします。たとえば「ベーコンによれば、読書・会話・書くことは、それぞれどんな人をつくる？」。</li><li><strong>自分のメモのほうが、良い答えになることが多い。</strong> 取り戻したいのは、その一節を読んだときに考えたことです。</li><li><strong>多さより、質。</strong></li></ul>
+
+<h2 id="kindle-て-調へ-た単語を単語カート-に">Kindle で調べた単語を単語カードに</h2>
+<p>洋書を読んでいるなら、Kindle は、調べた単語とその前後の文を、ずっと記録し続けています。Kindle の <code>system/vocabulary</code> フォルダから <code>vocab.db</code> をコピーして Markwell にドロップし、<strong>単語帳</strong>を開いてください。Anki 用に書き出すと、表はその単語を伏せた例文、裏は単語、辞書の見出し語、書名になります。自分が実際に本の中で出会った単語だけでできた、自分専用の単語帳です。</p>
+    </div>
+    <section class="faq"><h2 id="faq">よくある質問</h2>
+<details><summary>Anki のどのバージョンが必要ですか？</summary><div class="faq-a"><p>最近のデスクトップ版なら、どれでもかまいません。2.1.55 以降は、区切り文字、HTML の設定、タグの列をファイルから読み取るので、インポートは 2 クリックで済みます。</p></div></details>
+<details><summary>スマートフォンでインポートできますか？</summary><div class="faq-a"><p>パソコンでインポートしてから、同期してください。AnkiMobile や AnkiDroid にカードが現れます。</p></div></details>
+<details><summary>Kobo や tolino のハイライトでもできますか？</summary><div class="faq-a"><p>はい。どの端末のハイライトでも、書き出しの形式は同じです。</p></div></details>
+<details><summary>Markwell 自体に復習の機能はありますか？</summary><div class="faq-a"><p>あります。アプリの中で、1 日に 5 つ、自分の一節を読み返せます。スケジュールつきの本格的な間隔反復には Anki のほうが向いているので、この書き出しを用意しています。</p></div></details>
+</section>
+    <div class="share" data-share>
+  <span class="share-label">このページを共有</span>
+  <button class="chip" type="button" data-share-native data-title="Kindle のハイライトを Anki の暗記カードにする方法（無料）" hidden>共有</button>
+  <a class="chip" href="https://x.com/intent/post?url=https%3A%2F%2Fmarkwell.page%2Fja%2Fkindle-highlights-to-anki%2F&amp;text=Kindle%20%E3%81%AE%E3%83%8F%E3%82%A4%E3%83%A9%E3%82%A4%E3%83%88%E3%82%92%20Anki%20%E3%81%AE%E6%9A%97%E8%A8%98%E3%82%AB%E3%83%BC%E3%83%89%E3%81%AB%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%EF%BC%88%E7%84%A1%E6%96%99%EF%BC%89" target="_blank" rel="noopener">X</a><a class="chip" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fmarkwell.page%2Fja%2Fkindle-highlights-to-anki%2F" target="_blank" rel="noopener">LINE</a><a class="chip" href="https://b.hatena.ne.jp/add?mode=confirm&amp;url=https%3A%2F%2Fmarkwell.page%2Fja%2Fkindle-highlights-to-anki%2F&amp;title=Kindle%20%E3%81%AE%E3%83%8F%E3%82%A4%E3%83%A9%E3%82%A4%E3%83%88%E3%82%92%20Anki%20%E3%81%AE%E6%9A%97%E8%A8%98%E3%82%AB%E3%83%BC%E3%83%89%E3%81%AB%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%EF%BC%88%E7%84%A1%E6%96%99%EF%BC%89" target="_blank" rel="noopener">はてなブックマーク</a>
+  <button class="chip" type="button" data-copy-link data-done="リンクをコピーしました">リンクをコピー</button>
+</div>
+    
+    <aside class="madeby">
+  <p class="madeby-kicker">Markwell をつくっている人</p>
+  <p class="madeby-body">Markwell は WiseMeld Technologies のプロジェクトです。WiseMeld は、仕事が実際にどう進むのかを観察し、その理解を、目的のはっきりした精密な道具に仕立てています。</p>
+  <p><a class="btn btn-small" href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=article_end&utm_content=ja" target="_blank" rel="noopener">WiseMeld を見る →</a></p>
+  <p class="madeby-motto" lang="en">Driven by Human. AI in the Loop.</p>
+</aside>
+    <nav class="related" aria-label="あわせて読みたい"><h2>あわせて読みたい</h2><ul>
+<li><a href="/ja/kindle-highlights-export/"><span class="related-title">Kindle のハイライトとメモを書き出す方法</span><span class="related-desc">Kindle のハイライトとメモを取り出す方法を、手順つきで解説します。My Clippings.txt、メールでのエクスポート、Kindle アプリ。どれも読み込める無料ツールも紹介。</span></a></li>
+<li><a href="/ja/kobo-highlights-export/"><span class="related-title">Kobo のハイライトとメモを書き出す方法</span><span class="related-desc">楽天 Kobo の端末からハイライトとメモを書き出す方法。ほかのストアの本や自分で入れた EPUB も含められる KoboReader.sqlite のほか、公式の書き出しと隠し設定も解説します。</span></a></li>
+<li><a href="/ja/reading-notes/"><span class="related-title">読書ノートの書き方：抜き⁠書きを、無理なく続ける</span><span class="related-desc">読んだ本の内容を忘れてしまうなら、抜き書きの読書ノートを。梅棹忠夫のカードから学ぶ考え方、4 つの手順、Kindle や Kobo のハイライトで手間をなくす方法を紹介します。</span></a></li>
+<li><a href="/ja/kindle-highlights-to-obsidian/"><span class="related-title">Kindle や Kobo のハイライトを Obsidian に取り込む方法</span><span class="related-desc">Kindle や Kobo のハイライトを、Obsidian 用の整った Markdown ノートにします。1 冊につき 1 ノート、プロパティ、章、自分のメモつき。プラグインは不要です。</span></a></li>
+</ul></nav>
+  </article>
+</main>
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/ja/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+      <p class="foot-tagline">読んだ言葉を、心に刻む。</p>
+      <p class="foot-made">制作： <a href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=footer&utm_content=ja" target="_blank" rel="noopener">WiseMeld Technologies</a><br><span class="foot-motto" lang="en">Driven by Human. AI in the Loop.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="ツール"><h2>ツール</h2><ul>
+      <li><a href="/app/?lang=ja">ハイライト整理アプリ</a></li>
+      <li><a href="/ja/quote-card-maker/">引用カード</a></li><li><a href="/ja/desktop/">Kobo 用デスクトップアプリ</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="ガイド"><h2>ガイド</h2><ul>
+      <li><a href="/ja/kindle-highlights-export/">Kindle のハイライトを書き出す</a></li><li><a href="/ja/kobo-highlights-export/">Kobo のハイライトを書き出す</a></li>
+      <li><a href="/ja/kindle-highlights-to-notion/">Notion</a></li><li><a href="/ja/kindle-highlights-to-obsidian/">Obsidian</a></li><li><a href="/ja/kindle-highlights-to-anki/">Anki</a></li>
+      <li><a href="/ja/readwise-alternative/">Readwise の代わりに</a></li><li><a href="/ja/reading-notes/">読書ノート</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="このサイトについて"><h2>このサイトについて</h2><ul>
+      <li><a href="/ja/about/">Markwell について</a></li><li><a href="/ja/privacy/">プライバシー</a></li>
+      <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">ソースコード</a></li>
+      <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">コーヒーをおごる</a></li>
+      
+    </ul></nav>
+  </div>
+  <nav class="foot-langs" aria-label="言語"><ul><li><a href="/kindle-highlights-to-anki/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/kindle-highlights-to-anki/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><span aria-current="true" lang="ja">日本語</span></li></ul></nav>
+  <p class="foot-legal">© 2026 WiseMeld Technologies · アプリは無料で、オープンソース（MIT ライセンス）です。</p>
+</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="lang-hint" class="lang-hint" hidden></div>
+</body>
+</html>

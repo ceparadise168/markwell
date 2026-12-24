@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kindle のハイライトとメモをエクスポートする 3 つの方法</title>
+<meta name="description" content="Kindle のハイライトとメモを取り出す方法を、手順つきで解説します。My Clippings.txt、メールでのエクスポート、Kindle アプリ。どれも読み込める無料ツールも紹介。">
+<link rel="canonical" href="https://markwell.page/ja/kindle-highlights-export/">
+<link rel="alternate" hreflang="en" href="https://markwell.page/kindle-highlights-export/">
+<link rel="alternate" hreflang="zh-TW" href="https://markwell.page/zh-tw/kindle-highlights-export/">
+<link rel="alternate" hreflang="ja" href="https://markwell.page/ja/kindle-highlights-export/">
+<link rel="alternate" hreflang="x-default" href="https://markwell.page/kindle-highlights-export/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Markwell">
+<meta property="og:title" content="Kindle のハイライトとメモをエクスポートする 3 つの方法">
+<meta property="og:description" content="Kindle のハイライトとメモを取り出す方法を、手順つきで解説します。My Clippings.txt、メールでのエクスポート、Kindle アプリ。どれも読み込める無料ツールも紹介。">
+<meta property="og:url" content="https://markwell.page/ja/kindle-highlights-export/">
+<meta property="og:image" content="https://markwell.page/img/og/ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Kindle のハイライトとメモを書き出す方法","description":"Kindle のハイライトとメモを取り出す方法を、手順つきで解説します。My Clippings.txt、メールでのエクスポート、Kindle アプリ。どれも読み込める無料ツールも紹介。","inLanguage":"ja","mainEntityOfPage":"https://markwell.page/ja/kindle-highlights-export/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"publisher":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"image":"https://markwell.page/img/og/ja.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/ja/"},{"@type":"ListItem","position":2,"name":"Kindle のハイライトを書き出す","item":"https://markwell.page/ja/kindle-highlights-export/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"My Clippings.txt は Kindle のどこにありますか？","acceptedAnswer":{"@type":"Answer","text":"Kindle のストレージのいちばん上の階層にある documents フォルダの中です。最初のハイライトを引いたあとに作られます。"}},{"@type":"Question","name":"Amazon 以外で入手した本も含まれますか？","acceptedAnswer":{"@type":"Answer","text":"はい。 My Clippings.txt には、EPUB や PDF、Send to Kindle で送ったドキュメントなど、端末上のすべてのもののハイライトが記録されます。Amazon のクラウド上のノートブックには含まれません。"}},{"@type":"Question","name":"一部のハイライトが抜けていたり、途中で切れていたりするのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"出版社が設けたクリップの上限です。1 冊の中で、出版社が許可した分量を超えてハイライトすると、Kindle は本文をファイルに書き込まなくなります。"}},{"@type":"Question","name":"パソコンなしで Kindle のハイライトを書き出せますか？","acceptedAnswer":{"@type":"Answer","text":"はい。Kindle からノートブックをメールで送り（方法 2）、スマートフォンで markwell.page を開いて、添付の CSV ファイルを選んでください。"}},{"@type":"Question","name":"Kindle Unlimited の本を返却しても、ハイライトは残りますか？","acceptedAnswer":{"@type":"Answer","text":"My Clippings.txt の中には残ります。このファイルが削られることはないため、利用を終了した本のハイライトも入ったままです。"}},{"@type":"Question","name":"ファイルはどこかにアップロードされますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。Markwell は、ファイルをブラウザの中で読み込みます。サーバーには何も送られず、アカウントもありません。"}}]}</script>
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/ja/" aria-label="Markwell"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+    <nav class="site-nav" aria-label="サイト内メニュー">
+      <a href="/ja/kindle-highlights-export/" aria-current="page">Kindle</a><a href="/ja/kobo-highlights-export/">Kobo</a><a href="/ja/quote-card-maker/">引用カード</a><a href="/ja/reading-notes/">読書ノート</a>
+    </nav>
+    <a class="btn btn-primary btn-small site-cta" href="/app/?lang=ja" data-app-link data-returning="ライブラリを開く">アプリを開く</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <p class="crumbs"><a href="/ja/">Markwell</a><span aria-hidden="true"> › </span><span>Kindle のハイライトを書き出す</span></p>
+    <h1>Kindle のハイライトとメモを書き出す方法</h1>
+    <p class="lede">Kindle からハイライトを取り出す方法は 3 つありますが、どれも見つけやすい場所には書かれていません。それぞれの手順と、含まれるもの、足りないところをまとめました。</p>
+    <p class="byline">更新日 <time datetime="2026-12-24">2026年12月24日</time> · 約 4 分で読めます</p>
+    
+    
+    <nav class="toc" aria-label="このページの内容"><h2>このページの内容</h2><ol><li><a href="#ます-結論から">まず結論から</a></li><li><a href="#方法-1-usb-て-my-clippings-txt-を取り出す">方法 1：USB で My Clippings.txt を取り出す</a></li><li><a href="#方法-2-kindle-からメールて-送る">方法 2：Kindle からメールで送る</a></li><li><a href="#方法-3-kindle-アフ-リ">方法 3：Kindle アプリ</a></li><li><a href="#read-amazon-co-jp-notebook-は">read.amazon.co.jp/notebook は？</a></li><li><a href="#クリッフ-の上限について">クリップの上限について</a></li><li><a href="#調へ-た単語">調べた単語</a></li><li><a href="#取り出したあとは">取り出したあとは</a></li></ol></nav>
+    <div class="prose">
+<section class="cta-box" aria-label="ファイルはもう手元にありますか？">
+  <h2 class="cta-title">ファイルはもう手元にありますか？</h2>
+  <p>ここにドロップすれば、数秒ですべてのハイライトが並びます。</p>
+  <div class="dropzone dropzone-compact" data-dropzone data-app="/app/?lang=ja">
+  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
+  <p class="dropzone-title">ハイライトのファイルをここにドロップ</p>
+  <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
+  <div class="btn-row dropzone-actions">
+    <button class="btn btn-primary btn-large" type="button" data-pick>ファイルを選ぶ</button>
+    <a class="btn btn-large" href="/app/?lang=ja&amp;sample=1">サンプルを見てみる</a>
+  </div>
+  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
+  <noscript><p><a href="/app/?lang=ja">アプリを開く</a></p></noscript>
+</div>
+<p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>ブラウザの中だけで読み込みます。アップロードなし、アカウント不要。</span></p>
+</section>
+<h2 id="ます-結論から">まず結論から</h2>
+<ul><li><strong>すべての本の、すべてのハイライト：</strong> Kindle を USB でつなぎ、<code>My Clippings.txt</code> をコピーします。Amazon 以外で入手した本も含まれます。</li><li><strong>ケーブルなしで：</strong> Kindle から、本のノートブックをメールで自分に送ります。1 冊ずつです。</li><li><strong>Kindle 端末がない場合：</strong> スマートフォン、タブレット、パソコンの Kindle アプリからノートブックを書き出します。</li></ul>
+<p>どのファイルでも、<a href="/app/?lang=ja">Markwell</a> にドロップすれば、読んで、探して、書き出せます。</p>
+<h2 id="方法-1-usb-て-my-clippings-txt-を取り出す">方法 1：USB で My Clippings.txt を取り出す</h2>
+<p>Kindle 端末は、あなたが引いたハイライト、書いたメモ、付けたブックマークを、すべて 1 つのテキストファイルに記録しています。自分で入れたドキュメントの分も含まれます。</p>
+<ol class="steps"><li>データ転送に対応した USB ケーブルで、Kindle をパソコンにつなぎます（充電専用のケーブルでは認識されません）。</li><li>エクスプローラーまたは Finder で Kindle を開き、<code>documents</code> フォルダへ進みます。</li><li><code>My Clippings.txt</code> をパソコンにコピーします。移動ではなくコピーにしてください。Kindle はこのファイルに追記を続けます。</li><li>コピーしたファイルを <a href="/app/?lang=ja">Markwell</a> にドロップします。</li></ol>
+<p class="callout"><strong>Mac と新しい Kindle の組み合わせ。</strong> 2024 年以降に発売されたモデル（Kindle、Paperwhite、Colorsoft、Scribe）はメディアデバイスとして接続されるため、Finder には表示されません。Amazon が無料で配布している Send to Kindle アプリを入れ、メニューの <strong>Tools → USB File Manager</strong> を開くか、オープンソースの OpenMTP を使ってください。Windows では、これまでどおりエクスプローラーに表示されます。</p>
+<h3>このファイルの困ったところと、Markwell の対処</h3>
+<ul><li><strong>増える一方です。</strong> ハイライトの範囲を広げると、古いものと新しいものの両方が残ります。削除しても消えません。Markwell は重なったものをまとめ、最新のものだけを残します。</li><li><strong>メモが本文と別々に記録されます。</strong> Markwell は、メモをそれぞれの一節の下に戻します。</li><li><strong>記録の言葉づかいが、端末の表示言語によって変わります。</strong> そのため、英語表示のファイルしか読めないツールも少なくありません。Markwell は、日本語表示（「位置No. 150-152のハイライト」）もそのまま読めます。</li><li><strong>出版社が、書き出せる分量に上限を設けています。</strong> 上限を超えると、Kindle は本文の代わりに定型文を書き込みます。Markwell はそれを区別して表示するので、なぜその一節がないのかがわかります。</li></ul>
+<h2 id="方法-2-kindle-からメールて-送る">方法 2：Kindle からメールで送る</h2>
+<ol class="steps"><li>Kindle で本を開き、画面の上のほうをタップします。</li><li>その本のノートブック（ページのアイコン）を開きます。</li><li>共有のアイコンをタップし、メールで送信します。ボタンの名前は、ソフトウェアのバージョンによって少し異なります。</li><li>アカウントに登録したメールアドレスに、メモの PDF と CSV が添付されて届きます。</li><li>添付の <code>.csv</code> を <a href="/app/?lang=ja">Markwell</a> にドロップします。</li></ol>
+<p>ケーブルもパソコンも要らないので、スマートフォンだけで済ませたいときに便利です。ただし、本ごとに繰り返す必要があります。</p>
+<h2 id="方法-3-kindle-アフ-リ">方法 3：Kindle アプリ</h2>
+<ol class="steps"><li>Kindle アプリ（iPhone、iPad、Android、Mac、Windows）で本を開き、ノートブックを開きます。</li><li>共有のアイコンから、ノートブックのエクスポートを選びます。引用スタイルを聞かれたら「なし」を選びます。</li><li>作成された <code>.html</code> ファイルを、自分宛てに送るか保存します。</li><li>そのファイルを <a href="/app/?lang=ja">Markwell</a> にドロップします。</li></ol>
+
+<h2 id="read-amazon-co-jp-notebook-は">read.amazon.co.jp/notebook は？</h2>
+<p>Amazon の「メモとハイライト」のページ（read.amazon.co.jp/notebook）では、Amazon で購入した本のハイライトをブラウザで見られます。ただし、書き出しのボタンはなく、自分で入れたドキュメントは表示されません。同期できているかを確かめるには便利ですが、ハイライトを取り出すには、上の 3 つの方法のどれかを使ってください。</p>
+<h2 id="クリッフ-の上限について">クリップの上限について</h2>
+<p>1 冊の本からどれだけコピーできるかは、出版社が決めています。多くの場合、本文の 1 割ほどです。そこまでは、すべてがふつうに書き出されます。上限を超えると、Kindle の画面ではハイライトが見えていても、書き出されたファイルには定型文や、途中で切れた文しか入りません。この本文は、Amazon にもどんなツールにも復元できません。できるのは、ページ全体ではなく、本当に大事な一文に線を引くことです。</p>
+<h2 id="調へ-た単語">調べた単語</h2>
+<p>洋書を Kindle で読んでいる方へ。Kindle は、辞書で調べた単語と、その単語が出てきた文も、すべて覚えています。ファイルは <code>system/vocabulary</code> フォルダの <code>vocab.db</code> です。Markwell にドロップすると、例文つきの <a href="/ja/kindle-highlights-to-anki/">Anki カード</a>にできます。</p>
+<h2 id="取り出したあとは">取り出したあとは</h2>
+<ul><li><a href="/ja/kindle-highlights-to-obsidian/">Obsidian</a>：1 冊につき 1 つの Markdown ノート。</li><li><a href="/ja/kindle-highlights-to-notion/">Notion</a>：ハイライト 1 件が 1 行のデータベース。</li><li><a href="/ja/kindle-highlights-to-anki/">Anki</a>：覚えておきたい一節を暗記カードに。</li><li><a href="/ja/quote-card-maker/">引用カード</a>：シェアしたい一節を画像に。</li></ul>
+    </div>
+    <section class="faq"><h2 id="faq">よくある質問</h2>
+<details><summary>My Clippings.txt は Kindle のどこにありますか？</summary><div class="faq-a"><p>Kindle のストレージのいちばん上の階層にある <code>documents</code> フォルダの中です。最初のハイライトを引いたあとに作られます。</p></div></details>
+<details><summary>Amazon 以外で入手した本も含まれますか？</summary><div class="faq-a"><p>はい。<code>My Clippings.txt</code> には、EPUB や PDF、Send to Kindle で送ったドキュメントなど、端末上のすべてのもののハイライトが記録されます。Amazon のクラウド上のノートブックには含まれません。</p></div></details>
+<details><summary>一部のハイライトが抜けていたり、途中で切れていたりするのはなぜですか？</summary><div class="faq-a"><p>出版社が設けたクリップの上限です。1 冊の中で、出版社が許可した分量を超えてハイライトすると、Kindle は本文をファイルに書き込まなくなります。</p></div></details>
+<details><summary>パソコンなしで Kindle のハイライトを書き出せますか？</summary><div class="faq-a"><p>はい。Kindle からノートブックをメールで送り（方法 2）、スマートフォンで markwell.page を開いて、添付の CSV ファイルを選んでください。</p></div></details>
+<details><summary>Kindle Unlimited の本を返却しても、ハイライトは残りますか？</summary><div class="faq-a"><p><code>My Clippings.txt</code> の中には残ります。このファイルが削られることはないため、利用を終了した本のハイライトも入ったままです。</p></div></details>
+<details><summary>ファイルはどこかにアップロードされますか？</summary><div class="faq-a"><p>いいえ。Markwell は、ファイルをブラウザの中で読み込みます。サーバーには何も送られず、アカウントもありません。</p></div></details>
+</section>
+    <div class="share" data-share>
+  <span class="share-label">このページを共有</span>
+  <button class="chip" type="button" data-share-native data-title="Kindle のハイライトとメモをエクスポートする 3 つの方法" hidden>共有</button>
+  <a class="chip" href="https://x.com/intent/post?url=https%3A%2F%2Fmarkwell.page%2Fja%2Fkindle-highlights-export%2F&amp;text=Kindle%20%E3%81%AE%E3%83%8F%E3%82%A4%E3%83%A9%E3%82%A4%E3%83%88%E3%81%A8%E3%83%A1%E3%83%A2%E3%82%92%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%88%E3%81%99%E3%82%8B%203%20%E3%81%A4%E3%81%AE%E6%96%B9%E6%B3%95" target="_blank" rel="noopener">X</a><a class="chip" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fmarkwell.page%2Fja%2Fkindle-highlights-export%2F" target="_blank" rel="noopener">LINE</a><a class="chip" href="https://b.hatena.ne.jp/add?mode=confirm&amp;url=https%3A%2F%2Fmarkwell.page%2Fja%2Fkindle-highlights-export%2F&amp;title=Kindle%20%E3%81%AE%E3%83%8F%E3%82%A4%E3%83%A9%E3%82%A4%E3%83%88%E3%81%A8%E3%83%A1%E3%83%A2%E3%82%92%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%88%E3%81%99%E3%82%8B%203%20%E3%81%A4%E3%81%AE%E6%96%B9%E6%B3%95" target="_blank" rel="noopener">はてなブックマーク</a>
+  <button class="chip" type="button" data-copy-link data-done="リンクをコピーしました">リンクをコピー</button>
+</div>
+    
+    <aside class="madeby">
+  <p class="madeby-kicker">Markwell をつくっている人</p>
+  <p class="madeby-body">Markwell は WiseMeld Technologies のプロジェクトです。WiseMeld は、仕事が実際にどう進むのかを観察し、その理解を、目的のはっきりした精密な道具に仕立てています。</p>
+  <p><a class="btn btn-small" href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=article_end&utm_content=ja" target="_blank" rel="noopener">WiseMeld を見る →</a></p>
+  <p class="madeby-motto" lang="en">Driven by Human. AI in the Loop.</p>
+</aside>
+    <nav class="related" aria-label="あわせて読みたい"><h2>あわせて読みたい</h2><ul>
+<li><a href="/ja/kobo-highlights-export/"><span class="related-title">Kobo のハイライトとメモを書き出す方法</span><span class="related-desc">楽天 Kobo の端末からハイライトとメモを書き出す方法。ほかのストアの本や自分で入れた EPUB も含められる KoboReader.sqlite のほか、公式の書き出しと隠し設定も解説します。</span></a></li>
+<li><a href="/ja/kindle-highlights-to-obsidian/"><span class="related-title">Kindle や Kobo のハイライトを Obsidian に取り込む方法</span><span class="related-desc">Kindle や Kobo のハイライトを、Obsidian 用の整った Markdown ノートにします。1 冊につき 1 ノート、プロパティ、章、自分のメモつき。プラグインは不要です。</span></a></li>
+<li><a href="/ja/kindle-highlights-to-notion/"><span class="related-title">Kindle や Kobo のハイライトを Notion に取り込む方法</span><span class="related-desc">有料の同期サービスを使わずに、Kindle や Kobo のハイライトを Notion のデータベースにする方法。Markwell で CSV を書き出して、1 分でインポートできます。</span></a></li>
+<li><a href="/ja/kindle-highlights-to-anki/"><span class="related-title">Kindle や Kobo のハイライトを Anki の暗記カードにする方法</span><span class="related-desc">Kindle や Kobo のハイライトを Anki の暗記カードに。Kindle で調べた単語は単語カードになります。無料、ブラウザの中で完結、インポートは 2 クリックです。</span></a></li>
+</ul></nav>
+  </article>
+</main>
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/ja/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+      <p class="foot-tagline">読んだ言葉を、心に刻む。</p>
+      <p class="foot-made">制作： <a href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=footer&utm_content=ja" target="_blank" rel="noopener">WiseMeld Technologies</a><br><span class="foot-motto" lang="en">Driven by Human. AI in the Loop.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="ツール"><h2>ツール</h2><ul>
+      <li><a href="/app/?lang=ja">ハイライト整理アプリ</a></li>
+      <li><a href="/ja/quote-card-maker/">引用カード</a></li><li><a href="/ja/desktop/">Kobo 用デスクトップアプリ</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="ガイド"><h2>ガイド</h2><ul>
+      <li><a href="/ja/kindle-highlights-export/">Kindle のハイライトを書き出す</a></li><li><a href="/ja/kobo-highlights-export/">Kobo のハイライトを書き出す</a></li>
+      <li><a href="/ja/kindle-highlights-to-notion/">Notion</a></li><li><a href="/ja/kindle-highlights-to-obsidian/">Obsidian</a></li><li><a href="/ja/kindle-highlights-to-anki/">Anki</a></li>
+      <li><a href="/ja/readwise-alternative/">Readwise の代わりに</a></li><li><a href="/ja/reading-notes/">読書ノート</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="このサイトについて"><h2>このサイトについて</h2><ul>
+      <li><a href="/ja/about/">Markwell について</a></li><li><a href="/ja/privacy/">プライバシー</a></li>
+      <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">ソースコード</a></li>
+      <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">コーヒーをおごる</a></li>
+      
+    </ul></nav>
+  </div>
+  <nav class="foot-langs" aria-label="言語"><ul><li><a href="/kindle-highlights-export/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/kindle-highlights-export/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><span aria-current="true" lang="ja">日本語</span></li></ul></nav>
+  <p class="foot-legal">© 2026 WiseMeld Technologies · アプリは無料で、オープンソース（MIT ライセンス）です。</p>
+</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="lang-hint" class="lang-hint" hidden></div>
+</body>
+</html>

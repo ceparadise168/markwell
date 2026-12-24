@@ -117,6 +117,9 @@ body {
 :lang(ko) { word-break: keep-all; }
 :lang(ja) { line-break: strict; }
 :lang(ja) :is(h1, h2, h3, .lede) { word-break: auto-phrase; }
+/* Chinese headings break after punctuation, not in the middle of a phrase;
+   a phrase too long for the line may still break rather than overflow. */
+:lang(zh-TW) :is(h1, h2, h3) { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
 :lang(de), :lang(nl) { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4; }
 :lang(zh-TW), :lang(ja) { text-autospace: normal; }
 
