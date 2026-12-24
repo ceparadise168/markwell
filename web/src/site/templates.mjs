@@ -277,6 +277,28 @@ function madeBy(ctx, placement = "article_end") {
 </aside>`;
 }
 
+/* The "updated" date, written out by hand rather than with Intl, so the
+   committed pages do not change with the locale data of whichever Node
+   version happens to build them. */
+const MONTHS = {
+  en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+  de: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
+  fr: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+  nl: ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"],
+};
+
+export function longDate(locale, iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  switch (locale) {
+    case "zh-TW": case "ja": return `${y}年${m}月${d}日`;
+    case "ko": return `${y}년 ${m}월 ${d}일`;
+    case "de": return `${d}. ${MONTHS.de[m - 1]} ${y}`;
+    case "fr": return `${d === 1 ? "1er" : d} ${MONTHS.fr[m - 1]} ${y}`;
+    case "nl": return `${d} ${MONTHS.nl[m - 1]} ${y}`;
+    default: return `${MONTHS.en[m - 1]} ${d}, ${y}`;
+  }
+}
+
 /* ---------- pages ---------- */
 
 export function renderHome(ctx) {
@@ -387,6 +409,7 @@ export function renderArticle(ctx) {
     faq: faqHtml(ctx, p.faq, link),
     operator: operatorHtml(ctx),
     downloads: downloadsHtml(ctx),
+    screenshot: screenshotHtml(ctx, p),
     // the privacy page describes advertising as it is actually configured
     ads: p.adsOn ? md(config.ads.client ? p.adsOn : p.adsOff, { link }).html : "",
   };
@@ -408,7 +431,7 @@ export function renderArticle(ctx) {
   }];
   if (p.faq && p.faq.length) jsonld.push(faqLd(p.faq, link));
 
-  const date = new Intl.DateTimeFormat(siteLocale(locale).code, { dateStyle: "long", timeZone: "UTC" }).format(new Date(config.updated + "T00:00:00Z"));
+  const date = longDate(locale, config.updated);
   const minutes = readingMinutes(p.body);
 
   return `${head(ctx, { title: p.title, description: p.description, type: "article", jsonld, scripts: isTool ? ["/assets/cards-page.js"] : [] })}
@@ -448,6 +471,13 @@ function operatorHtml(ctx) {
     `<a href="${esc(wisemeldUrl("operator", ctx.locale))}" target="_blank" rel="noopener">${esc(op.url.replace(/^https:\/\/|\/$/g, ""))}</a>`,
   ].filter(Boolean);
   return `<address class="operator">${lines.join("<br>")}</address>`;
+}
+
+/** The desktop app as it looks. The pictures are kept by hand in site/img/desktop/. */
+function screenshotHtml(ctx, p) {
+  if (!p.shotAlt) return "";
+  const file = ctx.locale === "zh-TW" ? "library.zh-tw.webp" : "library.webp";
+  return `<figure class="shot"><img src="/img/desktop/${file}" width="1280" height="860" alt="${esc(p.shotAlt)}" loading="lazy" decoding="async"></figure>`;
 }
 
 function downloadsHtml(ctx) {

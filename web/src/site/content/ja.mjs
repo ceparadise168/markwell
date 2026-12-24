@@ -525,10 +525,13 @@ Markwell は、Readwise が書き出す CSV を読み込めるので、Readwise 
       crumb: "デスクトップ版",
       h1: "Markwell デスクトップ版",
       lede: "Kobo のハイライトをバックアップし、読んで、探して、ずっと残せるライブラリに変える、macOS と Windows 用の小さなアプリです。すべては、あなたのコンピュータの中だけで動きます。",
+      shotAlt: "デスクトップ版 Markwell のライブラリ画面。いちばん上に読み返したい一文、その下に検索ボックスと本のカードが並んでいます",
       related: ["kobo", "obsidian", "anki"],
       body: `{{downloads}}
 
 macOS では、ディスクイメージを開いて Markwell を「アプリケーション」フォルダへドラッグします。Windows では、解凍して開きます。Markwell はブラウザで開きます。コマンドラインがお好みなら、\`pipx install markwell\` で同じアプリが入ります。
+
+{{screenshot}}
 
 ## できること
 

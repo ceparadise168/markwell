@@ -153,6 +153,8 @@ tbody tr:last-child > * { border-bottom: 0; }
 .ad { margin: 30px 0; min-height: 300px; padding: 8px 0; text-align: center; border-block: 1px solid var(--line); }
 /* nothing to show (no ad to fill the place, or the ad script was blocked): give the space back */
 .ad:has(ins[data-ad-status="unfilled"]), .ad-empty { display: none; }
+.shot { margin: 28px 0; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 10px 30px rgb(0 0 0 / .08); }
 .ad-label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 6px; }
 .adsbygoogle { display: block; }
 

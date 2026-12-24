@@ -524,10 +524,13 @@ Markwell 讀得懂 Readwise 匯出的 CSV，所以可以把 Readwise 裡的劃�
       crumb: "桌面版",
       h1: "Markwell 桌面版",
       lede: "一個給 macOS 和 Windows 用的小工具：備份你 Kobo 上的劃線，變成可以閱讀、搜尋、收藏的書櫃。一切都在你自己的電腦裡。",
+      shotAlt: "桌面版 Markwell 的書櫃畫面：最上方是一句值得重溫的劃線，下面是搜尋框和一本本書的卡片",
       related: ["kobo", "obsidian", "anki"],
       body: `{{downloads}}
 
 macOS 請打開磁碟映像檔，把 Markwell 拖進「應用程式」；Windows 請解壓縮後打開。Markwell 會在你的瀏覽器中開啟。比較喜歡命令列？\`pipx install markwell\` 是同一個 App。
+
+{{screenshot}}
 
 ## 它能做的事
 

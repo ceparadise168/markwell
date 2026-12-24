@@ -76,6 +76,21 @@ markwell-gui             # 데스크톱 다운로드와 같은 앱
 담긴 `~/.markwell/` 폴더도 함께 삭제하세요. 둘 다 온전히 내가 관리하는 평범한
 폴더입니다.
 
+## 웹에서 쓰는 Markwell
+
+설치할 필요가 없고, Kobo만 지원하는 것도 아닙니다.
+[markwell.page/app](https://markwell.page/app/?lang=ko)은 **Kindle**
+(`My Clippings.txt`와 노트북 내보내기 파일), **Kobo**(`KoboReader.sqlite`),
+**tolino**(`notes.txt`)의 하이라이트를 브라우저 안에서 바로 읽습니다.
+검색하고, 매일 몇 개씩 다시 읽고, 한 문장을 문장 카드로 만들고, Obsidian,
+Markdown, Notion, CSV, Anki, JSON으로 내보낼 수 있습니다. 파일은 내 기기
+안에서만 읽으며 업로드하지 않고, 계정도 필요 없습니다. 한국어, English,
+繁體中文, 日本語, Deutsch, Français, Nederlands를 지원합니다.
+
+이 페이지의 데스크톱 앱은 Kobo를 정기적으로, 오프라인으로 백업하는 도구로
+계속 제공합니다. 웹 앱과 사이트의 소스는 [`web/`](web/README.md)에
+있습니다(영어).
+
 ## 왜 Markwell인가
 
 하이라이트와 메모는 독서에서 무엇과도 바꿀 수 없는 부분입니다. Markwell은:
@@ -250,6 +265,9 @@ output/
 pip install -e ".[dev]"
 pytest
 ```
+
+웹 앱과 markwell.page 사이트에는 별도의 폴더와 안내서가 있습니다:
+[`web/README.md`](web/README.md).
 
 아키텍처 불변 조건과 프로젝트 규칙은 [CONTRIBUTING.md](CONTRIBUTING.md),
 변경 내역은 [CHANGELOG.md](CHANGELOG.md), 보안 취약점 신고 방법은

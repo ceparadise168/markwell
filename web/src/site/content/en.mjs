@@ -526,10 +526,13 @@ Markwell reads the CSV file that Readwise exports, so you can bring a Readwise l
       crumb: "Desktop app",
       h1: "Markwell for desktop",
       lede: "A small app for macOS and Windows that backs up the highlights on your Kobo and turns them into a library you can read, search and keep. It runs entirely on your own computer.",
+      shotAlt: "Markwell for desktop: a line to revisit at the top, then a search box and your books as cards",
       related: ["kobo", "obsidian", "anki"],
       body: `{{downloads}}
 
 On macOS, open the disk image and drag Markwell into Applications. On Windows, unzip and open it. Markwell opens in your web browser. Prefer the command line? \`pipx install markwell\` is the same app.
+
+{{screenshot}}
 
 ## What it does
 

@@ -1,0 +1,14 @@
+# site/ is written by web/build.mjs and committed so that the host can serve
+# it as it is. Marking it as generated keeps it folded in pull request diffs
+# and out of the language statistics; the sources to review are in web/.
+site/** linguist-generated=true
+
+# ...except the few files in it that are kept by hand.
+site/DEPLOY.md -linguist-generated
+site/wrangler.jsonc -linguist-generated
+site/.assetsignore -linguist-generated
+site/favicon.svg -linguist-generated
+site/img/** -linguist-generated
+
+# The SQLite engine is a vendored third-party build (sql.js).
+web/src/app/vendor/** linguist-vendored=true

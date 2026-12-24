@@ -75,6 +75,19 @@ shown under **Settings**), so uninstalling never touches them. Want a clean
 sweep? Delete that folder, plus the small settings folder `~/.markwell/` —
 both are ordinary folders you fully control.
 
+## Markwell on the web
+
+No install, and not only Kobo. [markwell.page/app](https://markwell.page/app/)
+reads **Kindle** (`My Clippings.txt` and notebook exports), **Kobo**
+(`KoboReader.sqlite`) and **tolino** (`notes.txt`) highlights right in your
+browser: search them, see a few again each day, turn a line into a quote
+card, and export to Obsidian, Markdown, Notion, CSV, Anki or JSON. The file
+is read on your device and never uploaded, and there is no account. It
+speaks English, 繁體中文, 日本語, 한국어, Deutsch, Français and Nederlands.
+
+The desktop app on this page remains the tool for scheduled, offline Kobo
+backups. The web app and the site are in [`web/`](web/README.md).
+
 ## Why
 
 Your highlights and notes are the irreplaceable part of your reading. Markwell:
@@ -274,6 +287,9 @@ major (`markwell/1`) and you can rely on every documented field staying put.
 pip install -e ".[dev]"
 pytest
 ```
+
+The web app and the site at markwell.page have their own folder and their
+own short manual: [`web/README.md`](web/README.md).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the architecture invariants and house
 rules, [CHANGELOG.md](CHANGELOG.md) for what's changed, and

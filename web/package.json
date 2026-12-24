@@ -8,5 +8,5 @@
     "test": "node --test \"test/*.test.mjs\"",
     "dev": "node dev.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": { "node": ">=22" }
 }

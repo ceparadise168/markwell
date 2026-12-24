@@ -595,10 +595,13 @@ Markwell leest het CSV-bestand dat Readwise exporteert, dus je kunt je Readwise-
       crumb: "Desktop-app",
       h1: "Markwell voor de desktop",
       lede: "Een kleine app voor macOS en Windows die een back-up maakt van de markeringen op je Kobo en er een bibliotheek van maakt om te lezen, door te bladeren en te bewaren. Alles gebeurt op je eigen computer.",
+      shotAlt: "De bibliotheek van de desktop-app: bovenaan een zin om te herlezen, daaronder het zoekveld en je boeken als kaarten",
       related: ["kobo", "obsidian", "anki"],
       body: `{{downloads}}
 
 Open op macOS de schijfkopie en sleep Markwell naar de map Apps (in oudere versies: Programma’s). Pak in Windows het bestand uit en start Markwell. De app opent in je browser. Werk je liever met de opdrachtregel? \`pipx install markwell\` installeert dezelfde app.
+
+{{screenshot}}
 
 ## Wat de app doet
 

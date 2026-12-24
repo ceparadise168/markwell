@@ -11,7 +11,8 @@
      > a quotation         (last line starting with "— " becomes the credit)
      !! a note worth a box
      | a | table |         (first row is the header)
-     {{name}}              (a slot the page template fills: cta, ad, faq …)
+     {{name}}              (a slot the page template fills: cta, ad, faq,
+                           screenshot …)
 
    Inline: **bold**, *emphasis*, `code`, [text](target) where target is
    page:<id> (a page of this site, in the current language), app: (the app),

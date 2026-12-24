@@ -537,10 +537,13 @@ Markwell은 Readwise가 내보내는 CSV를 읽으므로 Readwise의 서재를 �
       crumb: "데스크톱 앱",
       h1: "Markwell 데스크톱",
       lede: "코보의 하이라이트를 백업해 읽고, 검색하고, 오래 간직할 수 있는 서재로 만드는 macOS·Windows용 작은 앱입니다. 모든 것은 내 컴퓨터 안에서만 이루어집니다.",
+      shotAlt: "데스크톱용 Markwell의 서재 화면. 맨 위에 다시 읽을 한 문장이 있고, 그 아래에 검색 상자와 책 카드가 놓여 있습니다",
       related: ["kobo", "obsidian", "anki"],
       body: `{{downloads}}
 
 macOS에서는 디스크 이미지를 열어 Markwell을 응용 프로그램 폴더로 드래그합니다. Windows에서는 압축을 풀고 엽니다. Markwell은 브라우저에서 열립니다. 명령줄이 더 편하다면 \`pipx install markwell\`로 같은 앱을 설치할 수 있습니다.
+
+{{screenshot}}
 
 ## 하는 일
 

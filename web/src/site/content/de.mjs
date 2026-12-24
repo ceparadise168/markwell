@@ -600,10 +600,13 @@ Markwell liest die CSV-Datei, die Readwise exportiert; deine Readwise-Bibliothek
       crumb: "Desktop-App",
       h1: "Markwell für den Desktop",
       lede: "Eine kleine App für macOS und Windows, die die Markierungen deines Kobo sichert und daraus eine Bibliothek macht, die du lesen, durchsuchen und behalten kannst. Alles läuft auf deinem eigenen Computer.",
+      shotAlt: "Die Bibliothek der Desktop-App: oben eine Zeile zum Wiederlesen, darunter die Suche und deine Bücher als Karten",
       related: ["kobo", "obsidian", "anki"],
       body: `{{downloads}}
 
 Unter macOS öffnest du das Disk-Image und ziehst Markwell in den Ordner „Programme“. Unter Windows entpackst du die Datei und startest Markwell. Die App öffnet sich im Browser. Wer lieber die Kommandozeile nimmt: \`pipx install markwell\` installiert dieselbe App.
+
+{{screenshot}}
 
 ## Was sie kann
 

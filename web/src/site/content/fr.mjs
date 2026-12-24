@@ -535,10 +535,13 @@ Markwell lit le fichier CSV que Readwise exporte : vous pouvez donc apporter vot
       crumb: "Application de bureau",
       h1: "Markwell pour ordinateur",
       lede: "Une petite application pour macOS et Windows qui sauvegarde les surlignements de votre Kobo et en fait une bibliothèque à lire, à parcourir et à garder. Tout se passe sur votre propre ordinateur.",
+      shotAlt: "La bibliothèque de l’application de bureau : en haut, une phrase à relire, puis la recherche et vos livres sous forme de cartes",
       related: ["kobo", "obsidian", "anki"],
       body: `{{downloads}}
 
 Sous macOS, ouvrez l’image disque et glissez Markwell dans le dossier Applications. Sous Windows, décompressez le fichier et lancez Markwell. L’application s’ouvre dans votre navigateur. Vous préférez la ligne de commande ? \`pipx install markwell\` installe la même application.
+
+{{screenshot}}
 
 ## Ce qu’elle fait
 
