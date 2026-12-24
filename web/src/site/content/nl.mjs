@@ -28,6 +28,7 @@ export default {
     cta: {
       title: "Heb je het bestand al?",
       body: "Sleep het hierheen en zie binnen een paar seconden al je markeringen.",
+      bodyOpen: "Open de app, sleep het bestand erin en zie binnen een paar seconden al je markeringen.",
       drop: "Sleep het bestand met je markeringen hierheen", choose: "Bestand kiezen", sample: "Voorbeeldbibliotheek bekijken",
       open: "Open de app", returning: "Mijn bibliotheek openen",
       privacy: "Wordt in je browser gelezen. Geen upload. Geen account.",
@@ -697,7 +698,9 @@ Deze pagina is bijgewerkt in december 2026.`,
 Markwell toont op dit moment geen reclame. Als er ooit advertenties op de handleidingen komen, staat dat eerst op deze pagina, en de app blijft er vrij van.`,
       adsOn: `## Reclame
 
-Op sommige handleidingen (nooit in de app) staan advertenties van Google AdSense. Google en zijn partners gebruiken cookies of vergelijkbare kenmerken om advertenties te tonen en te meten en, als je daarmee instemt, om ze te personaliseren. In de Europese Economische Ruimte, het Verenigd Koninkrijk en Zwitserland wordt eerst om je keuze gevraagd (artikel 6, lid 1, onder a, AVG); die kun je altijd aanpassen via ‘Privacy- en cookie-instellingen’ onderaan deze pagina’s. Google legt uit [hoe het gegevens gebruikt van sites die zijn diensten gebruiken](https://policies.google.com/technologies/partner-sites), en het personaliseren van advertenties regel je in de [advertentie-instellingen van Google](https://adssettings.google.com/).`,
+Op sommige handleidingen (nooit in de app) staan advertenties van Google AdSense. Google en zijn partners gebruiken cookies of vergelijkbare kenmerken om advertenties te tonen en te meten en, als je daarmee instemt, om ze te personaliseren. In de Europese Economische Ruimte, het Verenigd Koninkrijk en Zwitserland wordt eerst om je keuze gevraagd (artikel 6, lid 1, onder a, AVG); die kun je altijd aanpassen via ‘Privacy- en cookie-instellingen’ onderaan deze pagina’s. Google legt uit [hoe het gegevens gebruikt van sites die zijn diensten gebruiken](https://policies.google.com/technologies/partner-sites), en het personaliseren van advertenties regel je in de [advertentie-instellingen van Google](https://adssettings.google.com/).
+
+Pagina’s met advertenties openen je bestand nooit. Je kiest het op de startpagina of in de app, en daar draait geen advertentiecode.`,
     },
   },
 };

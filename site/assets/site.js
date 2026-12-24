@@ -23,9 +23,11 @@ async function handOver(fileList, appUrl) {
   location.href = appUrl;
 }
 
+const hasFiles = (e) => e.dataTransfer && Array.from(e.dataTransfer.types || []).includes("Files");
+
 function wireDropzones() {
   const zones = $$("[data-dropzone]");
-  if (!zones.length) return;
+  if (!zones.length) return wireDropLink();
   const appUrl = zones[0].dataset.app;
   for (const zone of zones) {
     const input = $("[data-file]", zone);
@@ -33,7 +35,6 @@ function wireDropzones() {
     input.addEventListener("change", () => handOver(input.files, zone.dataset.app));
   }
   // A file may be dropped anywhere on the page, not only on the dashed box.
-  const hasFiles = (e) => e.dataTransfer && Array.from(e.dataTransfer.types || []).includes("Files");
   let depth = 0;
   const mark = (on) => zones.forEach((z) => z.classList.toggle("is-over", on));
   window.addEventListener("dragenter", (e) => { if (hasFiles(e)) { depth++; mark(true); } });
@@ -44,6 +45,20 @@ function wireDropzones() {
     e.preventDefault();
     depth = 0; mark(false);
     handOver(e.dataTransfer.files, appUrl);
+  });
+}
+
+/* A page that carries advertising never opens a file. If one is dropped on
+   it anyway, the file is left alone and the reader is taken to the app,
+   instead of the browser replacing the page with the file's raw text. */
+function wireDropLink() {
+  const box = $("[data-droplink]");
+  if (!box) return;
+  window.addEventListener("dragover", (e) => { if (hasFiles(e)) e.preventDefault(); });
+  window.addEventListener("drop", (e) => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    location.href = box.dataset.app;
   });
 }
 

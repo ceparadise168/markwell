@@ -26,14 +26,16 @@ export default {
           message. They are delivered by the ad script; no code change here.
        3. Either leave `slots` empty and switch on Auto ads in AdSense, or
           create display units and paste their ids so ads appear only in the
-          reserved places.
+          reserved places: `top` after a guide's opening section (never
+          above the answer), `middle` halfway down, `end` after the article.
      Ads appear on the pages listed in `pages`. The home pages and the app
-     are never included: files are read there, and they stay free of
-     third-party code. */
+     are never included, because that is where a reader's file is opened:
+     a page that carries ads only links to the app and never reads a file.
+     About and Privacy (the legal notices) stay free of ads too. */
   ads: {
     client: "",
     slots: { top: "", middle: "", end: "" },
-    pages: ["kindle", "kobo", "tolino", "notion", "obsidian", "anki", "notes", "readwise", "cards", "desktop", "about"],
+    pages: ["kindle", "kobo", "tolino", "notion", "obsidian", "anki", "notes", "readwise", "cards", "desktop"],
   },
 
   /* Search engine ownership tags (the content="" value of the meta tag each

@@ -17,8 +17,8 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
-import config from "./site.config.mjs";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import siteConfig from "./site.config.mjs";
 import { ORIGIN, SITE_LOCALES, PAGES, pagePath, hasPage } from "./src/app/site-map.js";
 import { renderHome, renderArticle, renderNotFound, renderApp } from "./src/site/templates.mjs";
 import { sampleQuotes } from "./src/app/sample.js";
@@ -112,7 +112,8 @@ function diffKeys(ref, other, prefix = "") {
 
 /* ---------- build ---------- */
 
-async function build(outDir) {
+/** Writes the whole site into `outDir`. `config` can be overridden, which is how the tests build an ads-on copy. */
+export async function build(outDir, config = siteConfig) {
   clean(outDir);
   const content = await loadContent();
   checkParity(content);
@@ -151,7 +152,7 @@ async function build(outDir) {
 
   // 3. the files crawlers and the host read
   write(outDir, "404.html", renderNotFound({ config, ui: content.en.ui, locales: built }));
-  write(outDir, "sitemap.xml", sitemap(pagesWritten));
+  write(outDir, "sitemap.xml", sitemap(pagesWritten, config));
   write(outDir, "robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
   write(outDir, "_headers", headersFile());
   if (config.ads.client) {
@@ -160,10 +161,13 @@ async function build(outDir) {
 
   const broken = checkLinks(outDir);
   if (broken.length) throw new Error("Broken internal links:\n  " + broken.join("\n  "));
+  // every page names its language's share-preview image, which is drawn by tools/og.mjs and kept by hand
+  const noImage = built.map((l) => `img/og/${l.prefix || "en"}.png`).filter((rel) => !fs.existsSync(path.join(outDir, rel)));
+  if (noImage.length) throw new Error("Share-preview images are missing (run `node tools/og.mjs`):\n  " + noImage.join("\n  "));
   return { pages: pagesWritten.length, locales: built.map((l) => l.code) };
 }
 
-function sitemap(pages) {
+function sitemap(pages, config) {
   const urls = pages.map((p) => `  <url>
     <loc>${p.url}</loc>
     <lastmod>${config.updated}</lastmod>
@@ -223,13 +227,22 @@ function sameTree(a, b) {
   return diffs;
 }
 
-if (CHECK) {
+/** A fresh temporary folder holding the hand-kept files (images, favicon), which the link checker expects. */
+export function scratchSite() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "markwell-site-"));
-  // the link checker needs the hand-kept files (images, favicon) to be present
   for (const name of KEEP) {
     const from = path.join(SITE, name);
     if (fs.existsSync(from)) fs.cpSync(from, path.join(tmp, name), { recursive: true });
   }
+  return tmp;
+}
+
+const runAsScript = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+
+if (!runAsScript) {
+  // imported (by the tests): nothing runs on its own
+} else if (CHECK) {
+  const tmp = scratchSite();
   await build(tmp);
   const diffs = sameTree(SITE, tmp);
   fs.rmSync(tmp, { recursive: true, force: true });
@@ -241,5 +254,5 @@ if (CHECK) {
 } else {
   const result = await build(SITE);
   console.log(`Built ${result.pages} pages in ${result.locales.length} languages (${result.locales.join(", ")}) → ${path.relative(process.cwd(), SITE) || "."}`);
-  if (!config.ads.client) console.log("Ads are off (no AdSense publisher id in site.config.mjs).");
+  if (!siteConfig.ads.client) console.log("Ads are off (no AdSense publisher id in site.config.mjs).");
 }

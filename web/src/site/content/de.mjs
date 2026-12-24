@@ -29,6 +29,7 @@ export default {
     cta: {
       title: "Hast du die Datei schon?",
       body: "Zieh sie hierher und sieh in wenigen Sekunden jede Markierung.",
+      bodyOpen: "Öffne die App, zieh die Datei hinein und sieh in wenigen Sekunden jede Markierung.",
       drop: "Datei mit deinen Markierungen hier ablegen", choose: "Datei auswählen", sample: "Beispielbibliothek ansehen",
       open: "App öffnen", returning: "Meine Bibliothek öffnen",
       privacy: "Wird in deinem Browser gelesen. Kein Upload. Kein Konto.",
@@ -704,7 +705,9 @@ Diese Seite wurde zuletzt im Dezember 2026 aktualisiert.`,
 Markwell zeigt derzeit keine Werbung. Sollten Anleitungsseiten künftig Anzeigen tragen, steht das zuerst hier, und die App bleibt frei davon.`,
       adsOn: `## Werbung
 
-Auf einigen Anleitungsseiten (nie in der App) erscheinen Anzeigen, die Google AdSense ausliefert. Google und seine Partner verwenden Cookies oder ähnliche Kennungen, um Anzeigen auszuspielen und zu messen und, wenn du zustimmst, um sie zu personalisieren. Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz wirst du vorher nach deiner Entscheidung gefragt (Art. 6 Abs. 1 Buchst. a DSGVO, § 25 TDDDG). Du kannst sie jederzeit unter „Datenschutz- und Cookie-Einstellungen“ am Fuß dieser Seiten ändern. Google erklärt, [wie es Daten von Websites verwendet, die seine Dienste nutzen](https://policies.google.com/technologies/partner-sites). Die Personalisierung von Anzeigen stellst du in den [Anzeigeneinstellungen von Google](https://adssettings.google.com/) ein.`,
+Auf einigen Anleitungsseiten (nie in der App) erscheinen Anzeigen, die Google AdSense ausliefert. Google und seine Partner verwenden Cookies oder ähnliche Kennungen, um Anzeigen auszuspielen und zu messen und, wenn du zustimmst, um sie zu personalisieren. Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz wirst du vorher nach deiner Entscheidung gefragt (Art. 6 Abs. 1 Buchst. a DSGVO, § 25 TDDDG). Du kannst sie jederzeit unter „Datenschutz- und Cookie-Einstellungen“ am Fuß dieser Seiten ändern. Google erklärt, [wie es Daten von Websites verwendet, die seine Dienste nutzen](https://policies.google.com/technologies/partner-sites). Die Personalisierung von Anzeigen stellst du in den [Anzeigeneinstellungen von Google](https://adssettings.google.com/) ein.
+
+Seiten mit Anzeigen öffnen deine Datei nie. Du wählst sie auf der Startseite oder in der App aus, und dort läuft kein Werbecode.`,
     },
   },
 };

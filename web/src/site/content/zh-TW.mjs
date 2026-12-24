@@ -25,6 +25,7 @@ export default {
     cta: {
       title: "檔案已經在手邊了？",
       body: "拖進來，幾秒鐘就能看到每一則劃線。",
+      bodyOpen: "打開工具，把檔案拖進去，幾秒鐘就能看到每一則劃線。",
       drop: "把劃線檔拖到這裡", choose: "選擇檔案", sample: "看看範例書櫃",
       open: "打開工具", returning: "打開我的書櫃",
       privacy: "只在你的瀏覽器裡讀取。不上傳，免帳號。",
@@ -623,7 +624,9 @@ Markwell 由 Eric Tu 開發與維護，是 [WiseMeld Technologies](wisemeld:) �
 Markwell 目前沒有任何廣告。如果未來教學頁面開始放廣告，這一頁會先說明，而且工具本身會維持沒有廣告。`,
       adsOn: `## 廣告
 
-部分教學頁面（工具本身絕不會）會顯示由 Google AdSense 提供的廣告。Google 和它的合作夥伴會使用 Cookie 或類似的識別碼來顯示廣告、衡量成效，並在你同意的情況下提供個人化廣告。如果你位於歐洲經濟區、英國或瑞士，在這之前會先徵求你的選擇，之後也可以隨時在這些頁面最下方的「隱私與 Cookie 設定」更改。Google 說明了[它如何使用來自合作網站的資訊](https://policies.google.com/technologies/partner-sites)，你也可以在 [Google 的廣告設定](https://adssettings.google.com/)裡調整廣告個人化。`,
+部分教學頁面（工具本身絕不會）會顯示由 Google AdSense 提供的廣告。Google 和它的合作夥伴會使用 Cookie 或類似的識別碼來顯示廣告、衡量成效，並在你同意的情況下提供個人化廣告。如果你位於歐洲經濟區、英國或瑞士，在這之前會先徵求你的選擇，之後也可以隨時在這些頁面最下方的「隱私與 Cookie 設定」更改。Google 說明了[它如何使用來自合作網站的資訊](https://policies.google.com/technologies/partner-sites)，你也可以在 [Google 的廣告設定](https://adssettings.google.com/)裡調整廣告個人化。
+
+有廣告的頁面不會開啟你的劃線檔。選擇檔案只會發生在首頁和工具裡，那裡不會執行任何廣告程式碼。`,
     },
   },
 };

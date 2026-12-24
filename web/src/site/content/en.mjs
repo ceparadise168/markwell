@@ -28,6 +28,7 @@ export default mapStrings({
     cta: {
       title: "Have the file already?",
       body: "Drop it here and see every highlight in a few seconds.",
+      bodyOpen: "Open the app and drop it in. Every highlight appears in a few seconds.",
       drop: "Drop your highlights file here", choose: "Choose a file", sample: "See a sample library",
       open: "Open the app", returning: "Open my library",
       privacy: "Read in your browser. Never uploaded. No account.",
@@ -625,7 +626,9 @@ This page was last updated in December 2026.`,
 Markwell currently shows no advertising. If guide pages carry ads in the future, this page will say so first, and the app will stay free of them.`,
       adsOn: `## Advertising
 
-Some guide pages (never the app) show advertisements served by Google AdSense. Google and its partners use cookies or similar identifiers to show and measure ads and, where you agree, to personalise them. If you are in the European Economic Area, the United Kingdom or Switzerland, you are asked for your choice before that happens, and you can change it at any time under "Privacy and cookie settings" at the foot of those pages. Google explains [how it uses information from sites that use its services](https://policies.google.com/technologies/partner-sites), and you can adjust ad personalisation in [Google's ad settings](https://adssettings.google.com/).`,
+Some guide pages (never the app) show advertisements served by Google AdSense. Google and its partners use cookies or similar identifiers to show and measure ads and, where you agree, to personalise them. If you are in the European Economic Area, the United Kingdom or Switzerland, you are asked for your choice before that happens, and you can change it at any time under "Privacy and cookie settings" at the foot of those pages. Google explains [how it uses information from sites that use its services](https://policies.google.com/technologies/partner-sites), and you can adjust ad personalisation in [Google's ad settings](https://adssettings.google.com/).
+
+Pages that show ads never open your highlights file. You choose the file on the home page or in the app, where no advertising code runs.`,
     },
   },
 }, typo);

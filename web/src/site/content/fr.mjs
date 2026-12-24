@@ -36,6 +36,7 @@ export default mapStrings({
     cta: {
       title: "Vous avez déjà le fichier ?",
       body: "Déposez-le ici et retrouvez chaque surlignement en quelques secondes.",
+      bodyOpen: "Ouvrez l’appli, déposez-y le fichier et retrouvez chaque surlignement en quelques secondes.",
       drop: "Déposez ici votre fichier de surlignements", choose: "Choisir un fichier", sample: "Voir une bibliothèque d’exemple",
       open: "Ouvrir l’appli", returning: "Ouvrir ma bibliothèque",
       privacy: "Lu dans votre navigateur. Jamais envoyé. Sans compte.",
@@ -641,7 +642,9 @@ Cette page a été mise à jour en décembre 2026.`,
 Markwell n’affiche actuellement aucune publicité. Si des pages de guides en affichent un jour, cette page le dira d’abord, et l’application en restera exempte.`,
       adsOn: `## Publicité
 
-Certaines pages de guides (jamais l’application) affichent des annonces diffusées par Google AdSense. Google et ses partenaires utilisent des cookies ou des identifiants similaires pour diffuser et mesurer les annonces et, si vous l’acceptez, pour les personnaliser. Dans l’Espace économique européen, au Royaume-Uni et en Suisse, votre choix vous est demandé au préalable (article 6, paragraphe 1, point a, du RGPD), et vous pouvez le modifier à tout moment sous « Confidentialité et cookies », au bas de ces pages. Google explique [comment il utilise les informations provenant des sites qui recourent à ses services](https://policies.google.com/technologies/partner-sites), et la personnalisation des annonces se règle dans les [paramètres des annonces de Google](https://adssettings.google.com/).`,
+Certaines pages de guides (jamais l’application) affichent des annonces diffusées par Google AdSense. Google et ses partenaires utilisent des cookies ou des identifiants similaires pour diffuser et mesurer les annonces et, si vous l’acceptez, pour les personnaliser. Dans l’Espace économique européen, au Royaume-Uni et en Suisse, votre choix vous est demandé au préalable (article 6, paragraphe 1, point a, du RGPD), et vous pouvez le modifier à tout moment sous « Confidentialité et cookies », au bas de ces pages. Google explique [comment il utilise les informations provenant des sites qui recourent à ses services](https://policies.google.com/technologies/partner-sites), et la personnalisation des annonces se règle dans les [paramètres des annonces de Google](https://adssettings.google.com/).
+
+Les pages qui affichent des annonces n’ouvrent jamais votre fichier. Vous le choisissez sur la page d’accueil ou dans l’application, où aucun code publicitaire ne s’exécute.`,
     },
   },
 }, typo);

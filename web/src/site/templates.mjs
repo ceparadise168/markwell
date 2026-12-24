@@ -44,6 +44,15 @@ function adSlot(ctx, position) {
     `<ins class="adsbygoogle" data-ad-client="${esc(config.ads.client)}" data-ad-slot="${esc(slot)}" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>`;
 }
 
+/** The first ad sits after the opening section: never above the answer a
+    reader came for, and never right under the card maker or the download
+    buttons, where a tap could land on it by accident. */
+function withFirstAd(html, ad) {
+  if (!ad) return html;
+  let seen = 0;
+  return html.replace(/<h2 id="/g, (tag) => (++seen === 2 ? `${ad}\n${tag}` : tag));
+}
+
 export function adsOn(ctx) {
   return !!ctx.config.ads.client && ctx.config.ads.pages.includes(ctx.pageId);
 }
@@ -129,7 +138,7 @@ function footer(ctx) {
     <div class="foot-brand">
       <a class="brand" href="${pagePath(locale, "home")}">${LOGO}<span class="brand-name">Markwell</span></a>
       <p class="foot-tagline">${esc(ui.tagline)}</p>
-      <p class="foot-made">${esc(ui.foot.made)} <a href="${wisemeldUrl("footer", locale)}" target="_blank" rel="noopener">${esc(op.name)}</a><br><span class="foot-motto" lang="en">${esc(op.tagline)}</span></p>
+      <p class="foot-made">${esc(ui.foot.made)} <a href="${esc(wisemeldUrl("footer", locale))}" target="_blank" rel="noopener">${esc(op.name)}</a><br><span class="foot-motto" lang="en">${esc(op.tagline)}</span></p>
     </div>
     <nav class="foot-col" aria-label="${esc(ui.foot.tools)}"><h2>${esc(ui.foot.tools)}</h2><ul>
       <li><a href="${appPath(locale)}">${esc(ui.foot.app)}</a></li>
@@ -155,12 +164,26 @@ function footer(ctx) {
 }
 
 /** The drop zone that hands files to the app (see assets/site.js). */
+const FILE_NAMES = "My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv";
+
+/** Where a reader hands over their file. A page that carries advertising never
+    opens a file itself: it sends the reader to the app, where no ad code runs. */
 function dropBox(ctx, { compact = false } = {}) {
   const { locale, ui } = ctx;
+  if (adsOn(ctx)) {
+    return `<div class="dropzone dropzone-compact dropzone-link" data-droplink data-app="${appPath(locale)}">
+  <p class="dropzone-hint">${FILE_NAMES}</p>
+  <div class="btn-row dropzone-actions">
+    <a class="btn btn-primary btn-large" href="${appPath(locale)}" data-app-link data-returning="${esc(ui.cta.returning)}">${esc(ui.cta.open)}</a>
+    <a class="btn btn-large" href="/app/?lang=${locale}&amp;sample=1">${esc(ui.cta.sample)}</a>
+  </div>
+</div>
+<p class="privacy-note">${ICON_SHIELD}<span>${esc(ui.cta.privacy)}</span></p>`;
+  }
   return `<div class="dropzone${compact ? " dropzone-compact" : ""}" data-dropzone data-app="${appPath(locale)}">
   <span class="dropzone-icon" aria-hidden="true">${ICON_DROP}</span>
   <p class="dropzone-title">${esc(ui.cta.drop)}</p>
-  <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
+  <p class="dropzone-hint">${FILE_NAMES}</p>
   <div class="btn-row dropzone-actions">
     <button class="btn btn-primary btn-large" type="button" data-pick>${esc(ui.cta.choose)}</button>
     <a class="btn btn-large" href="/app/?lang=${locale}&amp;sample=1">${esc(ui.cta.sample)}</a>
@@ -175,7 +198,7 @@ function ctaBox(ctx) {
   const { ui } = ctx;
   return `<section class="cta-box" aria-label="${esc(ui.cta.title)}">
   <h2 class="cta-title">${esc(ui.cta.title)}</h2>
-  <p>${esc(ui.cta.body)}</p>
+  <p>${esc(adsOn(ctx) ? ui.cta.bodyOpen : ui.cta.body)}</p>
   ${dropBox(ctx, { compact: true })}
 </section>`;
 }
@@ -243,12 +266,13 @@ function shareRow(ctx, title) {
 </div>`;
 }
 
-function madeBy(ctx) {
+/** The one place a page says who is behind Markwell. `placement` tells WiseMeld's own statistics where the visit came from. */
+function madeBy(ctx, placement = "article_end") {
   const { ui, config, locale } = ctx;
   return `<aside class="madeby">
   <p class="madeby-kicker">${esc(ui.madeby.kicker)}</p>
   <p class="madeby-body">${esc(ui.madeby.body)}</p>
-  <p><a class="btn btn-small" href="${wisemeldUrl("article_end", locale)}" target="_blank" rel="noopener">${esc(ui.madeby.cta)} →</a></p>
+  <p><a class="btn btn-small" href="${esc(wisemeldUrl(placement, locale))}" target="_blank" rel="noopener">${esc(ui.madeby.cta)} →</a></p>
   <p class="madeby-motto" lang="en">${esc(config.operator.tagline)}</p>
 </aside>`;
 }
@@ -340,6 +364,7 @@ ${header(ctx)}
       </p>
       <p class="muted">${inline(p.closing.desktop, link)}</p>
       ${shareRow(ctx, p.title)}
+      ${madeBy(ctx, "home_end")}
     </div>
   </section>
 </main>
@@ -396,10 +421,9 @@ ${header(ctx)}
     <p class="lede">${inline(p.lede, link)}</p>
     ${plain || isTool ? "" : `<p class="byline">${esc(ui.updated)} <time datetime="${config.updated}">${esc(date)}</time> · ${esc(ui.minutes.replace("{n}", minutes))}</p>`}
     ${isTool ? `<div class="tool" data-card-editor data-locale="${locale}"><noscript><p>${esc(ui.needsJs)}</p></noscript></div>` : ""}
-    ${adSlot(ctx, "top")}
     ${toc}
     <div class="prose">
-${body.html}
+${withFirstAd(body.html, adSlot(ctx, "top"))}
     </div>
     ${p.faq && !/\{\{faq\}\}/.test(p.body) ? slots.faq : ""}
     ${plain ? "" : shareRow(ctx, p.title)}
@@ -421,7 +445,7 @@ function operatorHtml(ctx) {
     op.representative && esc(op.representative),
     ...(op.address ? op.address.split("\n").map(esc) : []),
     op.email && `<a href="mailto:${esc(op.email)}">${esc(op.email)}</a>`,
-    `<a href="${esc(op.url)}" target="_blank" rel="noopener">${esc(op.url.replace(/^https:\/\/|\/$/g, ""))}</a>`,
+    `<a href="${esc(wisemeldUrl("operator", ctx.locale))}" target="_blank" rel="noopener">${esc(op.url.replace(/^https:\/\/|\/$/g, ""))}</a>`,
   ].filter(Boolean);
   return `<address class="operator">${lines.join("<br>")}</address>`;
 }
