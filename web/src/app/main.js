@@ -130,6 +130,7 @@ export async function importFiles(input) {
     persist();
   }
   busy(false);
+  if (good.length) rerender();       // the highlights are already on the page behind the report
   showImportReport(report);
 }
 
