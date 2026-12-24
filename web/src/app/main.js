@@ -252,10 +252,10 @@ function shell(route, view) {
         <a class="brand" href="#/" aria-label="Markwell">${LOGO}<span class="brand-name">Markwell</span></a>
         ${empty ? "" : html`
           <nav class="nav" aria-label="${t("nav.label")}">${NAV.map(link)}${vocab}</nav>
-          <a class="btn btn-primary side-add" href="#/import">${ICON.plus}<span>${t("nav.add")}</span></a>`}
+          <a class="btn btn-primary side-add" href="#/import" aria-label="${t("nav.add")}">${ICON.plus}<span>${t("nav.add")}</span></a>`}
         <div class="side-foot">
           ${empty ? languageSelect("lang-top") : ""}
-          <a class="side-link" href="#/settings"${raw(current === "settings" ? ' aria-current="page"' : "")}>${ICON.settings}<span>${t("nav.settings")}</span></a>
+          <a class="side-link" href="#/settings" aria-label="${t("nav.settings")}"${raw(current === "settings" ? ' aria-current="page"' : "")}>${ICON.settings}<span>${t("nav.settings")}</span></a>
           <p class="side-private">${ICON.shield}<span>${t("privacy.badge")}</span></p>
           <a class="side-credit" href="${wisemeldUrl("app_sidebar", locale())}" target="_blank" rel="noopener">${t("credit.by_wisemeld")}</a>
         </div>

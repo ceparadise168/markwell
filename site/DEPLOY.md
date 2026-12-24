@@ -132,7 +132,7 @@ operator: {
 
 導向 WiseMeld 的連結都帶有 `utm_source=markwell`，`utm_campaign` 標示
 點擊位置（`footer`、`article_end`、`home_end`、`content`、`operator`、
-`app_sidebar`），`utm_content` 是語言，可以在 WiseMeld 那邊的統計直接看出
+`app_sidebar`、`app_settings`），`utm_content` 是語言，可以在 WiseMeld 那邊的統計直接看出
 哪個語言、哪個位置帶來訪客。
 
 ## 八、換網域

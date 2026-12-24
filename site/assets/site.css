@@ -95,7 +95,8 @@ main { flex: 1; }
 .table-wrap { overflow-x: auto; margin: 0 0 1.2em; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
 table { border-collapse: collapse; width: 100%; font-size: .93rem; line-height: 1.45; }
 th, td { padding: 10px 14px; text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); }
-thead th { background: var(--surface-2); font-size: .84rem; white-space: nowrap; }
+thead th, thead td { background: var(--surface-2); font-size: .84rem; white-space: nowrap; }
+.table-wrap:focus-visible { outline-offset: -2px; }
 tbody th { font-weight: 600; color: var(--ink-soft); }
 tbody tr:last-child > * { border-bottom: 0; }
 

@@ -93,6 +93,8 @@ const OFFER = {
   de: "Diese Seite auf Deutsch lesen", fr: "Lire cette page en français", nl: "Lees deze pagina in het Nederlands",
 };
 
+const CLOSE = { en: "Close", "zh-TW": "關閉", ja: "閉じる", ko: "닫기", de: "Schließen", fr: "Fermer", nl: "Sluiten" };
+
 function match(tag, codes) {
   const t = String(tag || "").toLowerCase();
   const exact = codes.find((c) => c.toLowerCase() === t);
@@ -118,7 +120,8 @@ function offerLanguage() {
   a.textContent = OFFER[wanted[0]] || link.textContent;
   const close = document.createElement("button");
   close.type = "button";
-  close.setAttribute("aria-label", "×");
+  close.setAttribute("aria-label", CLOSE[wanted[0]] || "×");
+  close.lang = wanted[0];
   close.textContent = "×";
   const dismiss = () => { box.hidden = true; try { sessionStorage.setItem("markwell.langhint", "1"); } catch (_) { /* fine */ } };
   close.addEventListener("click", dismiss);

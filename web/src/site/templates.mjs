@@ -160,7 +160,7 @@ function footer(ctx) {
   <p class="foot-legal">© 2026 ${esc(op.name)} · ${esc(ui.foot.rights)}</p>
 </footer>
 <div id="toast" role="status" aria-live="polite" hidden></div>
-<div id="lang-hint" class="lang-hint" hidden></div>`;
+<aside id="lang-hint" class="lang-hint" aria-label="${esc(ui.foot.languages)}" hidden></aside>`;
 }
 
 /** The drop zone that hands files to the app (see assets/site.js). */

@@ -110,7 +110,10 @@ export function render(source, { link, slots = {} } = {}) {
         i++;
       }
       const [head, ...body] = rows;
-      out.push(`<div class="table-wrap"><table><thead><tr>${head.map((c) => `<th scope="col">${il(c)}</th>`).join("")}</tr></thead>` +
+      // A wide table scrolls sideways on a phone, so its box can take keyboard focus and has a
+      // name (its column titles). An empty corner cell is a plain cell, not a header with no text.
+      const name = head.filter(Boolean).map((c) => c.replace(/[*`]/g, "")).join(" · ");
+      out.push(`<div class="table-wrap" role="region" aria-label="${esc(name)}" tabindex="0"><table><thead><tr>${head.map((c) => (c ? `<th scope="col">${il(c)}</th>` : "<td></td>")).join("")}</tr></thead>` +
         `<tbody>${body.map((r) => `<tr>${r.map((c, k) => (k === 0 ? `<th scope="row">${il(c)}</th>` : `<td>${il(c)}</td>`)).join("")}</tr>`).join("")}</tbody></table></div>`);
       continue;
     }
