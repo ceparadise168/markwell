@@ -105,14 +105,14 @@ export async function persist() {
 export function loadSettings() {
   const defaults = {
     locale: "", theme: "auto", lastBackup: "", sort: "recent",
-    card: { theme: "paper", size: "square", face: "serif", align: "left", vertical: false, ornament: "fleuron", watermark: true },
+    card: {},     // only what the reader has changed; see lib/card-defaults.js
     export: { format: "obsidian", frontmatter: true, meta: true, style: "quote" },
   };
   try {
     const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
     return {
       ...defaults, ...saved,
-      card: { ...defaults.card, ...(saved.card || {}) },
+      card: { ...(saved.card || {}) },
       export: { ...defaults.export, ...(saved.export || {}) },
     };
   } catch (_) {

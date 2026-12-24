@@ -47,11 +47,11 @@ const KEYWORDS = {
 
 /* Words meaning "page" — only needed to tell "page 12" from "location 12"
    when a block carries a single number (PDFs and personal documents). */
-const PAGE_WORD = /page|seite|p[áa]gina|pagina|ページ|页|頁|strona|sida|side|страниц|стр\./i;
+export const PAGE_WORD = /page|seite|p[áa]gina|pagina|ページ|页|頁|strona|sida|side|страниц|стр\./i;
 
 const LIMIT_HINT = /clipping limit|ausschnittlimit|limite d|límite de|limite di|クリップの上限|剪贴上限|剪貼上限/i;
 
-function entryType(metaLower, hasText) {
+export function entryType(metaLower, hasText) {
   for (const type of ["bookmark", "note", "highlight"]) {
     if (KEYWORDS[type].some((k) => metaLower.includes(k))) return type;
   }

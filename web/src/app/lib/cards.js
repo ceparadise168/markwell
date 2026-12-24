@@ -376,13 +376,21 @@ function fontOf(profile, face, size, { italic = false, weight = 400 } = {}) {
   return `${italic ? "italic " : ""}${weight} ${size}px ${fontStack(profile, face)}`;
 }
 
-function metrics(W, H, vertical) {
+/* A short line deserves large type; a paragraph needs a calm text size.
+   CJK characters carry roughly twice the content of a Latin letter. */
+function presence(text) {
+  let weight = 0;
+  for (const ch of text) weight += /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uff00-\uffef]/.test(ch) ? 2.2 : 1;
+  return weight <= 70 ? 1.42 : weight <= 130 ? 1.22 : weight <= 220 ? 1.08 : 1;
+}
+
+function metrics(W, H, vertical, text = "") {
   const base = Math.min(W, H);
   const tall = H / W;
   return {
     pad: Math.round(base * (tall > 1.5 ? 0.105 : 0.095)),
     frame: Math.round(base * 0.024),
-    maxSize: Math.round(base * (vertical ? 0.062 : tall < 0.8 ? 0.058 : 0.064)),
+    maxSize: Math.round(base * (vertical ? 0.062 : tall < 0.8 ? 0.058 : 0.064) * presence(text)),
     orn: Math.round(base * 0.04),
     credit: Math.round(base * 0.028),
     note: Math.round(base * 0.025),
@@ -469,7 +477,7 @@ export function drawCard(canvas, o) {
   const text = String(o.text || "").trim();
   const profile = cardProfile(text, o.locale);
   const vertical = !!o.vertical && profile.verticalOk;
-  const M = metrics(W, H, vertical);
+  const M = metrics(W, H, vertical, text);
   const face = o.face === "sans" ? "sans" : "serif";
 
   canvas.width = W; canvas.height = H;       // also resets all context state
@@ -481,7 +489,8 @@ export function drawCard(canvas, o) {
   const result = vertical
     ? drawVertical(ctx, { W, H, M, T, profile, face, text, credit, themeId })
     : drawHorizontal(ctx, { W, H, M, T, profile, face, text, credit, themeId, o });
-  drawWatermark(ctx, W, H, M, T, o.watermark === false ? "" : (o.watermark || "markwell.page"));
+  const mark = typeof o.watermark === "string" ? o.watermark : (o.watermark === false ? "" : "markwell.page");
+  drawWatermark(ctx, W, H, M, T, mark);
   return { ...result, vertical };
 }
 

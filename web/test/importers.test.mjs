@@ -348,3 +348,32 @@ test("Apple Books: highlights get their titles from the library file, in reading
   assert.equal(alone.hint, "apple_needs_library");
   assert.equal(alone.books[0].title, "ASSET1");
 });
+
+test("Kindle e-mail export: the notebook CSV is recognised by its shape", async () => {
+  const bytes = fixture("kindle-email-notebook.csv");
+  const [r] = await readFiles([{ name: "PRIDE AND PREJUDICE-notebook.csv", bytes }], { openSqlite });
+  assert.equal(r.kind, "kindle-email");
+  assert.equal(r.source, "kindle");
+  assert.equal(r.books.length, 1);
+  const [book] = r.books;
+  assert.equal(book.title, "PRIDE AND PREJUDICE");
+  assert.equal(book.author, "Jane Austen");
+  assert.equal(book.highlights.length, 3);
+  const [first, second, third] = book.highlights;
+  assert.match(first.text, /^It is a truth universally acknowledged/);
+  assert.equal(first.note, "The most quoted opening in English.");
+  assert.equal(first.fav, true, "a starred note stars its passage");
+  assert.equal(first.color, "yellow");
+  assert.equal(first.loc, 21);
+  assert.equal(second.loc, 1204, "thousands separators are not decimal points");
+  assert.equal(third.text, "");
+  assert.equal(third.note, "A note that stands alone.");
+  assert.equal(r.stats.bookmarks, 1);
+});
+
+test("an ordinary four-column CSV is not mistaken for a Kindle e-mail export", async () => {
+  const csv = "Highlight,Title,Author,Note\nA line,Book,Someone,\nAnother,Book,Someone,why\nThird,Book,Someone,\nFourth,Book,Someone,\n";
+  const [r] = await readFiles([{ name: "sheet.csv", bytes: new TextEncoder().encode(csv) }], { openSqlite });
+  assert.equal(r.kind, "csv");
+  assert.equal(r.books[0].highlights.length, 4);
+});

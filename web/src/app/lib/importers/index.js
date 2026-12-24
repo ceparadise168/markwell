@@ -14,6 +14,8 @@ import { parseKindleClippings, looksLikeKindleClippings } from "./kindle-clippin
 import { parseKindleNotebook, looksLikeKindleNotebook } from "./kindle-notebook.js";
 import { parseTolinoNotes, looksLikeTolinoNotes } from "./tolino.js";
 import { parseHighlightsCsv, parseMarkwellJson, looksLikeMarkwellJson, looksLikeCsv } from "./table.js";
+import { parseKindleNotesCsv, kindleNotesHeaderRow } from "./kindle-email.js";
+import { parseCsv } from "../csv.js";
 import { parseKoboDatabase, isKoboDatabase, UnsupportedKoboSchema } from "./kobo.js";
 import {
   isKindleVocabDatabase, parseKindleVocab, isAppleAnnotationDatabase,
@@ -46,7 +48,7 @@ function withoutWal(bytes) {
  * @param {Array<{name: string, bytes: Uint8Array}>} files
  * @param {{openSqlite?: (bytes: Uint8Array) => Promise<{db: object, close: () => void}>}} deps
  * @returns {Promise<Array<{name, kind, source, books, vocab, stats, error, hint}>>}
- *   kind: kindle | kindle-notebook | kobo | tolino | apple | vocab | csv | json | unknown
+ *   kind: kindle | kindle-notebook | kindle-email | kobo | tolino | apple | vocab | csv | json | unknown
  *   error: a stable code the UI translates (never a raw exception message)
  */
 export async function readFiles(files, deps = {}) {
@@ -99,8 +101,14 @@ export async function readFiles(files, deps = {}) {
         const r = parseMarkwellJson(text);
         results.push({ ...base, kind: "json", source: "markwell", books: r.books, vocab: r.vocab || [], stats: r.stats });
       } else if (looksLikeCsv(text)) {
-        const r = parseHighlightsCsv(text);
-        results.push({ ...base, kind: "csv", source: "csv", books: r.books, stats: r.stats });
+        const rows = parseCsv(text);
+        if (kindleNotesHeaderRow(rows) >= 0) {
+          const r = parseKindleNotesCsv(rows);
+          results.push({ ...base, kind: "kindle-email", source: "kindle", books: r.books, stats: r.stats });
+        } else {
+          const r = parseHighlightsCsv(text);
+          results.push({ ...base, kind: "csv", source: "csv", books: r.books, stats: r.stats });
+        }
       } else {
         results.push({ ...base, error: "unknown_format" });
       }

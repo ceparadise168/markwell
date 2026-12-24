@@ -11,7 +11,7 @@
    never enter the DOM as markup — they exist only as form values and as
    pixels on the canvas. */
 
-import { html, raw, $, $$, ICON, toast, saveFile, canShareFiles, canCopyImages, debounce } from "./ui.js";
+import { html, raw, $, $$, ICON, toast, saveFile, canShareFiles, canCopyImages, debounce, applyCss } from "./ui.js";
 import {
   drawCard, canvasBlob, cardProfile, openingMark, CARD_THEME_IDS, CARD_SIZE_IDS, CARD_THEMES, CARD_SIZES,
 } from "./lib/cards.js";
@@ -56,7 +56,7 @@ export function mountCardEditor(root, opts) {
     const s = SWATCH(id);
     return html`<button type="button" class="swatch" data-set="theme" data-value="${id}"
       aria-pressed="${String(state.theme === id)}" title="${t("card.theme_" + id)}" aria-label="${t("card.theme_" + id)}"
-      style="--sw-bg:${s.bg};--sw-ink:${s.ink}"><span aria-hidden="true">Aa</span></button>`;
+      data-css="--sw-bg:${s.bg};--sw-ink:${s.ink}"><span aria-hidden="true">Aa</span></button>`;
   });
 
   root.innerHTML = html`
@@ -130,6 +130,7 @@ export function mountCardEditor(root, opts) {
       </div>
     </div>`.toString();
 
+  applyCss(root);
   const canvas = $(".ce-canvas", root);
   const wrap = $(".ce-canvas-wrap", root);
   const fields = { text: $('[data-field="text"]', root), title: $('[data-field="title"]', root), author: $('[data-field="author"]', root) };
@@ -259,6 +260,7 @@ export function mountCardEditor(root, opts) {
     set(next) {
       Object.assign(state, next);
       fields.text.value = state.text; fields.title.value = state.title; fields.author.value = state.author;
+      $('[data-check="showNote"]', root).checked = !!state.showNote;
       draw();
     },
     redraw: draw,

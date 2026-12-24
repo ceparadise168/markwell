@@ -223,11 +223,10 @@ export function reviewPool(library, bookIdFilter) {
   });
 }
 
-/** The day's picks: deterministic for a given date and library. */
-export function dailyPicks(library, dateStr, count = 1, bookIdFilter) {
-  const pool = reviewPool(library, bookIdFilter);
+/** Draw `count` distinct items from a pool, the same ones for the same key. */
+export function pickSeeded(pool, seedKey, count = 1) {
   if (!pool.length) return [];
-  const rand = seeded(parseInt(hash(dateStr + "|" + pool.length), 36) % 4294967296);
+  const rand = seeded(parseInt(hash(seedKey + "|" + pool.length), 36) % 4294967296);
   const picks = [], used = new Set();
   while (picks.length < Math.min(count, pool.length)) {
     const i = Math.floor(rand() * pool.length);
@@ -236,6 +235,11 @@ export function dailyPicks(library, dateStr, count = 1, bookIdFilter) {
     picks.push(pool[i]);
   }
   return picks;
+}
+
+/** The day's picks: deterministic for a given date and library. */
+export function dailyPicks(library, dateStr, count = 1, bookIdFilter) {
+  return pickSeeded(reviewPool(library, bookIdFilter), dateStr, count);
 }
 
 /** A line highlighted on this calendar day in an earlier year, if any —

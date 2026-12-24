@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Markwell</title>
+<meta name="description" content="Your Kindle, Kobo and tolino highlights: search, review, share and export. Runs in your browser; nothing is uploaded.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/app/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/app/app.css">
+<script src="/app/boot.js"></script>
+<link rel="modulepreload" href="/app/ui.js">
+<link rel="modulepreload" href="/app/i18n.js">
+<link rel="modulepreload" href="/app/store.js">
+<link rel="modulepreload" href="/app/state.js">
+<link rel="modulepreload" href="/app/components.js">
+<link rel="modulepreload" href="/app/lib/library.js">
+<link rel="modulepreload" href="/app/lib/cards.js">
+<script type="module" src="/app/main.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>
+  <h1>Markwell</h1>
+  <p>Markwell reads your highlights file inside your browser, so it needs JavaScript to work. Nothing is uploaded.</p>
+  <p><a href="/">Back to markwell.page</a></p>
+</noscript>
+</body>
+</html>

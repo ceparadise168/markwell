@@ -51,11 +51,16 @@ export function detectLocale(saved) {
 export async function loadLocale(code) {
   const want = CODES.includes(code) ? code : "en";
   if (!Object.keys(fallback).length) fallback = (await import("./locales/en.js")).default;
-  dict = want === "en" ? fallback : (await import(`./locales/${want}.js`)).default;
-  active = want;
-  try { plural = new Intl.PluralRules(want); } catch (_) { plural = null; }
-  document.documentElement.lang = want;
-  return want;
+  let chosen = want;
+  if (want === "en") dict = fallback;
+  else {
+    try { dict = (await import(`./locales/${want}.js`)).default; }
+    catch (_) { dict = fallback; chosen = "en"; }   // offline, or a locale not shipped yet
+  }
+  active = chosen;
+  try { plural = new Intl.PluralRules(chosen); } catch (_) { plural = null; }
+  document.documentElement.lang = chosen;
+  return chosen;
 }
 
 export function locale() { return active; }

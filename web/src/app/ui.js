@@ -206,6 +206,13 @@ export function confirmDialog({ title, body, confirm, cancel, danger = false }) 
 
 /* ---------- small things ---------- */
 
+/** The page's Content-Security-Policy forbids style="" attributes, so markup
+    carries per-element values as data-css and this applies them through the
+    CSSOM (which the policy allows). Call it after writing such markup. */
+export function applyCss(root = document) {
+  $$("[data-css]", root).forEach((el) => { el.style.cssText = el.dataset.css; });
+}
+
 export function debounce(fn, ms) {
   let timer = 0;
   return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), ms); };

@@ -1,0 +1,18 @@
+{
+  "name": "Markwell",
+  "short_name": "Markwell",
+  "description": "Your e-reader highlights: search, review, share, export.",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "background_color": "#faf8f3",
+  "theme_color": "#faf8f3",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -2,173 +2,162 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Markwell — back up, read, and keep your Kobo highlights</title>
-<meta name="description" content="Back up your Kobo highlights and notes into readable pages, Markdown, JSON, CSV, Anki flashcards, and a printable HTML library. No cloud, no account — everything stays on your computer. Free and open source.">
-<meta property="og:title" content="Markwell — back up, read, and keep your Kobo highlights">
-<meta property="og:description" content="Back up your Kobo highlights and notes into readable pages, Markdown, JSON, CSV, Anki flashcards, and a printable HTML library. No cloud, no account — everything stays on your computer. Free and open source.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://markwell.page/img/og.png">
+<title>Markwell: Kindle, Kobo &amp; tolino highlights, finally useful</title>
+<meta name="description" content="Drop your Kindle, Kobo or tolino highlights file and see every passage in seconds. Search, review, make quote cards, export to Obsidian, Notion and Anki. Free.">
 <link rel="canonical" href="https://markwell.page/">
 <link rel="alternate" hreflang="en" href="https://markwell.page/">
-<link rel="alternate" hreflang="zh-TW" href="https://markwell.page/zh-tw/">
-<link rel="alternate" hreflang="ja" href="https://markwell.page/ja/">
-<link rel="alternate" hreflang="ko" href="https://markwell.page/ko/">
 <link rel="alternate" hreflang="x-default" href="https://markwell.page/">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf8f3">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15130f">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/site.css">
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e09aab7cf0844786b4474b12fbdbb3b8"}'></script><!-- End Cloudflare Web Analytics -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Markwell">
+<meta property="og:title" content="Markwell: Kindle, Kobo &amp; tolino highlights, finally useful">
+<meta property="og:description" content="Drop your Kindle, Kobo or tolino highlights file and see every passage in seconds. Search, review, make quote cards, export to Obsidian, Notion and Anki. Free.">
+<meta property="og:url" content="https://markwell.page/">
+<meta property="og:image" content="https://markwell.page/img/og/en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Markwell","url":"https://markwell.page/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","description":"Drop your Kindle, Kobo or tolino highlights file and see every passage in seconds. Search, review, make quote cards, export to Obsidian, Notion and Anki. Free.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Markwell free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The app is free and open source, with no account and no paid tier. Guide pages on this site may carry advertising to pay for hosting; the app itself never does."}},{"@type":"Question","name":"Where are my highlights stored?","acceptedAnswer":{"@type":"Answer","text":"In your browser's own storage on your device. Nothing is sent to a server. Because browsers can clear site data, Markwell reminds you to download a backup file, which you can restore here or in any other browser."}},{"@type":"Question","name":"Which devices does it work with?","acceptedAnswer":{"@type":"Answer","text":"Kindle e-readers and Kindle apps, Kobo e-readers and tolino e-readers. It also reads CSV files (including a Readwise export) and lets you add quotes by hand."}},{"@type":"Question","name":"Does it include books I didn't buy from Amazon or Kobo?","acceptedAnswer":{"@type":"Answer","text":"Yes. My Clippings.txt and KoboReader.sqlite record highlights from every book on the device, including EPUBs and documents you loaded yourself."}},{"@type":"Question","name":"Is it safe to drop KoboReader.sqlite into a website?","acceptedAnswer":{"@type":"Answer","text":"The file is opened in your browser's memory and only read. It is never changed and never uploaded, and the copy on your Kobo is not touched."}},{"@type":"Question","name":"Can I use it on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Quote cards and review work well on a phone. To import, you need the highlights file on the phone: the notebook e-mail from a Kindle is the easiest way."}}]}</script>
 </head>
-<body>
+<body class="home">
 <a class="skip-link" href="#main">Skip to content</a>
-
-<header class="top">
-  <nav class="langs" aria-label="Language">
-    <strong>English</strong>
-    <a href="/zh-tw/" lang="zh-TW" hreflang="zh-TW">中文（台灣）</a>
-    <a href="/ja/" lang="ja" hreflang="ja">日本語</a>
-    <a href="/ko/" lang="ko" hreflang="ko">한국어</a>
-  </nav>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/" aria-label="Markwell"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/kindle-highlights-export/">Kindle</a><a href="/kobo-highlights-export/">Kobo</a><a href="/quote-card-maker/">Quote cards</a><a href="/commonplace-book/">Commonplace book</a>
+    </nav>
+    <a class="btn btn-primary btn-small site-cta" href="/app/?lang=en" data-app-link data-returning="Open my library">Open the app</a>
+  </div>
 </header>
-
-<main id="main" tabindex="-1">
-
-  <section class="hero wrap">
-    <p class="fleuron" aria-hidden="true">❊</p>
-    <p class="wordmark">Markwell</p>
-    <p class="motto">Mark well what you read.</p>
-    <h1>Your Kobo highlights, <mark>yours to keep</mark>.</h1>
-    <p class="promise">Markwell backs up your highlights and notes, and turns them
-    into a library you can read, search, and keep — entirely on your own computer.</p>
-    <ul class="trust">
-      <li>No cloud</li>
-      <li>No account</li>
-      <li>Never writes to your Kobo</li>
-    </ul>
-    <div class="dl">
-      <a class="btn" href="https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-macOS.dmg">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-2"/></svg>
-        Download for macOS</a>
-      <a class="btn" href="https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-Windows.zip">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-2"/></svg>
-        Download for Windows</a>
+<main id="main">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">For people who read with a highlighter</p>
+      <h1>Every line you've highlighted, in one place</h1>
+      <p class="lede">Drop the highlights file from your Kindle, Kobo or tolino. In seconds you see every passage you ever marked, ready to search, to meet again, to share as a quote card, or to send to Obsidian, Notion and Anki.</p>
+      <div class="dropzone" data-dropzone data-app="/app/?lang=en">
+  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
+  <p class="dropzone-title">Drop your highlights file here</p>
+  <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
+  <div class="btn-row dropzone-actions">
+    <button class="btn btn-primary btn-large" type="button" data-pick>Choose a file</button>
+    <a class="btn btn-large" href="/app/?lang=en&amp;sample=1">See a sample library</a>
+  </div>
+  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
+  <noscript><p><a href="/app/?lang=en">Open the app</a></p></noscript>
+</div>
+<p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Read in your browser. Never uploaded. No account.</span></p>
     </div>
-    <p class="dl-hint">Direct from the latest GitHub release. On macOS, open the disk image and drag Markwell into Applications; on Windows, unzip and open — Markwell opens in your web browser.</p>
-    <p class="cmdline">Prefer the command line? <code>pipx install markwell</code></p>
-  </section>
-
-  <figure class="shot wrap">
-    <div class="frame"><img src="/img/03-library.png" width="1280" height="860"
-      alt="Markwell's Library view, in a web browser"></div>
-    <figcaption>The Library: your books as cards, every highlight searchable.</figcaption>
-  </figure>
-
-  <section class="features wrap" aria-labelledby="features-h">
-    <h2 id="features-h">What Markwell does</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>Back up safely</h3>
-        <p>Every backup is a timestamped copy that is never overwritten. Markwell
-        only ever reads your Kobo — nothing touches the device.</p>
+    <div class="hero-demo" aria-hidden="true">
+      <div class="demo-today">
+        <p class="eyebrow">A line you marked</p>
+        <blockquote class="demo-quote">I went to the woods because I wished to live deliberately, to front only the essential facts of life, and see if I could not learn what it had to teach, and not, when I came to die, discover that I had not lived.</blockquote>
+        <p class="demo-meta"><strong>Walden</strong> Henry David Thoreau<span>3 years ago today</span></p>
       </div>
-      <div class="card">
-        <h3>Read &amp; search</h3>
-        <p>A calm, book-like library: one page per book, in reading order, with
-        your notes beneath — and every line searchable.</p>
-      </div>
-      <div class="card">
-        <h3>Review &amp; share cards</h3>
-        <p>Each day brings back one line from your reading. Any highlight can
-        become a quote card — three sizes, three styles, drawn entirely on your
-        machine.</p>
-      </div>
-      <div class="card">
-        <h3>Five export formats</h3>
-        <p>Markdown, JSON, CSV, Anki flashcards, and a printable HTML library —
-        ready for Obsidian, Anki, Excel, or your own scripts.</p>
-      </div>
-      <div class="card">
-        <h3>Your cloud, your folder</h3>
-        <p>Everything lives in one ordinary folder. Point it at iCloud Drive,
-        Google Drive, Dropbox, or OneDrive — your cloud app syncs it; Markwell
-        never uploads a byte.</p>
-      </div>
-      <div class="card">
-        <h3>Four languages</h3>
-        <p>The whole app — and the files it writes — speaks English, 繁體中文,
-        日本語, and 한국어. Your highlights stay verbatim, never translated.</p>
-      </div>
+      <canvas class="demo-card" width="1080" height="1080" data-card="{&quot;theme&quot;:&quot;paper&quot;,&quot;size&quot;:&quot;square&quot;,&quot;face&quot;:&quot;serif&quot;,&quot;align&quot;:&quot;left&quot;,&quot;vertical&quot;:false,&quot;ornament&quot;:&quot;fleuron&quot;,&quot;watermark&quot;:false,&quot;text&quot;:&quot;I went to the woods because I wished to live deliberately, to front only the essential facts of life, and see if I could not learn what it had to teach, and not, when I came to die, discover that I had not lived.&quot;,&quot;title&quot;:&quot;Walden&quot;,&quot;author&quot;:&quot;Henry David Thoreau&quot;,&quot;locale&quot;:&quot;en&quot;}"></canvas>
     </div>
   </section>
 
-  <figure class="shot wrap">
-    <div class="frame"><img src="/img/04-book-detail.png" width="1280" height="860"
-      alt="A book's page in Markwell, highlights with notes"></div>
-    <figcaption>A book's highlights in reading order, with your notes beneath.</figcaption>
-  </figure>
-
-  <section class="firstlaunch wrap-narrow" aria-labelledby="firstlaunch-h">
-    <h2 id="firstlaunch-h">If your computer hesitates at first launch</h2>
-    <p class="section-sub">Markwell is free software and the downloads carry no
-    code-signing certificate, so your operating system asks for one extra
-    confirmation the first time.</p>
-    <details>
-      <summary>First launch on macOS</summary>
-      <div class="details-body">
-        <p>Right-click (or Control-click) <strong>Markwell</strong> and choose
-        <strong>Open</strong>, then click <strong>Open</strong> in the dialog.
-        macOS remembers your answer, so this is only needed once.</p>
-        <p>On newer macOS (Sequoia and later) the right-click route is gone:
-        open Markwell once, then go to <strong>System Settings → Privacy &amp;
-        Security</strong> and click <strong>Open Anyway</strong>.</p>
-      </div>
-    </details>
-    <details>
-      <summary>First launch on Windows</summary>
-      <div class="details-body">
-        <p>When the SmartScreen window appears, click <strong>More info</strong>,
-        then <strong>Run anyway</strong>.</p>
-      </div>
-    </details>
-    <p class="fallback-line">Rather not run an unsigned download?
-    <code>pipx install markwell</code> is the same app, with no bundled executable.</p>
+  <section class="band">
+    <div class="band-in">
+      <h2 class="band-title">What happens after you drop the file</h2>
+      <ul class="features"><li class="feature"><h3>You see all of it</h3><p>Years of highlights from every book, in the order you read them, with your notes beside them. One search box covers every line, note, title and author.</p></li><li class="feature"><h3>You meet your lines again</h3><p>Each day Markwell hands back one line you marked, and shows what you highlighted on this day in earlier years. Five a day is enough to make reading stay.</p></li><li class="feature"><h3>You share the good ones</h3><p>Any line becomes a quote card: square, portrait, story or wide, in type that suits its language. <a href="/quote-card-maker/">Try the card maker</a>.</p></li><li class="feature"><h3>You take them anywhere</h3><p>Export to <a href="/kindle-highlights-to-obsidian/">Obsidian</a>, <a href="/kindle-highlights-to-notion/">Notion</a>, <a href="/kindle-highlights-to-anki/">Anki</a>, Markdown, CSV or Readwise. Your highlights were never meant to be stuck on one device.</p></li></ul>
+    </div>
   </section>
 
-  <section class="uninstall wrap-narrow" aria-labelledby="uninstall-h">
-    <h2 id="uninstall-h">Remove it any time</h2>
-    <p>Don't like it? Markwell installs nothing in the background — no service, no
-    account, no registry entries, never a network connection. On macOS and Windows,
-    move <strong>Markwell</strong> to the Trash or Recycle Bin and nothing is left
-    behind. Installed from the command line? <code>pipx uninstall markwell</code>.</p>
-    <p>Your library and snapshots live in a separate folder
-    (<code>~/Markwell</code> by default), so removing Markwell never touches them —
-    delete that folder, plus the small settings folder <code>~/.markwell/</code>,
-    for a clean sweep.</p>
+  <section class="band band-alt">
+    <div class="band-in">
+      <h2 class="band-title">Works with the e-reader you have</h2>
+      <p class="band-lede">No plug-in and no login to your Amazon or Kobo account. Markwell reads the file your device already keeps.</p>
+      <ul class="source-cards"><li class="source-card"><h3>Kindle</h3><p><code>My Clippings.txt</code> over USB, the notebook your Kindle e-mails you, or the Kindle app's export. Any menu language, with duplicates merged.</p><a class="more-link" href="/kindle-highlights-export/">How to export Kindle highlights →</a></li><li class="source-card"><h3>Kobo</h3><p><code>KoboReader.sqlite</code>, read safely in your browser. Includes the sideloaded books that Kobo's own export leaves out.</p><a class="more-link" href="/kobo-highlights-export/">How to export Kobo highlights →</a></li><li class="source-card"><h3>Anything else</h3><p>A CSV from Readwise or your own spreadsheet. Or type in a line from a paper book by hand.</p></li></ul>
+    </div>
   </section>
 
-  <section class="yours wrap-narrow" aria-labelledby="yours-h">
-    <h2 id="yours-h">Your data stays yours</h2>
-    <p>Markwell runs entirely on your computer: it serves only to 127.0.0.1 and
-    makes no network connections, so your highlights never leave your machine.
-    The code is <a href="https://github.com/ceparadise168/markwell">open source</a>
-    under the <a href="https://github.com/ceparadise168/markwell/blob/main/LICENSE">MIT license</a> —
-    you can read every line of it, and the
-    <a href="https://github.com/ceparadise168/markwell/blob/main/SECURITY.md">security policy</a>,
-    on GitHub.</p>
+  <section class="band">
+    <div class="band-in">
+      <h2 class="band-title">Made for the way you read</h2>
+      <ul class="features features-4"><li class="feature"><h3>If you read to remember</h3><p>A daily handful of your own lines, “on this day” memories, and Anki flashcards for what you really want to keep.</p></li><li class="feature"><h3>If you think in notes</h3><p>One clean Markdown note per book for Obsidian or Logseq, or a table for Notion. Chapters, dates and your own notes included.</p></li><li class="feature"><h3>If you collect lines</h3><p>Favorites, instant search, and room for quotes typed in by hand from paper books. A <a href="/commonplace-book/">commonplace book</a> that fills itself.</p></li><li class="feature"><h3>If you share what you read</h3><p>Quote cards with proper credit to author and book, sized for feeds, stories and slides. Copy any line with its source in one tap.</p></li></ul>
+    </div>
   </section>
 
+  <section class="band band-alt">
+    <div class="band-in band-narrow">
+      <h2 class="band-title">Your reading is nobody's business</h2>
+      <p>Markwell runs entirely in your browser. The file you drop is read on your own device: it is not uploaded, there is no account, and the app page loads no third-party code at all, not even analytics.</p>
+<p>You don't have to take that on trust. The app is <a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">open source</a>, and your browser's network panel will show you that nothing leaves. More in the <a href="/privacy/">privacy notes</a>.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-in band-narrow">
+      <section class="faq"><h2 id="faq">Questions readers ask</h2>
+<details><summary>Is Markwell free?</summary><div class="faq-a"><p>Yes. The app is free and open source, with no account and no paid tier. Guide pages on this site may carry advertising to pay for hosting; the app itself never does.</p></div></details>
+<details><summary>Where are my highlights stored?</summary><div class="faq-a"><p>In your browser's own storage on your device. Nothing is sent to a server. Because browsers can clear site data, Markwell reminds you to download a backup file, which you can restore here or in any other browser.</p></div></details>
+<details><summary>Which devices does it work with?</summary><div class="faq-a"><p>Kindle e-readers and Kindle apps, Kobo e-readers and tolino e-readers. It also reads CSV files (including a Readwise export) and lets you add quotes by hand.</p></div></details>
+<details><summary>Does it include books I didn't buy from Amazon or Kobo?</summary><div class="faq-a"><p>Yes. <code>My Clippings.txt</code> and <code>KoboReader.sqlite</code> record highlights from every book on the device, including EPUBs and documents you loaded yourself.</p></div></details>
+<details><summary>Is it safe to drop KoboReader.sqlite into a website?</summary><div class="faq-a"><p>The file is opened in your browser's memory and only read. It is never changed and never uploaded, and the copy on your Kobo is not touched.</p></div></details>
+<details><summary>Can I use it on a phone?</summary><div class="faq-a"><p>Yes. Quote cards and review work well on a phone. To import, you need the highlights file on the phone: the notebook e-mail from a Kindle is the easiest way.</p></div></details>
+</section>
+    </div>
+  </section>
+
+  <section class="band closing">
+    <div class="band-in band-narrow">
+      <h2 class="band-title">Try it with your own highlights</h2>
+      <p class="band-lede">It takes less time than reading this sentence twice.</p>
+      <p class="btn-row closing-actions">
+        <a class="btn btn-primary btn-large" href="/app/?lang=en" data-app-link data-returning="Open my library">Open the app</a>
+        <a class="btn btn-large" href="/app/?lang=en&amp;sample=1">See a sample library</a>
+      </p>
+      <p class="muted">Prefer an offline app for scheduled Kobo backups? There is <a href="/desktop/">Markwell for desktop</a>.</p>
+      <div class="share" data-share>
+  <span class="share-label">Share this page</span>
+  <button class="chip" type="button" data-share-native data-title="Markwell: Kindle, Kobo &amp; tolino highlights, finally useful" hidden>Share</button>
+  <a class="chip" href="https://x.com/intent/post?url=https%3A%2F%2Fmarkwell.page%2F&amp;text=Markwell%3A%20Kindle%2C%20Kobo%20%26%20tolino%20highlights%2C%20finally%20useful" target="_blank" rel="noopener">X</a><a class="chip" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmarkwell.page%2F" target="_blank" rel="noopener">Facebook</a><a class="chip" href="https://wa.me/?text=Markwell%3A%20Kindle%2C%20Kobo%20%26%20tolino%20highlights%2C%20finally%20useful%20https%3A%2F%2Fmarkwell.page%2F" target="_blank" rel="noopener">WhatsApp</a><a class="chip" href="mailto:?subject=Markwell%3A%20Kindle%2C%20Kobo%20%26%20tolino%20highlights%2C%20finally%20useful&amp;body=https%3A%2F%2Fmarkwell.page%2F">E-mail</a>
+  <button class="chip" type="button" data-copy-link data-done="Link copied">Copy link</button>
+</div>
+    </div>
+  </section>
 </main>
-
-<div class="orn" aria-hidden="true">❊ ❊ ❊</div>
 <footer class="site-foot">
-  <p>Built and maintained by Eric Tu ·
-  <a href="https://github.com/ceparadise168">@ceparadise168</a> ·
-  <a href="mailto:hi@markwell.page">hi@markwell.page</a> ·
-  <a href="https://github.com/ceparadise168/markwell">GitHub</a> ·
-  <a href="https://github.com/ceparadise168/markwell/blob/main/LICENSE">MIT</a> ·
-  <a href="https://ko-fi.com/erictu">☕ Buy me a coffee</a></p>
+  <div class="site-foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+      <p class="foot-tagline">Mark well what you read.</p>
+      <p class="foot-made">Made by <a href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=footer&utm_content=en" target="_blank" rel="noopener">WiseMeld Technologies</a><br><span class="foot-motto" lang="en">Driven by Human. AI in the Loop.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="Tools"><h2>Tools</h2><ul>
+      <li><a href="/app/?lang=en">Highlights app</a></li>
+      <li><a href="/quote-card-maker/">Quote cards</a></li><li><a href="/desktop/">Desktop app for Kobo</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="Guides"><h2>Guides</h2><ul>
+      <li><a href="/kindle-highlights-export/">Export Kindle highlights</a></li><li><a href="/kobo-highlights-export/">Export Kobo highlights</a></li>
+      <li><a href="/kindle-highlights-to-notion/">Notion</a></li><li><a href="/kindle-highlights-to-obsidian/">Obsidian</a></li><li><a href="/kindle-highlights-to-anki/">Anki</a></li>
+      <li><a href="/readwise-alternative/">Readwise alternative</a></li><li><a href="/commonplace-book/">Commonplace book</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="About"><h2>About</h2><ul>
+      <li><a href="/about/">About Markwell</a></li><li><a href="/privacy/">Privacy</a></li>
+      <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">Source code</a></li>
+      <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">Buy me a coffee</a></li>
+      
+    </ul></nav>
+  </div>
+  <nav class="foot-langs" aria-label="Languages"><ul><li><span aria-current="true" lang="en">English</span></li></ul></nav>
+  <p class="foot-legal">© 2026 WiseMeld Technologies · The app is free and open source (MIT).</p>
 </footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="lang-hint" class="lang-hint" hidden></div>
 </body>
 </html>
