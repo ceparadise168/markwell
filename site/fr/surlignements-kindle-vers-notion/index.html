@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Importer ses surlignements Kindle dans Notion : gratuit, sans abonnement</title>
+<meta name="description" content="Placez vos surlignements Kindle ou Kobo dans une base de données Notion sans service de synchronisation payant : exportez un CSV avec Markwell et importez-le en une minute.">
+<link rel="canonical" href="https://markwell.page/fr/surlignements-kindle-vers-notion/">
+<link rel="alternate" hreflang="en" href="https://markwell.page/kindle-highlights-to-notion/">
+<link rel="alternate" hreflang="zh-TW" href="https://markwell.page/zh-tw/kindle-highlights-to-notion/">
+<link rel="alternate" hreflang="ja" href="https://markwell.page/ja/kindle-highlights-to-notion/">
+<link rel="alternate" hreflang="ko" href="https://markwell.page/ko/kindle-highlights-to-notion/">
+<link rel="alternate" hreflang="de" href="https://markwell.page/de/kindle-markierungen-in-notion/">
+<link rel="alternate" hreflang="fr" href="https://markwell.page/fr/surlignements-kindle-vers-notion/">
+<link rel="alternate" hreflang="x-default" href="https://markwell.page/kindle-highlights-to-notion/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Markwell">
+<meta property="og:title" content="Importer ses surlignements Kindle dans Notion : gratuit, sans abonnement">
+<meta property="og:description" content="Placez vos surlignements Kindle ou Kobo dans une base de données Notion sans service de synchronisation payant : exportez un CSV avec Markwell et importez-le en une minute.">
+<meta property="og:url" content="https://markwell.page/fr/surlignements-kindle-vers-notion/">
+<meta property="og:image" content="https://markwell.page/img/og/fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Comment importer vos surlignements Kindle et Kobo dans Notion","description":"Placez vos surlignements Kindle ou Kobo dans une base de données Notion sans service de synchronisation payant : exportez un CSV avec Markwell et importez-le en une minute.","inLanguage":"fr","mainEntityOfPage":"https://markwell.page/fr/surlignements-kindle-vers-notion/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"publisher":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"image":"https://markwell.page/img/og/fr.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/fr/"},{"@type":"ListItem","position":2,"name":"Surlignements vers Notion","item":"https://markwell.page/fr/surlignements-kindle-vers-notion/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Cela fonctionne-t-il avec les surlignements Kobo et tolino ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Les étapes sont les mêmes, quelle que soit la liseuse d’où viennent les surlignements."}},{"@type":"Question","name":"Faut-il une formule Notion payante ?","acceptedAnswer":{"@type":"Answer","text":"Non. L’import CSV fait partie de la formule gratuite."}},{"@type":"Question","name":"Pourquoi le passage est-il dans la première colonne ?","acceptedAnswer":{"@type":"Answer","text":"Notion fait de la première colonne le titre de chaque ligne, et le passage lui-même est le titre le plus utile."}},{"@type":"Question","name":"Markwell peut-il synchroniser automatiquement avec Notion ?","acceptedAnswer":{"@type":"Answer","text":"Non. Markwell n’a pas de serveur et ne se connecte jamais à vos comptes. C’est ce qui lui permet de rester privé et gratuit."}}]}</script>
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/fr/" aria-label="Markwell"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/fr/exporter-surlignements-kindle/">Kindle</a><a href="/fr/exporter-annotations-kobo/">Kobo</a><a href="/fr/creer-image-citation/">Cartes de citation</a><a href="/fr/fiches-de-lecture/">Carnet de lecture</a>
+    </nav>
+    <a class="btn btn-primary btn-small site-cta" href="/app/?lang=fr" data-app-link data-returning="Ouvrir ma bibliothèque">Ouvrir l’appli</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <p class="crumbs"><a href="/fr/">Markwell</a><span aria-hidden="true"> › </span><span>Surlignements vers Notion</span></p>
+    <h1>Comment importer vos surlignements Kindle et Kobo dans Notion</h1>
+    <p class="lede">Pas besoin d’un service de synchronisation payant pour garder vos surlignements dans Notion. Exportez-les sous forme de tableau, importez le fichier, et vous voilà avec une base de données que vous pouvez filtrer par livre.</p>
+    <p class="byline">Mis à jour le <time datetime="2026-12-24">24 décembre 2026</time> · 1 min de lecture</p>
+    
+    
+    <nav class="toc" aria-label="Sur cette page"><h2>Sur cette page</h2><ol><li><a href="#ce-que-vous-obtenez">Ce que vous obtenez</a></li><li><a href="#etapes">Étapes</a></li><li><a href="#des-vues-qui-valent-la-peine">Des vues qui valent la peine</a></li><li><a href="#ajouter-de-nouveaux-surlignements-plus-tard">Ajouter de nouveaux surlignements plus tard</a></li><li><a href="#gratuit-ou-automatique">Gratuit, ou automatique ?</a></li></ol></nav>
+    <div class="prose">
+<section class="cta-box" aria-label="Vous avez déjà le fichier ?">
+  <h2 class="cta-title">Vous avez déjà le fichier ?</h2>
+  <p>Déposez-le ici et retrouvez chaque surlignement en quelques secondes.</p>
+  <div class="dropzone dropzone-compact" data-dropzone data-app="/app/?lang=fr">
+  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
+  <p class="dropzone-title">Déposez ici votre fichier de surlignements</p>
+  <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
+  <div class="btn-row dropzone-actions">
+    <button class="btn btn-primary btn-large" type="button" data-pick>Choisir un fichier</button>
+    <a class="btn btn-large" href="/app/?lang=fr&amp;sample=1">Voir une bibliothèque d’exemple</a>
+  </div>
+  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
+  <noscript><p><a href="/app/?lang=fr">Ouvrir l’appli</a></p></noscript>
+</div>
+<p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Lu dans votre navigateur. Jamais envoyé. Sans compte.</span></p>
+</section>
+<h2 id="ce-que-vous-obtenez">Ce que vous obtenez</h2>
+<p>Une base de données Notion avec une ligne par surlignement : le passage, le livre, l’auteur, votre note, la date, la page ou l’emplacement, et l’indication des favoris.</p>
+<h2 id="etapes">Étapes</h2>
+<ol class="steps"><li>Récupérez le fichier de surlignements de votre <a href="/fr/exporter-surlignements-kindle/">Kindle</a> ou de votre <a href="/fr/exporter-annotations-kobo/">Kobo</a>.</li><li>Déposez-le dans <a href="/app/?lang=fr">Markwell</a> et ouvrez <strong>Exporter</strong>.</li><li>Choisissez <strong>Notion</strong> et téléchargez le fichier CSV.</li><li>Dans Notion, choisissez <strong>Importer</strong> dans la barre latérale, puis <strong>CSV</strong>, et sélectionnez le fichier.</li><li>Notion crée une base de données. Passez la colonne <strong>Book</strong> au type « Sélection » et <strong>Date</strong> au type « Date » : vous pouvez alors regrouper, trier et filtrer.</li></ol>
+<h2 id="des-vues-qui-valent-la-peine">Des vues qui valent la peine</h2>
+<ul><li><strong>Par livre :</strong> une liste ou un tableau kanban regroupé selon la colonne Book.</li><li><strong>Les meilleurs passages :</strong> un filtre où Favorite vaut « Yes ».</li><li><strong>Cette année :</strong> un filtre sur Date, du plus récent au plus ancien.</li></ul>
+
+<h2 id="ajouter-de-nouveaux-surlignements-plus-tard">Ajouter de nouveaux surlignements plus tard</h2>
+<p>Ouvrez le menu de la base de données et choisissez <strong>Fusionner avec un CSV</strong> (« Merge with CSV » en anglais) pour ajouter les lignes d’un export plus récent. Notion ne retire pas les doublons lors d’une fusion : n’exportez donc que les nouveaux livres (à choisir sous <strong>Livres choisis</strong> dans Markwell), ou remplacez la base par un import tout neuf.</p>
+<h2 id="gratuit-ou-automatique">Gratuit, ou automatique ?</h2>
+<p>Des services comme Readwise synchronisent tout seuls vers Notion, moyennant un abonnement mensuel. La méthode ci-dessus est gratuite et prend environ deux minutes par import. Si vous importez quelques fois par an, le calcul est vite fait. Voici <a href="/fr/alternative-readwise/">une comparaison honnête</a>.</p>
+    </div>
+    <section class="faq"><h2 id="faq">Questions fréquentes</h2>
+<details><summary>Cela fonctionne-t-il avec les surlignements Kobo et tolino ?</summary><div class="faq-a"><p>Oui. Les étapes sont les mêmes, quelle que soit la liseuse d’où viennent les surlignements.</p></div></details>
+<details><summary>Faut-il une formule Notion payante ?</summary><div class="faq-a"><p>Non. L’import CSV fait partie de la formule gratuite.</p></div></details>
+<details><summary>Pourquoi le passage est-il dans la première colonne ?</summary><div class="faq-a"><p>Notion fait de la première colonne le titre de chaque ligne, et le passage lui-même est le titre le plus utile.</p></div></details>
+<details><summary>Markwell peut-il synchroniser automatiquement avec Notion ?</summary><div class="faq-a"><p>Non. Markwell n’a pas de serveur et ne se connecte jamais à vos comptes. C’est ce qui lui permet de rester privé et gratuit.</p></div></details>
+</section>
+    <div class="share" data-share>
+  <span class="share-label">Partager cette page</span>
+  <button class="chip" type="button" data-share-native data-title="Importer ses surlignements Kindle dans Notion : gratuit, sans abonnement" hidden>Partager</button>
+  <a class="chip" href="https://wa.me/?text=Importer%20ses%20surlignements%20Kindle%20dans%20Notion%C2%A0%3A%20gratuit%2C%20sans%20abonnement%20https%3A%2F%2Fmarkwell.page%2Ffr%2Fsurlignements-kindle-vers-notion%2F" target="_blank" rel="noopener">WhatsApp</a><a class="chip" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmarkwell.page%2Ffr%2Fsurlignements-kindle-vers-notion%2F" target="_blank" rel="noopener">Facebook</a><a class="chip" href="https://x.com/intent/post?url=https%3A%2F%2Fmarkwell.page%2Ffr%2Fsurlignements-kindle-vers-notion%2F&amp;text=Importer%20ses%20surlignements%20Kindle%20dans%20Notion%C2%A0%3A%20gratuit%2C%20sans%20abonnement" target="_blank" rel="noopener">X</a><a class="chip" href="mailto:?subject=Importer%20ses%20surlignements%20Kindle%20dans%20Notion%C2%A0%3A%20gratuit%2C%20sans%20abonnement&amp;body=https%3A%2F%2Fmarkwell.page%2Ffr%2Fsurlignements-kindle-vers-notion%2F">E-mail</a>
+  <button class="chip" type="button" data-copy-link data-done="Lien copié">Copier le lien</button>
+</div>
+    
+    <aside class="madeby">
+  <p class="madeby-kicker">Qui fait Markwell</p>
+  <p class="madeby-body">Markwell est un projet de WiseMeld Technologies. WiseMeld étudie la façon dont le travail se fait réellement et en tire des outils précis, pensés pour un usage clair.</p>
+  <p><a class="btn btn-small" href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=article_end&utm_content=fr" target="_blank" rel="noopener">Découvrir WiseMeld →</a></p>
+  <p class="madeby-motto" lang="en">Driven by Human. AI in the Loop.</p>
+</aside>
+    <nav class="related" aria-label="À lire ensuite"><h2>À lire ensuite</h2><ul>
+<li><a href="/fr/exporter-surlignements-kindle/"><span class="related-title">Comment exporter vos surlignements et vos notes Kindle</span><span class="related-desc">Récupérez vos surlignements et vos notes Kindle : My Clippings.txt, l’export par e-mail et l’application Kindle, pas à pas. Avec un outil gratuit qui lit les trois.</span></a></li>
+<li><a href="/fr/exporter-annotations-kobo/"><span class="related-title">Comment exporter vos annotations et surlignements Kobo</span><span class="related-desc">Exportez les surlignements et les notes d’une liseuse Kobo, livres ajoutés par vos soins compris : KoboReader.sqlite, l’export officiel de Kobo et une option cachée de la liseuse.</span></a></li>
+<li><a href="/fr/surlignements-kindle-vers-obsidian/"><span class="related-title">Comment importer vos surlignements Kindle et Kobo dans Obsidian</span><span class="related-desc">Transformez vos surlignements Kindle ou Kobo en notes Markdown propres pour Obsidian : une note par livre, avec propriétés, chapitres et notes personnelles. Sans plugin.</span></a></li>
+<li><a href="/fr/alternative-readwise/"><span class="related-title">Une alternative gratuite à Readwise pour les surlignements de liseuse</span><span class="related-desc">Readwise est excellent, mais c’est un abonnement. Si vous voulez surtout rechercher, relire et exporter les surlignements de votre liseuse, Markwell est gratuit et ne demande aucun compte.</span></a></li>
+</ul></nav>
+  </article>
+</main>
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/fr/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+      <p class="foot-tagline">Pour que vos lectures restent.</p>
+      <p class="foot-made">Conçu par <a href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=footer&utm_content=fr" target="_blank" rel="noopener">WiseMeld Technologies</a><br><span class="foot-motto" lang="en">Driven by Human. AI in the Loop.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="Outils"><h2>Outils</h2><ul>
+      <li><a href="/app/?lang=fr">L’application</a></li>
+      <li><a href="/fr/creer-image-citation/">Cartes de citation</a></li><li><a href="/fr/desktop/">Application de bureau pour Kobo</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="Guides"><h2>Guides</h2><ul>
+      <li><a href="/fr/exporter-surlignements-kindle/">Exporter ses surlignements Kindle</a></li><li><a href="/fr/exporter-annotations-kobo/">Exporter ses annotations Kobo</a></li>
+      <li><a href="/fr/surlignements-kindle-vers-notion/">Notion</a></li><li><a href="/fr/surlignements-kindle-vers-obsidian/">Obsidian</a></li><li><a href="/fr/surlignements-kindle-vers-anki/">Anki</a></li>
+      <li><a href="/fr/alternative-readwise/">Alternative à Readwise</a></li><li><a href="/fr/fiches-de-lecture/">Carnet de lecture</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="À propos"><h2>À propos</h2><ul>
+      <li><a href="/fr/a-propos/">À propos et mentions légales</a></li><li><a href="/fr/confidentialite/">Confidentialité</a></li>
+      <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">Code source</a></li>
+      <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">Offrir un café</a></li>
+      
+    </ul></nav>
+  </div>
+  <nav class="foot-langs" aria-label="Langues"><ul><li><a href="/kindle-highlights-to-notion/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/kindle-highlights-to-notion/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><a href="/ja/kindle-highlights-to-notion/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><a href="/ko/kindle-highlights-to-notion/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li><li><a href="/de/kindle-markierungen-in-notion/" hreflang="de" lang="de" data-lang-link="de">Deutsch</a></li><li><span aria-current="true" lang="fr">Français</span></li></ul></nav>
+  <p class="foot-legal">© 2026 WiseMeld Technologies · L’application est gratuite et open source (MIT).</p>
+</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="lang-hint" class="lang-hint" hidden></div>
+</body>
+</html>

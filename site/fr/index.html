@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markwell : vos surlignements Kindle et Kobo, enfin utiles</title>
+<meta name="description" content="Déposez le fichier de surlignements de votre Kindle ou de votre Kobo et retrouvez chaque passage en quelques secondes : recherche, relecture, cartes de citation, export vers Obsidian, Notion et Anki. Gratuit.">
+<link rel="canonical" href="https://markwell.page/fr/">
+<link rel="alternate" hreflang="en" href="https://markwell.page/">
+<link rel="alternate" hreflang="zh-TW" href="https://markwell.page/zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://markwell.page/ja/">
+<link rel="alternate" hreflang="ko" href="https://markwell.page/ko/">
+<link rel="alternate" hreflang="de" href="https://markwell.page/de/">
+<link rel="alternate" hreflang="fr" href="https://markwell.page/fr/">
+<link rel="alternate" hreflang="x-default" href="https://markwell.page/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Markwell">
+<meta property="og:title" content="Markwell : vos surlignements Kindle et Kobo, enfin utiles">
+<meta property="og:description" content="Déposez le fichier de surlignements de votre Kindle ou de votre Kobo et retrouvez chaque passage en quelques secondes : recherche, relecture, cartes de citation, export vers Obsidian, Notion et Anki. Gratuit.">
+<meta property="og:url" content="https://markwell.page/fr/">
+<meta property="og:image" content="https://markwell.page/img/og/fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Markwell","url":"https://markwell.page/fr/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"fr","description":"Déposez le fichier de surlignements de votre Kindle ou de votre Kobo et retrouvez chaque passage en quelques secondes : recherche, relecture, cartes de citation, export vers Obsidian, Notion et Anki. Gratuit.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Markwell est-il gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui. L’application est gratuite et open source, sans compte ni formule payante. Les pages de guides de ce site peuvent afficher de la publicité pour financer l’hébergement ; l’application, jamais."}},{"@type":"Question","name":"Où mes surlignements sont-ils stockés ?","acceptedAnswer":{"@type":"Answer","text":"Dans l’espace de stockage de votre navigateur, sur votre appareil. Rien n’est envoyé à un serveur. Comme un navigateur peut effacer les données des sites, Markwell vous rappelle de télécharger un fichier de sauvegarde, que vous pouvez restaurer ici ou dans un autre navigateur."}},{"@type":"Question","name":"Avec quels appareils cela fonctionne-t-il ?","acceptedAnswer":{"@type":"Answer","text":"Les liseuses Kindle et les applications Kindle, les liseuses Kobo et les liseuses tolino. Markwell lit aussi les fichiers CSV (dont un export Readwise) et vous laisse ajouter des citations à la main."}},{"@type":"Question","name":"Et ma liseuse Vivlio ou PocketBook ?","acceptedAnswer":{"@type":"Answer","text":"Elles ne sont pas encore prises en charge. En attendant, vous pouvez saisir à la main les passages auxquels vous tenez, ou importer un fichier CSV."}},{"@type":"Question","name":"Les livres qui ne viennent ni d’Amazon ni de Kobo sont-ils inclus ?","acceptedAnswer":{"@type":"Answer","text":"Oui. My Clippings.txt et KoboReader.sqlite enregistrent les surlignements de tous les livres présents sur l’appareil, y compris les EPUB et les documents que vous y avez copiés vous-même."}},{"@type":"Question","name":"Est-ce sans risque de déposer KoboReader.sqlite sur un site web ?","acceptedAnswer":{"@type":"Answer","text":"Le fichier est ouvert dans la mémoire de votre navigateur et seulement lu. Il n’est jamais modifié ni envoyé, et l’original sur votre Kobo n’est pas touché."}},{"@type":"Question","name":"Puis-je l’utiliser sur un téléphone ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Les cartes de citation et la relecture fonctionnent bien sur téléphone. Pour importer, il faut que le fichier de surlignements soit sur le téléphone : l’e-mail du carnet de notes envoyé par un Kindle est le moyen le plus simple."}}]}</script>
+</head>
+<body class="home">
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/fr/" aria-label="Markwell"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/fr/exporter-surlignements-kindle/">Kindle</a><a href="/fr/exporter-annotations-kobo/">Kobo</a><a href="/fr/creer-image-citation/">Cartes de citation</a><a href="/fr/fiches-de-lecture/">Carnet de lecture</a>
+    </nav>
+    <a class="btn btn-primary btn-small site-cta" href="/app/?lang=fr" data-app-link data-returning="Ouvrir ma bibliothèque">Ouvrir l’appli</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Pour qui lit un crayon à la main</p>
+      <h1>Tout ce que vous avez surligné, au même endroit</h1>
+      <p class="lede">Déposez le fichier de surlignements de votre Kindle ou de votre Kobo. En quelques secondes, vous retrouvez chaque passage que vous avez marqué, prêt à être recherché, relu, partagé en carte de citation ou envoyé vers Obsidian, Notion et Anki.</p>
+      <div class="dropzone" data-dropzone data-app="/app/?lang=fr">
+  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
+  <p class="dropzone-title">Déposez ici votre fichier de surlignements</p>
+  <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
+  <div class="btn-row dropzone-actions">
+    <button class="btn btn-primary btn-large" type="button" data-pick>Choisir un fichier</button>
+    <a class="btn btn-large" href="/app/?lang=fr&amp;sample=1">Voir une bibliothèque d’exemple</a>
+  </div>
+  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
+  <noscript><p><a href="/app/?lang=fr">Ouvrir l’appli</a></p></noscript>
+</div>
+<p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Lu dans votre navigateur. Jamais envoyé. Sans compte.</span></p>
+    </div>
+    <div class="hero-demo" aria-hidden="true">
+      <div class="demo-today">
+        <p class="eyebrow">Un passage que vous avez surligné</p>
+        <blockquote class="demo-quote">Savoir par cœur n’est pas savoir : c’est tenir ce qu’on a donné en garde à sa mémoire.</blockquote>
+        <p class="demo-meta"><strong>Essais</strong> Michel de Montaigne<span>Il y a 3 ans, jour pour jour</span></p>
+      </div>
+      <canvas class="demo-card" width="1080" height="1080" data-card="{&quot;theme&quot;:&quot;paper&quot;,&quot;size&quot;:&quot;square&quot;,&quot;face&quot;:&quot;serif&quot;,&quot;align&quot;:&quot;left&quot;,&quot;vertical&quot;:false,&quot;ornament&quot;:&quot;quote&quot;,&quot;watermark&quot;:false,&quot;text&quot;:&quot;Savoir par cœur n’est pas savoir : c’est tenir ce qu’on a donné en garde à sa mémoire.&quot;,&quot;title&quot;:&quot;Essais&quot;,&quot;author&quot;:&quot;Michel de Montaigne&quot;,&quot;locale&quot;:&quot;fr&quot;}"></canvas>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-in">
+      <h2 class="band-title">Ce qui se passe quand vous déposez le fichier</h2>
+      <ul class="features"><li class="feature"><h3>Vous voyez tout</h3><p>Des années de surlignements, tous livres confondus, dans l’ordre de vos lectures, vos notes à côté. Un seul champ de recherche parcourt chaque passage, chaque note, chaque titre et chaque auteur.</p></li><li class="feature"><h3>Vous retrouvez vos passages</h3><p>Chaque jour, Markwell vous rend un passage que vous avez marqué et vous montre ce que vous surligniez ce même jour, les années précédentes. Cinq par jour suffisent pour que les lectures restent.</p></li><li class="feature"><h3>Vous partagez les meilleurs</h3><p>N’importe quel passage devient une carte de citation : carrée, portrait, story ou paysage, avec des lignes équilibrées et la source bien indiquée. <a href="/fr/creer-image-citation/">Essayer l’éditeur de cartes</a>.</p></li><li class="feature"><h3>Vous les emportez partout</h3><p>Export vers <a href="/fr/surlignements-kindle-vers-obsidian/">Obsidian</a>, <a href="/fr/surlignements-kindle-vers-notion/">Notion</a>, <a href="/fr/surlignements-kindle-vers-anki/">Anki</a>, en Markdown, en CSV ou pour Readwise. Vos surlignements n’ont jamais eu vocation à rester prisonniers d’un appareil.</p></li></ul>
+    </div>
+  </section>
+
+  <section class="band band-alt">
+    <div class="band-in">
+      <h2 class="band-title">Compatible avec la liseuse que vous avez</h2>
+      <p class="band-lede">Ni extension, ni connexion à votre compte Amazon, Fnac ou Kobo. Markwell lit le fichier que votre liseuse tient déjà à jour.</p>
+      <ul class="source-cards"><li class="source-card"><h3>Kindle</h3><p><code>My Clippings.txt</code> en USB, le carnet de notes que votre Kindle vous envoie par e-mail, ou l’export de l’application Kindle. Dans toutes les langues de menu, doublons fusionnés.</p><a class="more-link" href="/fr/exporter-surlignements-kindle/">Exporter ses surlignements Kindle →</a></li><li class="source-card"><h3>Kobo</h3><p><code>KoboReader.sqlite</code>, lu en toute sécurité dans votre navigateur, que votre Kobo vienne de la Fnac ou d’ailleurs. Y compris les livres ajoutés par vos soins, que l’export officiel de Kobo laisse de côté.</p><a class="more-link" href="/fr/exporter-annotations-kobo/">Exporter ses annotations Kobo →</a></li><li class="source-card"><h3>Tout le reste</h3><p>Un fichier CSV venu de Readwise ou de votre propre tableur. Ou une phrase d’un livre papier, saisie à la main. Les liseuses Vivlio et PocketBook ne sont pas encore prises en charge.</p></li></ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-in">
+      <h2 class="band-title">Conçu pour votre façon de lire</h2>
+      <ul class="features features-4"><li class="feature"><h3>Si vous lisez pour retenir</h3><p>Chaque jour une poignée de vos propres passages, les souvenirs de « ce jour-là », et des cartes Anki pour ce que vous tenez vraiment à garder.</p></li><li class="feature"><h3>Si vous pensez en notes</h3><p>Une note Markdown propre par livre pour Obsidian ou Logseq, ou un tableau pour Notion. Chapitres, dates et notes personnelles compris.</p></li><li class="feature"><h3>Si vous collectionnez les phrases</h3><p>Des favoris, une recherche instantanée, et de la place pour les citations recopiées de vos livres papier. Un <a href="/fr/fiches-de-lecture/">carnet de lecture</a> qui se remplit tout seul.</p></li><li class="feature"><h3>Si vous partagez vos lectures</h3><p>Des cartes de citation qui créditent l’auteur et le livre, aux formats des fils, des stories et des diapositives. Chaque passage se copie avec sa source en un geste.</p></li></ul>
+    </div>
+  </section>
+
+  <section class="band band-alt">
+    <div class="band-in band-narrow">
+      <h2 class="band-title">Vos lectures ne regardent que vous</h2>
+      <p>Markwell fonctionne entièrement dans votre navigateur. Le fichier que vous déposez est lu sur votre propre appareil : il n’est pas envoyé, il n’y a pas de compte, et la page de l’application ne charge aucun code tiers, pas même une mesure d’audience.</p>
+<p>Vous n’êtes pas obligé de nous croire sur parole. L’application est <a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">open source</a>, et l’onglet Réseau de votre navigateur vous montrera que rien ne sort. Plus de détails sur la page <a href="/fr/confidentialite/">Confidentialité</a>.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-in band-narrow">
+      <section class="faq"><h2 id="faq">Questions fréquentes</h2>
+<details><summary>Markwell est-il gratuit ?</summary><div class="faq-a"><p>Oui. L’application est gratuite et open source, sans compte ni formule payante. Les pages de guides de ce site peuvent afficher de la publicité pour financer l’hébergement ; l’application, jamais.</p></div></details>
+<details><summary>Où mes surlignements sont-ils stockés ?</summary><div class="faq-a"><p>Dans l’espace de stockage de votre navigateur, sur votre appareil. Rien n’est envoyé à un serveur. Comme un navigateur peut effacer les données des sites, Markwell vous rappelle de télécharger un fichier de sauvegarde, que vous pouvez restaurer ici ou dans un autre navigateur.</p></div></details>
+<details><summary>Avec quels appareils cela fonctionne-t-il ?</summary><div class="faq-a"><p>Les liseuses Kindle et les applications Kindle, les liseuses Kobo et les liseuses tolino. Markwell lit aussi les fichiers CSV (dont un export Readwise) et vous laisse ajouter des citations à la main.</p></div></details>
+<details><summary>Et ma liseuse Vivlio ou PocketBook ?</summary><div class="faq-a"><p>Elles ne sont pas encore prises en charge. En attendant, vous pouvez saisir à la main les passages auxquels vous tenez, ou importer un fichier CSV.</p></div></details>
+<details><summary>Les livres qui ne viennent ni d’Amazon ni de Kobo sont-ils inclus ?</summary><div class="faq-a"><p>Oui. <code>My Clippings.txt</code> et <code>KoboReader.sqlite</code> enregistrent les surlignements de tous les livres présents sur l’appareil, y compris les EPUB et les documents que vous y avez copiés vous-même.</p></div></details>
+<details><summary>Est-ce sans risque de déposer KoboReader.sqlite sur un site web ?</summary><div class="faq-a"><p>Le fichier est ouvert dans la mémoire de votre navigateur et seulement lu. Il n’est jamais modifié ni envoyé, et l’original sur votre Kobo n’est pas touché.</p></div></details>
+<details><summary>Puis-je l’utiliser sur un téléphone ?</summary><div class="faq-a"><p>Oui. Les cartes de citation et la relecture fonctionnent bien sur téléphone. Pour importer, il faut que le fichier de surlignements soit sur le téléphone : l’e-mail du carnet de notes envoyé par un Kindle est le moyen le plus simple.</p></div></details>
+</section>
+    </div>
+  </section>
+
+  <section class="band closing">
+    <div class="band-in band-narrow">
+      <h2 class="band-title">Essayez avec vos propres surlignements</h2>
+      <p class="band-lede">Cela prend moins de temps que de relire cette phrase.</p>
+      <p class="btn-row closing-actions">
+        <a class="btn btn-primary btn-large" href="/app/?lang=fr" data-app-link data-returning="Ouvrir ma bibliothèque">Ouvrir l’appli</a>
+        <a class="btn btn-large" href="/app/?lang=fr&amp;sample=1">Voir une bibliothèque d’exemple</a>
+      </p>
+      <p class="muted">Vous préférez une application hors ligne pour sauvegarder régulièrement votre Kobo ? Il existe <a href="/fr/desktop/">Markwell pour ordinateur</a>.</p>
+      <div class="share" data-share>
+  <span class="share-label">Partager cette page</span>
+  <button class="chip" type="button" data-share-native data-title="Markwell : vos surlignements Kindle et Kobo, enfin utiles" hidden>Partager</button>
+  <a class="chip" href="https://wa.me/?text=Markwell%C2%A0%3A%20vos%20surlignements%20Kindle%20et%20Kobo%2C%20enfin%20utiles%20https%3A%2F%2Fmarkwell.page%2Ffr%2F" target="_blank" rel="noopener">WhatsApp</a><a class="chip" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmarkwell.page%2Ffr%2F" target="_blank" rel="noopener">Facebook</a><a class="chip" href="https://x.com/intent/post?url=https%3A%2F%2Fmarkwell.page%2Ffr%2F&amp;text=Markwell%C2%A0%3A%20vos%20surlignements%20Kindle%20et%20Kobo%2C%20enfin%20utiles" target="_blank" rel="noopener">X</a><a class="chip" href="mailto:?subject=Markwell%C2%A0%3A%20vos%20surlignements%20Kindle%20et%20Kobo%2C%20enfin%20utiles&amp;body=https%3A%2F%2Fmarkwell.page%2Ffr%2F">E-mail</a>
+  <button class="chip" type="button" data-copy-link data-done="Lien copié">Copier le lien</button>
+</div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/fr/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+      <p class="foot-tagline">Pour que vos lectures restent.</p>
+      <p class="foot-made">Conçu par <a href="https://wisemeld.com/?utm_source=markwell&utm_medium=referral&utm_campaign=footer&utm_content=fr" target="_blank" rel="noopener">WiseMeld Technologies</a><br><span class="foot-motto" lang="en">Driven by Human. AI in the Loop.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="Outils"><h2>Outils</h2><ul>
+      <li><a href="/app/?lang=fr">L’application</a></li>
+      <li><a href="/fr/creer-image-citation/">Cartes de citation</a></li><li><a href="/fr/desktop/">Application de bureau pour Kobo</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="Guides"><h2>Guides</h2><ul>
+      <li><a href="/fr/exporter-surlignements-kindle/">Exporter ses surlignements Kindle</a></li><li><a href="/fr/exporter-annotations-kobo/">Exporter ses annotations Kobo</a></li>
+      <li><a href="/fr/surlignements-kindle-vers-notion/">Notion</a></li><li><a href="/fr/surlignements-kindle-vers-obsidian/">Obsidian</a></li><li><a href="/fr/surlignements-kindle-vers-anki/">Anki</a></li>
+      <li><a href="/fr/alternative-readwise/">Alternative à Readwise</a></li><li><a href="/fr/fiches-de-lecture/">Carnet de lecture</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="À propos"><h2>À propos</h2><ul>
+      <li><a href="/fr/a-propos/">À propos et mentions légales</a></li><li><a href="/fr/confidentialite/">Confidentialité</a></li>
+      <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">Code source</a></li>
+      <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">Offrir un café</a></li>
+      
+    </ul></nav>
+  </div>
+  <nav class="foot-langs" aria-label="Langues"><ul><li><a href="/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><a href="/ja/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li><li><a href="/de/" hreflang="de" lang="de" data-lang-link="de">Deutsch</a></li><li><span aria-current="true" lang="fr">Français</span></li></ul></nav>
+  <p class="foot-legal">© 2026 WiseMeld Technologies · L’application est gratuite et open source (MIT).</p>
+</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="lang-hint" class="lang-hint" hidden></div>
+</body>
+</html>
