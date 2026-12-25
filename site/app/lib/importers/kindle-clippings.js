@@ -193,6 +193,9 @@ export function parseKindleClippings(text) {
       stats.notes++;
       let best = null, bestGap = Infinity;
       for (const h of book.highlights) {
+        // A passage the clipping limit held back is never shown, and a note
+        // folded under it would vanish with it. The note is the reader's own.
+        if (h.limited) continue;
         if (n.loc == null || h.loc == null) continue;
         if (n.loc >= h.loc - 1 && n.loc <= h.locEnd + 1) {
           const gap = Math.abs((n.ts || 0) - (h.ts || 0));

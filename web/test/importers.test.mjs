@@ -147,6 +147,24 @@ test("Kindle clippings: multilingual file, versions merged, notes folded in", ()
   assert.equal(old.date, "2013-03-04");
 });
 
+test("Kindle clippings: a note on a passage the clipping limit held back is still the reader's", () => {
+  const entry = (kind, loc, text) =>
+    `Deep Work (Cal Newport)\r\n- Your ${kind} on Location ${loc} | Added on Monday, March 4, 2024 9:15:02 PM\r\n\r\n${text}\r\n==========\r\n`;
+  const withheld = "<You have reached the clipping limit for this item>";
+  const r = parseKindleClippings(
+    entry("Highlight", "100-102", withheld) +
+    entry("Note", "102", "my own thought about this") +
+    entry("Highlight", "300-301", withheld));
+  assert.equal(r.stats.limited, 2);
+  // The withheld passages are counted and never shown. Folded under one of
+  // them, the note would be hidden with it; it stands on its own instead.
+  assert.deepEqual(r.books[0].highlights.map((h) => [h.limited, h.text, h.note, h.loc]), [
+    [true, "", "", 100],
+    [false, "", "my own thought about this", 102],
+    [true, "", "", 300],
+  ]);
+});
+
 test("Kindle clippings: a UTF-16 file and an empty file", async () => {
   const text = "Book (A B)\r\n- Your Highlight on Location 1-2 | Added on Monday, March 4, 2024 10:15:32 AM\r\n\r\nHello there.\r\n==========\r\n";
   const utf16 = Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(text, "utf16le")]);
