@@ -15,9 +15,6 @@ export const LOCALES = [
   { code: "zh-TW", name: "繁體中文" },
   { code: "ja", name: "日本語" },
   { code: "ko", name: "한국어" },
-  { code: "de", name: "Deutsch" },
-  { code: "fr", name: "Français" },
-  { code: "nl", name: "Nederlands" },
 ];
 
 const CODES = LOCALES.map((l) => l.code);

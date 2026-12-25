@@ -6,9 +6,7 @@
    guide in the reader's own language. Keep it free of Node and DOM APIs.
 
    English and the CJK languages share English slugs: people there type and
-   share Latin URLs, and a percent-encoded path is unreadable when pasted.
-   German, French and Dutch get slugs in their own words — in those markets
-   the slug is read (and searched) as language. */
+   share Latin URLs, and a percent-encoded path is unreadable when pasted. */
 
 export const ORIGIN = "https://markwell.page";
 export const REPO = "https://github.com/ceparadise168/markwell";
@@ -18,27 +16,23 @@ export const SITE_LOCALES = [
   { code: "zh-TW", prefix: "zh-tw", name: "繁體中文", og: "zh_TW" },
   { code: "ja", prefix: "ja", name: "日本語", og: "ja_JP" },
   { code: "ko", prefix: "ko", name: "한국어", og: "ko_KR" },
-  { code: "de", prefix: "de", name: "Deutsch", og: "de_DE" },
-  { code: "fr", prefix: "fr", name: "Français", og: "fr_FR" },
-  { code: "nl", prefix: "nl", name: "Nederlands", og: "nl_NL" },
 ];
 
 /* page id → slug per locale. A locale not listed uses the English slug;
-   `only` restricts a page to the markets where the device is actually sold. */
+   `only: [codes]` restricts a page to the locales it makes sense in. */
 export const PAGES = {
   home: { slug: { en: "" } },
-  kindle: { slug: { en: "kindle-highlights-export", de: "kindle-markierungen-exportieren", fr: "exporter-surlignements-kindle", nl: "kindle-markeringen-exporteren" } },
-  kobo: { slug: { en: "kobo-highlights-export", de: "kobo-markierungen-exportieren", fr: "exporter-annotations-kobo", nl: "kobo-aantekeningen-exporteren" } },
-  tolino: { only: ["de", "nl"], slug: { en: "tolino-notes-export", de: "tolino-notizen-exportieren", nl: "tolino-notities-exporteren" } },
-  cards: { slug: { en: "quote-card-maker", de: "zitat-bild-erstellen", fr: "creer-image-citation", nl: "quote-afbeelding-maken" } },
-  notion: { slug: { en: "kindle-highlights-to-notion", de: "kindle-markierungen-in-notion", fr: "surlignements-kindle-vers-notion", nl: "kindle-markeringen-naar-notion" } },
-  obsidian: { slug: { en: "kindle-highlights-to-obsidian", de: "kindle-markierungen-in-obsidian", fr: "surlignements-kindle-vers-obsidian", nl: "kindle-markeringen-naar-obsidian" } },
-  anki: { slug: { en: "kindle-highlights-to-anki", de: "kindle-markierungen-in-anki", fr: "surlignements-kindle-vers-anki", nl: "kindle-markeringen-naar-anki" } },
-  notes: { slug: { en: "commonplace-book", "zh-TW": "reading-notes", ja: "reading-notes", ko: "reading-notes", de: "zettelkasten-lesenotizen", fr: "fiches-de-lecture", nl: "leesnotities" } },
-  readwise: { slug: { en: "readwise-alternative", fr: "alternative-readwise", nl: "readwise-alternatief" } },
+  kindle: { slug: { en: "kindle-highlights-export" } },
+  kobo: { slug: { en: "kobo-highlights-export" } },
+  cards: { slug: { en: "quote-card-maker" } },
+  notion: { slug: { en: "kindle-highlights-to-notion" } },
+  obsidian: { slug: { en: "kindle-highlights-to-obsidian" } },
+  anki: { slug: { en: "kindle-highlights-to-anki" } },
+  notes: { slug: { en: "commonplace-book", "zh-TW": "reading-notes", ja: "reading-notes", ko: "reading-notes" } },
+  readwise: { slug: { en: "readwise-alternative" } },
   desktop: { slug: { en: "desktop" } },
-  about: { slug: { en: "about", de: "ueber-uns", fr: "a-propos", nl: "over" } },
-  privacy: { slug: { en: "privacy", de: "datenschutz", fr: "confidentialite" } },
+  about: { slug: { en: "about" } },
+  privacy: { slug: { en: "privacy" } },
 };
 
 export function siteLocale(code) {

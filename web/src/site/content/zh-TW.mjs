@@ -11,11 +11,11 @@ export default {
     tagline: "把讀過的，好好記下。",
     navLabel: "網站導覽",
     skip: "跳到主要內容",
-    nav: { kindle: "Kindle", kobo: "Kobo", tolino: "tolino", cards: "金句圖卡", notes: "讀書筆記", app: "開始使用" },
+    nav: { kindle: "Kindle", kobo: "Kobo", cards: "金句圖卡", notes: "讀書筆記", app: "開始使用" },
     foot: {
       tools: "工具", guides: "教學", about: "關於", languages: "語言",
       app: "劃線整理工具", desktop: "Kobo 桌面備份版", kindle: "匯出 Kindle 劃線", kobo: "匯出 Kobo 劃線",
-      tolino: "匯出 tolino 筆記", readwise: "Readwise 替代方案", aboutLink: "關於 Markwell", privacy: "隱私權",
+      readwise: "Readwise 替代方案", aboutLink: "關於 Markwell", privacy: "隱私權",
       source: "原始碼", support: "請我喝杯咖啡", made: "製作：{name}", rights: "工具免費，並以 MIT 授權開放原始碼。",
     },
     updated: "更新於", minutes: "閱讀約 {n} 分鐘", toc: "本頁內容", related: "延伸閱讀", ad: "廣告",
@@ -57,7 +57,6 @@ export default {
         items: {
           kobo: { title: "Kobo", body: "`KoboReader.sqlite`，在瀏覽器裡安全讀取。連官方匯出不包含的書（例如自己放進去的 EPUB）也讀得到。", link: "Kobo 劃線匯出教學" },
           kindle: { title: "Kindle", body: "用 USB 複製的 `My Clippings.txt`、Kindle 寄給你的筆記本，或 Kindle App 的匯出檔都可以。介面設成哪種語言都讀得懂，重複的會自動合併。", link: "Kindle 劃線匯出教學" },
-          tolino: { title: "tolino", body: "裝置裡的 `notes.txt`，筆記和頁碼都會保留。", link: "" },
           other: { title: "其他來源", body: "Readwise 匯出的 CSV、自己整理的試算表都可以，紙本書上的句子也能手動輸入。讀墨 Readmoo、Apple Books 等來源已經排進後續版本。", link: "" },
         },
       },

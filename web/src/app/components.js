@@ -20,10 +20,7 @@ export function quoteAsText(h, book) {
   const profile = cardProfile(h.text || h.note, locale());
   const credit = attribution(profile, book.title, book.author).map((r) => r.text).join("");
   const corner = profile.script === "ja" || profile.lang === "zh-Hant";
-  const [open, close] = corner ? ["「", "」"]
-    : profile.lang === "de" ? ["„", "“"]
-    : profile.lang === "fr" ? ["«\u00a0", "\u00a0»"]
-    : ["“", "”"];
+  const [open, close] = corner ? ["「", "」"] : ["“", "”"];
   // A passage that is already one quotation (a line of dialogue) is left as it is.
   const quoted = /^[「『“„«"‘'《]/.test(h.text || "") && /[」』”“»"’'》]$/.test(h.text || "");
   const body = h.text ? (quoted ? h.text : open + h.text + close) : h.note;

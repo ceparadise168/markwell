@@ -10,18 +10,15 @@ import { privacyNote } from "../components.js";
 import { pagePath, hasPage } from "../site-map.js";
 
 /* Which devices to explain first depends on what people there actually own:
-   Kobo leads in Taiwan and the Netherlands, tolino matters only in the
-   German-speaking countries and the Low Countries. */
+   Kobo leads in Taiwan. tolino is sold in Europe only, so it is explained
+   in English, the one interface language its owners are likely to read. */
 const SOURCE_ORDER = {
-  en: ["kindle", "kindleapp", "kobo", "other"],
+  en: ["kindle", "kindleapp", "kobo", "tolino", "other"],
   "zh-TW": ["kobo", "kindle", "kindleapp", "other"],
   ja: ["kindle", "kindleapp", "kobo", "other"],
   ko: ["kindle", "kindleapp", "kobo", "other"],
-  de: ["kindle", "tolino", "kobo", "kindleapp", "other"],
-  fr: ["kindle", "kobo", "kindleapp", "other"],
-  nl: ["kobo", "kindle", "tolino", "kindleapp", "other"],
 };
-const GUIDE = { kindle: "kindle", kindleapp: "kindle", kobo: "kobo", tolino: "tolino" };
+const GUIDE = { kindle: "kindle", kindleapp: "kindle", kobo: "kobo" };
 const FILE = { kindle: "My Clippings.txt", kindleapp: ".csv · .html", kobo: "KoboReader.sqlite", tolino: "notes.txt", other: ".csv · .json" };
 
 function sourceHelp() {

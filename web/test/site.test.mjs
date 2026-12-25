@@ -46,10 +46,10 @@ const csp = (html) => (html.match(/<meta http-equiv="Content-Security-Policy" co
 const decode = (s) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 const carriesAds = (config, id) => config.ads.pages.includes(id);
 
-test("every page the site map lists is built, in all seven languages", () => {
-  assert.equal(SITE_LOCALES.length, 7);
+test("every page the site map lists is built, in each of the four languages", () => {
+  assert.deepEqual(SITE_LOCALES.map((l) => l.code), ["en", "zh-TW", "ja", "ko"]);
   for (const p of pages) assert.ok(exists("off", p.rel), `${p.rel} is missing`);
-  assert.ok(pages.length >= 80, `only ${pages.length} pages`);
+  assert.ok(pages.length >= 48, `only ${pages.length} pages`);
 });
 
 test("with no publisher id, nothing on the site touches an ad network", () => {

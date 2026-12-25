@@ -76,7 +76,7 @@ markwell-gui             # 與桌面版下載相同的 App
 （`KoboReader.sqlite`）和 **tolino**（`notes.txt`）的劃線：可以搜尋、每天重溫
 幾則、把一句話做成金句圖卡，並匯出成 Obsidian、Markdown、Notion、CSV、Anki 或
 JSON。檔案只在你的裝置上讀取，不會上傳，也不需要帳號。介面有繁體中文、
-English、日本語、한국어、Deutsch、Français 與 Nederlands。
+English、日本語與한국어。
 
 這一頁介紹的桌面 App，仍然是定期、離線備份 Kobo 的工具。網頁版與網站的
 原始碼在 [`web/`](web/README.md)（英文）。

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Markwell — site generator.
 
-   Reads web/src (the app, the shared assets, the content in seven languages)
+   Reads web/src (the app, the shared assets, the content in each language)
    and writes the complete static site into ../site, which is what Cloudflare
    serves. No dependencies: Node 22+ is all it needs.
 

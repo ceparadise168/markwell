@@ -1,8 +1,8 @@
 # Markwell on the web
 
 The sources of [markwell.page](https://markwell.page): the in-browser
-highlights app at `/app/` and the site around it, in seven languages
-(English, 繁體中文, 日本語, 한국어, Deutsch, Français, Nederlands).
+highlights app at `/app/` and the site around it, in four languages
+(English, 繁體中文, 日本語, 한국어).
 
 Everything here is plain JavaScript, HTML and CSS. There is nothing to
 install: Node 22 or newer builds and tests it.
@@ -37,7 +37,7 @@ apart from the hand-kept files listed in `build.mjs` (`img/`, `favicon.svg`,
 | `src/site/templates.mjs`, `md.mjs` | Page templates and the small Markdown dialect the content uses |
 | `src/assets/` | Styles and the little scripting the content pages need |
 | `test/` | Importers, library logic, two tabs sharing a library, the app's pages, cards, dictionaries, and the built site as a whole |
-| `tools/` | Development tools that need a browser (Playwright): share images, hyphenation check |
+| `tools/` | Development tools that need a browser (Playwright): share images |
 
 ## Rules that keep the promise
 
@@ -57,7 +57,7 @@ the built site to them.
 - **A page that carries ads never opens a file.** Its "have the file
   already?" box links to the app instead, and a file dropped on it is left
   unread. The home pages and the app never carry ads.
-- **Every string exists in all seven languages.** `test/locales.test.mjs`
+- **Every string exists in all four languages.** `test/locales.test.mjs`
   checks the dictionaries key by key, and the build stops when a language
   lacks a page or an interface string.
 
@@ -79,9 +79,7 @@ manual. In short:
 - The privacy page of each language has two versions of its advertising
   section (`adsOff`, `adsOn`), and the build picks the one that is true.
 - `operator` is who makes and runs the site: credited in every footer and
-  printed (name, postal address, responsible person, contact) on the About
-  and Privacy pages. German, French and Dutch law expect a real postal
-  address there once the site earns money.
+  printed, with a contact address, on the About and Privacy pages.
 
 After changing the config, run `node build.mjs` and commit `../site` too.
 
@@ -96,15 +94,14 @@ code. Slots such as `{{cta}}`, `{{ad}}`, `{{faq}}`, `{{operator}}` and
 Bump `updated` in `site.config.mjs` when the content of the pages changes;
 it is the date shown on guides and written to the sitemap.
 
-After editing German or Dutch text, run `node tools/hyphenation.mjs de`
-(or `nl`): it lists where the browser would split every long word, and a
-word that splits badly is best rephrased.
-
 ## Adding a language
 
 A language is a market, not a translation. Before writing, find out which
 e-readers and bookshops people there use, how they quote and credit a book,
-where they share, and how formal the tone should be.
+where they share, and how formal the tone should be. Find out, too, what
+that market's law asks a site that carries advertising to publish about
+whoever runs it: several European countries expect a full postal address,
+and `operator` holds a name and an e-mail address only.
 
 1. `src/app/site-map.js`: add it to `SITE_LOCALES`, and give pages a slug
    in that language where readers there search in their own words.

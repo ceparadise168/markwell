@@ -130,76 +130,6 @@ const BOOKS = {
       ["우리는 만날 때에 떠날 것을 염려하는 것과 같이 떠날 때에 다시 만날 것을 믿습니다.", "님의 침묵", "ko:nim"],
     ],
   },
-  faust: {
-    title: "Faust. Der Tragödie erster Teil", author: "Johann Wolfgang von Goethe", source: "tolino",
-    items: [
-      ["Es irrt der Mensch, solang er strebt.", "Prolog im Himmel"],
-      ["Was du ererbt von deinen Vätern hast, erwirb es, um es zu besitzen.", "Nacht", "de:ererbt"],
-      ["Zwei Seelen wohnen, ach! in meiner Brust.", "Vor dem Tor"],
-      ["Grau, teurer Freund, ist alle Theorie, und grün des Lebens goldner Baum.", "Studierzimmer"],
-    ],
-  },
-  rilke: {
-    title: "Briefe an einen jungen Dichter", author: "Rainer Maria Rilke", source: "kindle",
-    items: [
-      ["Niemand kann Ihnen raten und helfen, niemand. Es gibt nur ein einziges Mittel. Gehen Sie in sich.", "Paris, am 17. Februar 1903"],
-      ["Geduld zu haben gegen alles Ungelöste in Ihrem Herzen und zu versuchen, die Fragen selbst liebzuhaben", "Worpswede, am 16. Juli 1903", "de:fragen"],
-    ],
-  },
-  kafka: {
-    title: "Briefe 1902–1924", author: "Franz Kafka", source: "tolino",
-    items: [
-      ["Ich glaube, man sollte überhaupt nur solche Bücher lesen, die einen beißen und stechen.", "An Oskar Pollak, 27. Januar 1904"],
-      ["Ein Buch muß die Axt sein für das gefrorene Meer in uns.", "An Oskar Pollak, 27. Januar 1904", "de:axt"],
-    ],
-  },
-  montaigne: {
-    title: "Essais", author: "Michel de Montaigne", source: "kobo",
-    items: [
-      ["Savoir par cœur n’est pas savoir : c’est tenir ce qu’on a donné en garde à sa mémoire.", "Livre I, chapitre 26", "fr:coeur"],
-      ["Je ne fais rien sans gaieté.", "Livre II, chapitre 10"],
-      ["Que sais-je ?", "Livre II, chapitre 12"],
-    ],
-  },
-  proust: {
-    title: "Sur la lecture", author: "Marcel Proust", source: "kindle",
-    items: [
-      ["Il n’y a peut-être pas de jours de notre enfance que nous ayons si pleinement vécus que ceux que nous avons cru laisser sans les vivre, ceux que nous avons passés avec un livre préféré.", "", "fr:enfance"],
-      ["La lecture est au seuil de la vie spirituelle ; elle peut nous y introduire : elle ne la constitue pas.", ""],
-    ],
-  },
-  descartes: {
-    title: "Discours de la méthode", author: "René Descartes", source: "kobo",
-    items: [
-      ["Le bon sens est la chose du monde la mieux partagée.", "Première partie"],
-      ["La lecture de tous les bons livres est comme une conversation avec les plus honnêtes gens des siècles passés.", "Première partie", "fr:conversation"],
-    ],
-  },
-  multatuli: {
-    title: "Max Havelaar", author: "Multatuli", source: "kobo",
-    items: [
-      ["Ik ben makelaar in koffie, en woon op de Lauriergracht, No. 37.", "Eerste hoofdstuk", "nl:makelaar"],
-    ],
-  },
-  ideen: {
-    title: "Ideën", author: "Multatuli", source: "kobo",
-    items: [
-      ["Misschien is niets geheel waar, en zelfs dát niet.", "Idee 1", "nl:waar"],
-      ["Van de maan af gezien zijn we allen even groot.", ""],
-    ],
-  },
-  gorter: {
-    title: "Mei", author: "Herman Gorter", source: "kindle",
-    items: [
-      ["Een nieuwe lente en een nieuw geluid", "Eerste zang", "nl:lente"],
-    ],
-  },
-  gezelle: {
-    title: "Gedichten", author: "Guido Gezelle", source: "manual",
-    items: [
-      ["Als de ziele luistert spreekt het al een taal dat leeft", "Als de ziele luistert"],
-    ],
-  },
 };
 
 /* A reader's own marginal note for a few lines, in the interface language. */
@@ -229,24 +159,6 @@ const NOTES = {
     "ko:nim": "헤어짐을 이렇게 말할 수 있다니.",
     "en:era": "내게는 이 책이 그런 책이었다.",
   },
-  de: {
-    "de:ererbt": "Gilt auch für Bücher: gelesen ist noch nicht angeeignet.",
-    "de:fragen": "Seit Jahren mein Lieblingssatz aus diesen Briefen.",
-    "de:axt": "Der Maßstab, an dem ich jedes Buch messe.",
-    "en:era": "Bei mir war es genau dieses.",
-  },
-  fr: {
-    "fr:coeur": "Souligner ne suffit pas, il faut y revenir.",
-    "fr:enfance": "La plus belle première phrase sur la lecture.",
-    "fr:conversation": "Voilà pourquoi je garde mes passages préférés.",
-    "en:era": "Pour moi, ce fut ce livre-ci.",
-  },
-  nl: {
-    "nl:makelaar": "De beroemdste openingszin van onze literatuur.",
-    "nl:waar": "Hier kom ik steeds weer op terug.",
-    "nl:lente": "Elke lente moet ik aan deze regel denken.",
-    "en:era": "Voor mij was dat dit boek.",
-  },
 };
 
 const ORDER = {
@@ -254,9 +166,6 @@ const ORDER = {
   "zh-TW": ["lunyu", "daodejing", "sushi", "taoyuanming", "walden", "kusamakura"],
   ja: ["kusamakura", "tsurezure", "ginga", "shuju", "walden", "lunyu"],
   ko: ["yundongju", "sowol", "manhae", "walden", "pride", "lunyu"],
-  de: ["faust", "kafka", "rilke", "walden", "bacon", "daodejing"],
-  fr: ["montaigne", "proust", "descartes", "walden", "pride", "daodejing"],
-  nl: ["multatuli", "ideen", "gorter", "gezelle", "walden", "bacon"],
 };
 
 function iso(d) {

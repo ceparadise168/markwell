@@ -96,8 +96,8 @@ follow the same spirit:
   file.
 - **`site/` is generated and committed.** Change `web/`, run
   `node build.mjs`, and commit both. CI runs `node build.mjs --check`.
-- **Seven locales in parity** (`en`, `zh-TW`, `ja`, `ko`, `de`, `fr`, `nl`),
-  each written for its readers rather than translated line by line.
+- **Four locales in parity** (`en`, `zh-TW`, `ja`, `ko`), each written for
+  its readers rather than translated line by line.
 
 ```bash
 cd web

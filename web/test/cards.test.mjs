@@ -16,7 +16,7 @@ const measure = (size) => (s) => em(s) * size;
 
 test("profile: the quote decides the script; the interface breaks ties", () => {
   assert.equal(cardProfile("The mass of men lead lives of quiet desperation.", "en").script, "latin");
-  assert.equal(cardProfile("Ein Buch muß die Axt sein.", "de").lang, "de");
+  assert.equal(cardProfile("Ein Buch muß die Axt sein.", "ja").verticalOk, false);   // Latin script stays horizontal
   assert.equal(cardProfile("智に働けば角が立つ。", "en").script, "ja");
   assert.equal(cardProfile("千里之行，始於足下。", "zh-TW").lang, "zh-Hant");
   assert.equal(cardProfile("千里之行，始于足下。这是", "en").lang, "zh-Hans");
@@ -38,8 +38,6 @@ test("attribution and opening mark follow the script's convention", () => {
   assert.equal(text(attribution(cardProfile("말없이 고이 보내 드리우리다", "ko"), "진달래꽃", "김소월")), "김소월, 『진달래꽃』");
   assert.equal(text(attribution(cardProfile("Only a title.", "en"), "Walden", "")), "— Walden");
   assert.deepEqual(attribution(cardProfile("x", "en"), "", ""), []);
-  assert.equal(openingMark(cardProfile("Hallo", "de")), "„");
-  assert.equal(openingMark(cardProfile("Bonjour", "fr")), "«");
   assert.equal(openingMark(cardProfile("Hello", "en")), "“");
   assert.equal(openingMark(cardProfile("こんにちは", "ja")), "「");
   assert.equal(openingMark(cardProfile("안녕", "ko")), "“");

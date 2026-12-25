@@ -1,6 +1,6 @@
 /* Applies a function to every string in a content file, however deeply it
    sits: used by the languages whose typography is set when the file loads
-   (apostrophes in English, non-breaking spaces in French). */
+   (apostrophes in English). */
 
 export function mapStrings(value, fn) {
   if (typeof value === "string") return fn(value);

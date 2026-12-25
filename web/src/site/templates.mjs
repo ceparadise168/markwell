@@ -234,7 +234,7 @@ ${items.map((id) => `<li><a href="${pagePath(locale, id)}"><span class="related-
 
 /* Sharing is plain links, so no network's script ever runs here. Which
    networks are offered follows where readers of that language actually
-   pass links around (LINE in Taiwan and Japan, WhatsApp in Europe …); on a
+   pass links around (LINE in Taiwan and Japan, BAND in Korea …); on a
    phone the system share sheet covers everything else, KakaoTalk included. */
 const SHARE = {
   x: ["X", (u, t) => `https://x.com/intent/post?url=${u}&text=${t}`],
@@ -244,7 +244,6 @@ const SHARE = {
   threads: ["Threads", (u, t) => `https://www.threads.net/intent/post?text=${t}%20${u}`],
   hatena: ["はてなブックマーク", (u, t) => `https://b.hatena.ne.jp/add?mode=confirm&url=${u}&title=${t}`],
   band: ["BAND", (u, t) => `https://band.us/plugin/share?body=${t}%0A${u}&route=markwell.page`],
-  linkedin: ["LinkedIn", (u) => `https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
   email: [null, (u, t) => `mailto:?subject=${t}&body=${u}`],
 };
 
@@ -269,22 +268,14 @@ function shareRow(ctx, title) {
 /* The "updated" date, written out by hand rather than with Intl, so the
    committed pages do not change with the locale data of whichever Node
    version happens to build them. */
-const MONTHS = {
-  en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
-  de: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
-  fr: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
-  nl: ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"],
-};
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 export function longDate(locale, iso) {
   const [y, m, d] = iso.split("-").map(Number);
   switch (locale) {
     case "zh-TW": case "ja": return `${y}年${m}月${d}日`;
     case "ko": return `${y}년 ${m}월 ${d}일`;
-    case "de": return `${d}. ${MONTHS.de[m - 1]} ${y}`;
-    case "fr": return `${d === 1 ? "1er" : d} ${MONTHS.fr[m - 1]} ${y}`;
-    case "nl": return `${d} ${MONTHS.nl[m - 1]} ${y}`;
-    default: return `${MONTHS.en[m - 1]} ${d}, ${y}`;
+    default: return `${MONTHS[m - 1]} ${d}, ${y}`;
   }
 }
 
@@ -452,8 +443,6 @@ function operatorHtml(ctx) {
   const op = ctx.config.operator;
   const lines = [
     `<strong>${esc(op.name)}</strong>`,
-    op.representative && esc(op.representative),
-    ...(op.address ? op.address.split("\n").map(esc) : []),
     op.email && `<a href="mailto:${esc(op.email)}">${esc(op.email)}</a>`,
     `<a href="${esc(op.url)}" target="_blank" rel="noopener">${esc(op.url.replace(/^https:\/\/|\/$/g, ""))}</a>`,
   ].filter(Boolean);

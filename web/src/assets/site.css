@@ -25,7 +25,6 @@ main { flex: 1; }
 .hero { max-width: 1120px; margin-inline: auto; padding: clamp(28px, 6vw, 72px) clamp(16px, 4vw, 32px) clamp(32px, 6vw, 64px); display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
 .hero h1 { font-size: clamp(2.1rem, 5.2vw, 3.3rem); line-height: 1.14; margin: 0 0 18px; }
 :lang(zh-TW) .hero h1, :lang(ja) .hero h1, :lang(ko) .hero h1 { line-height: 1.32; font-size: clamp(1.9rem, 4.6vw, 2.9rem); }
-:lang(de) .hero h1, :lang(nl) .hero h1 { font-size: clamp(1.95rem, 4.8vw, 3rem); hyphens: manual; }
 .hero .lede { margin-bottom: 26px; }
 .dropzone-actions { justify-content: center; }
 .hero .privacy-note { margin-bottom: 0; }

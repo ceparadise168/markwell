@@ -88,12 +88,9 @@ async function drawDemoCards() {
    Never a redirect: a visitor may well want the page they asked for. Just a
    quiet offer, in the language it is offering, shown once. */
 
-const OFFER = {
-  en: "Read this page in English", "zh-TW": "閱讀繁體中文版", ja: "このページを日本語で読む", ko: "한국어로 보기",
-  de: "Diese Seite auf Deutsch lesen", fr: "Lire cette page en français", nl: "Lees deze pagina in het Nederlands",
-};
+const OFFER = { en: "Read this page in English", "zh-TW": "閱讀繁體中文版", ja: "このページを日本語で読む", ko: "한국어로 보기" };
 
-const CLOSE = { en: "Close", "zh-TW": "關閉", ja: "閉じる", ko: "닫기", de: "Schließen", fr: "Fermer", nl: "Sluiten" };
+const CLOSE = { en: "Close", "zh-TW": "關閉", ja: "閉じる", ko: "닫기" };
 
 function match(tag, codes) {
   const t = String(tag || "").toLowerCase();

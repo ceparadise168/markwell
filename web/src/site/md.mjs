@@ -1,6 +1,6 @@
 /* Markwell site — a small Markdown dialect for the guides.
 
-   The pages are written by hand in seven languages; keeping them as
+   The pages are written by hand in every language; keeping them as
    Markdown-like text (not HTML) keeps the prose readable in review and makes
    it hard to ship a broken tag. Only what the guides need is supported:
 

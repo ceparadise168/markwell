@@ -37,8 +37,8 @@ git add -A . ../site              # 5. 原始碼和產出一起提交
 把 `https://markwell.page` 換成實際網域也適用。
 
 ```bash
-# 七個語言的首頁都要是 200
-for p in "" zh-tw/ ja/ ko/ de/ fr/ nl/; do
+# 四個語言的首頁都要是 200
+for p in "" zh-tw/ ja/ ko/; do
   curl -s -o /dev/null -w "%{http_code}  /$p\n" "https://markwell.page/$p"
 done
 
@@ -71,7 +71,7 @@ curl -sI https://markwell.page/app/vendor/sql-wasm.wasm | grep -i content-type
    HTML 標記驗證，把 `content="…"` 的值填進 `web/site.config.mjs` 的
    `verification.google`，重新建置、合併。
 2. 在 Search Console 的「Sitemap」提交 `https://markwell.page/sitemap.xml`。
-   網站地圖已經列出每一頁在七個語言之間的對應（hreflang）。
+   網站地圖已經列出每一頁在四個語言之間的對應（hreflang）。
 3. [Bing Webmaster Tools](https://www.bing.com/webmasters) 可以直接從
    Search Console 匯入。
 4. 幾天後在「網頁」報表確認各語言頁面有被收錄，沒有「重複網頁」警告。
@@ -82,7 +82,7 @@ curl -sI https://markwell.page/app/vendor/sql-wasm.wasm | grep -i content-type
 廣告相關的東西：沒有腳本、沒有版位、沒有 `ads.txt`。開啟的步驟：
 
 1. 用 `markwell.page` 申請 [AdSense](https://adsense.google.com/)，等審核
-   通過。「關於」與「隱私權」頁面在七個語言都已備妥。
+   通過。「關於」與「隱私權」頁面在四個語言都已備妥。
 2. 審核通過後，把發布商 ID（`ca-pub-` 加 16 位數字）填進 `ads.client`。
 3. AdSense →「隱私權和訊息」：發布「歐洲法規」訊息。Google 規定對歐洲
    經濟區、英國、瑞士的訪客放廣告前，必須先用它認證的同意管理平台徵得
@@ -93,7 +93,7 @@ curl -sI https://markwell.page/app/vendor/sql-wasm.wasm | grep -i content-type
    - 在 AdSense 建立三個「多媒體廣告」單元，把 ID 填進 `slots.top`、
      `slots.middle`、`slots.end`，廣告就只出現在預留的三個位置。
 5. `node build.mjs`、提交、合併。產生器會自動寫出 `ads.txt`，並把隱私權頁
-   的廣告段落換成「有廣告」的版本（七個語言都有）。
+   的廣告段落換成「有廣告」的版本（四個語言都有）。
 6. 上線後確認 `https://markwell.page/ads.txt` 開得起來，AdSense 後台的
    ads.txt 狀態在幾天內變成「已授權」。
 
@@ -108,21 +108,22 @@ curl -sI https://markwell.page/app/vendor/sql-wasm.wasm | grep -i content-type
 ## 六、營運者資訊
 
 `web/site.config.mjs` 的 `operator` 是網站的製作者與營運者：每一頁的頁尾
-會署名，「關於」與「隱私權」頁會列出聯絡方式。目前只有姓名、網址與聯絡信箱。**網站開始有廣告收入之後**，德國
-（Impressum，§ 5 DDG）、法國（mentions légales）與荷蘭的法規都要求公開
-實際的營運者名稱、郵寄地址與負責人，請在開啟廣告的同一個 PR 補上：
+會署名，「關於」與「隱私權」頁會列出姓名、聯絡信箱與網址。
 
 ```js
 operator: {
-  name: "…",             // 公司或個人的正式名稱
-  address: "…\n…",       // 完整郵寄地址，用 \n 換行
-  representative: "…",   // 內容負責人
-  email: "…",            // 可以公開的聯絡信箱
+  name: "…",    // 顯示的姓名
+  url: "…",     // 姓名連到哪裡
+  email: "…",   // 可以公開的聯絡信箱
 }
 ```
 
-各語言的法律頁面文字是依一般做法撰寫，不是法律意見；正式營利前建議請
-熟悉當地法規的人看過德文、法文、荷蘭文三個版本。
+網站提供英文、繁體中文、日文與韓文版。之後若要新增歐洲語言（例如德文、
+法文、荷蘭文），當地法規要求有廣告收入的網站公開營運者的完整郵寄地址
+（德國的 Impressum、法國的 mentions légales 等），請先備妥可以公開的地址，
+並請熟悉當地法規的人看過該語言的法律頁面。
+
+隱私權頁的文字是依一般做法撰寫，不是法律意見。
 
 ## 七、流量統計
 

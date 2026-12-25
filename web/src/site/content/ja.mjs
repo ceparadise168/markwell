@@ -12,11 +12,11 @@ export default {
     tagline: "読んだ言葉を、心に刻む。",
     navLabel: "サイト内メニュー",
     skip: "本文へスキップ",
-    nav: { kindle: "Kindle", kobo: "Kobo", tolino: "tolino", cards: "引用カード", notes: "読書ノート", app: "アプリを開く" },
+    nav: { kindle: "Kindle", kobo: "Kobo", cards: "引用カード", notes: "読書ノート", app: "アプリを開く" },
     foot: {
       tools: "ツール", guides: "ガイド", about: "このサイトについて", languages: "言語",
       app: "ハイライト整理アプリ", desktop: "Kobo 用デスクトップアプリ", kindle: "Kindle のハイライトを書き出す", kobo: "Kobo のハイライトを書き出す",
-      tolino: "tolino のメモを書き出す", readwise: "Readwise の代わりに", aboutLink: "Markwell について", privacy: "プライバシー",
+      readwise: "Readwise の代わりに", aboutLink: "Markwell について", privacy: "プライバシー",
       source: "ソースコード", support: "コーヒーをおごる", made: "制作：{name}", rights: "アプリは無料で、オープンソース（MIT ライセンス）です。",
     },
     updated: "更新日", minutes: "約 {n} 分で読めます", toc: "このページの内容", related: "あわせて読みたい", ad: "広告",
@@ -58,7 +58,6 @@ export default {
         items: {
           kindle: { title: "Kindle", body: "USB で取り出した `My Clippings.txt`、Kindle がメールで送るノートブック、Kindle アプリの書き出しに対応。端末の表示言語を問わず読め、重複はまとめます。", link: "Kindle のハイライトを書き出す方法" },
           kobo: { title: "楽天 Kobo", body: "`KoboReader.sqlite` をブラウザの中で安全に読み取ります。Kobo 公式の書き出しでは対象外になる、ほかのストアの本や自分で入れた EPUB も含まれます。", link: "Kobo のハイライトを書き出す方法" },
-          tolino: { title: "tolino", body: "端末内の `notes.txt`。メモとページ番号も保たれます。", link: "" },
           other: { title: "そのほか", body: "Readwise の CSV や、自分でまとめた表計算ファイルも読めます。紙の本の一節は手で入力できます。Apple Books などへの対応は、今後のバージョンで予定しています。", link: "" },
         },
       },

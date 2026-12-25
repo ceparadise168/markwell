@@ -14,11 +14,11 @@ export default mapStrings({
     tagline: "Mark well what you read.",
     navLabel: "Site",
     skip: "Skip to content",
-    nav: { kindle: "Kindle", kobo: "Kobo", tolino: "tolino", cards: "Quote cards", notes: "Commonplace book", app: "Open the app" },
+    nav: { kindle: "Kindle", kobo: "Kobo", cards: "Quote cards", notes: "Commonplace book", app: "Open the app" },
     foot: {
       tools: "Tools", guides: "Guides", about: "About", languages: "Languages",
       app: "Highlights app", desktop: "Desktop app for Kobo", kindle: "Export Kindle highlights", kobo: "Export Kobo highlights",
-      tolino: "Export tolino notes", readwise: "Readwise alternative", aboutLink: "About Markwell", privacy: "Privacy",
+      readwise: "Readwise alternative", aboutLink: "About Markwell", privacy: "Privacy",
       source: "Source code", support: "Buy me a coffee", made: "Made by {name}", rights: "The app is free and open source (MIT).",
     },
     updated: "Updated", minutes: "{n} min read", toc: "On this page", related: "Keep reading", ad: "Advertisement",
@@ -60,7 +60,6 @@ export default mapStrings({
         items: {
           kindle: { title: "Kindle", body: "`My Clippings.txt` over USB, the notebook your Kindle e-mails you, or the Kindle app's export. Any menu language, with duplicates merged.", link: "How to export Kindle highlights" },
           kobo: { title: "Kobo", body: "`KoboReader.sqlite`, read safely in your browser. Includes the sideloaded books that Kobo's own export leaves out.", link: "How to export Kobo highlights" },
-          tolino: { title: "tolino", body: "`notes.txt` from the device, with notes and page numbers.", link: "How to export tolino notes" },
           other: { title: "Anything else", body: "A CSV from Readwise or your own spreadsheet. Or type in a line from a paper book by hand.", link: "" },
         },
       },

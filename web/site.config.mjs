@@ -35,22 +35,19 @@ export default {
   ads: {
     client: "",
     slots: { top: "", middle: "", end: "" },
-    pages: ["kindle", "kobo", "tolino", "notion", "obsidian", "anki", "notes", "readwise", "cards", "desktop"],
+    pages: ["kindle", "kobo", "notion", "obsidian", "anki", "notes", "readwise", "cards", "desktop"],
   },
 
   /* Search engine ownership tags (the content="" value of the meta tag each
      console gives you). Optional when the domain is verified through DNS. */
   verification: { google: "", bing: "" },
 
-  /* Who makes and runs the site — credited in the footer, shown on About and
-     Privacy, and required by law for the German pages (Impressum, § 5 DDG)
-     once `address` is filled in. */
+  /* Who makes and runs the site — credited in the footer and shown, with
+     the contact address, on About and Privacy. */
   operator: {
     name: "Eric Tu",
     url: "https://github.com/ceparadise168",   // where the name links to
-    address: "",          // full postal address, lines separated by "\n"
-    email: "hi@markwell.page",   // a contact address that may be published
-    representative: "",   // the person responsible for the content
+    email: "hi@markwell.page",                 // a contact address that may be published
   },
 
   support: { kofi: "https://ko-fi.com/erictu" },

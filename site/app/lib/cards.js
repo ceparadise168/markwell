@@ -98,8 +98,7 @@ export function cardProfile(text, uiLocale = "en") {
     const hans = SIMPLIFIED_ONLY.test(text);
     return { script, lang: hans ? "zh-Hans" : "zh-Hant", fontKey: hans ? "zh-Hans" : "zh-Hant", verticalOk: true };
   }
-  const lang = /^(de|fr|es|it|nl|pt)/.test(ui) ? ui.slice(0, 2) : "en";
-  return { script: "latin", lang, fontKey: "latin", verticalOk: false };
+  return { script: "latin", lang: "en", fontKey: "latin", verticalOk: false };
 }
 
 export function fontStack(profile, face) {
@@ -109,8 +108,6 @@ export function fontStack(profile, face) {
 /** The decorative opening mark, in the convention of the quote's language. */
 export function openingMark(profile) {
   if (profile.script === "ja" || profile.lang === "zh-Hant") return "「";
-  if (profile.lang === "de") return "„";
-  if (profile.lang === "fr") return "«";
   return "“";
 }
 

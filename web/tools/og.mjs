@@ -32,7 +32,7 @@ const OUT = path.join(SITE, "img", "og");
 const ORIGIN = "http://markwell.invalid";       // never resolved: every request is answered from site/
 const TYPES = { ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".svg": "image/svg+xml", ".html": "text/html", ".wasm": "application/wasm" };
 const LOGO = '<svg viewBox="0 0 32 32" width="46" height="46" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg>';
-const SOURCE_NAMES = { kindle: "Kindle", kobo: "Kobo", tolino: "tolino" };
+const SOURCE_NAMES = { kindle: "Kindle", kobo: "Kobo" };
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 

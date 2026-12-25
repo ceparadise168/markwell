@@ -14,11 +14,11 @@ export default {
     tagline: "읽은 문장을 오래 간직하세요.",
     navLabel: "사이트",
     skip: "본문으로 건너뛰기",
-    nav: { kindle: "Kindle", kobo: "Kobo", tolino: "tolino", cards: "문장 카드", notes: "독서 노트", app: "앱 열기" },
+    nav: { kindle: "Kindle", kobo: "Kobo", cards: "문장 카드", notes: "독서 노트", app: "앱 열기" },
     foot: {
       tools: "도구", guides: "안내", about: "소개", languages: "언어",
       app: "하이라이트 앱", desktop: "Kobo용 데스크톱 앱", kindle: "킨들 하이라이트 내보내기", kobo: "코보 하이라이트 내보내기",
-      tolino: "tolino 메모 내보내기", readwise: "Readwise 대안", aboutLink: "Markwell 소개", privacy: "개인정보 보호",
+      readwise: "Readwise 대안", aboutLink: "Markwell 소개", privacy: "개인정보 보호",
       source: "소스 코드", support: "커피 한 잔 사기", made: "만든 사람: {name}", rights: "앱은 무료이며 오픈 소스(MIT)입니다.",
     },
     updated: "최종 수정", minutes: "읽는 데 {n}분", toc: "이 글의 순서", related: "이어서 읽기", ad: "광고",
@@ -60,7 +60,6 @@ export default {
         items: {
           kindle: { title: "Kindle", body: "USB로 꺼내는 `My Clippings.txt`, 킨들이 이메일로 보내 주는 노트북, Kindle 앱의 내보내기 파일. 메뉴 언어가 무엇이든 읽고, 중복은 합칩니다.", link: "킨들 하이라이트 내보내는 방법" },
           kobo: { title: "Kobo", body: "`KoboReader.sqlite`를 브라우저 안에서 안전하게 읽습니다. Kobo 자체 내보내기에서는 빠지는, 직접 넣은 책까지 포함합니다.", link: "코보 하이라이트 내보내는 방법" },
-          tolino: { title: "tolino", body: "기기의 `notes.txt`. 메모와 쪽수까지 읽습니다.", link: "tolino 메모 내보내는 방법" },
           other: { title: "그 밖에", body: "Readwise에서 내보낸 CSV나 직접 정리한 스프레드시트도 읽습니다. 종이책에서 만난 문장은 손으로 입력해 넣을 수 있습니다. 리디, 밀리의 서재, 크레마의 하이라이트는 아직 읽지 못합니다.", link: "" },
         },
       },

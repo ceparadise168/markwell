@@ -83,7 +83,7 @@ reads **Kindle** (`My Clippings.txt` and notebook exports), **Kobo**
 browser: search them, see a few again each day, turn a line into a quote
 card, and export to Obsidian, Markdown, Notion, CSV, Anki or JSON. The file
 is read on your device and never uploaded, and there is no account. It
-speaks English, 繁體中文, 日本語, 한국어, Deutsch, Français and Nederlands.
+speaks English, 繁體中文, 日本語 and 한국어.
 
 The desktop app on this page remains the tool for scheduled, offline Kobo
 backups. The web app and the site are in [`web/`](web/README.md).

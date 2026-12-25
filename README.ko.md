@@ -85,7 +85,7 @@ markwell-gui             # 데스크톱 다운로드와 같은 앱
 검색하고, 매일 몇 개씩 다시 읽고, 한 문장을 문장 카드로 만들고, Obsidian,
 Markdown, Notion, CSV, Anki, JSON으로 내보낼 수 있습니다. 파일은 내 기기
 안에서만 읽으며 업로드하지 않고, 계정도 필요 없습니다. 한국어, English,
-繁體中文, 日本語, Deutsch, Français, Nederlands를 지원합니다.
+繁體中文, 日本語를 지원합니다.
 
 이 페이지의 데스크톱 앱은 Kobo를 정기적으로, 오프라인으로 백업하는 도구로
 계속 제공합니다. 웹 앱과 사이트의 소스는 [`web/`](web/README.md)에

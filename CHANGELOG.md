@@ -15,10 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   browser, with nothing uploaded and no account: search, a few highlights to
   revisit each day, quote cards with per-language typography, and exports for
   Obsidian, Markdown, Notion, CSV, Anki, Readwise, JSON and plain text.
-- **The site in seven languages:** English, 繁體中文, 日本語, 한국어, Deutsch,
-  Français and Nederlands, each with its own guides. The sources and the
-  site generator live in `web/` (see `web/README.md`); the desktop app and
-  the Python package are unchanged.
+- **The site in four languages:** English, 繁體中文, 日本語 and 한국어, each
+  with its own guides. The sources and the site generator live in `web/`
+  (see `web/README.md`); the desktop app and the Python package are
+  unchanged.
 
 ## [0.2.1] - 2026-07-17
 
