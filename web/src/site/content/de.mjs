@@ -20,7 +20,7 @@ export default {
       tools: "Werkzeuge", guides: "Anleitungen", about: "Über Markwell", languages: "Sprachen",
       app: "App für Markierungen", desktop: "Desktop-App für Kobo", kindle: "Kindle-Markierungen exportieren", kobo: "Kobo-Markierungen exportieren",
       tolino: "tolino-Notizen exportieren", readwise: "Readwise-Alternative", aboutLink: "Impressum & Über uns", privacy: "Datenschutz",
-      source: "Quellcode", support: "Einen Kaffee spendieren", made: "Gemacht von", rights: "Die App ist kostenlos und Open Source (MIT).",
+      source: "Quellcode", support: "Einen Kaffee spendieren", made: "Gemacht von {name}", rights: "Die App ist kostenlos und Open Source (MIT).",
     },
     updated: "Aktualisiert", minutes: "{n} Min. Lesezeit", toc: "Auf dieser Seite", related: "Weiterlesen", ad: "Anzeige",
     faq: "Häufige Fragen",
@@ -36,11 +36,6 @@ export default {
     },
     share: { label: "Diese Seite teilen", native: "Teilen", copy: "Link kopieren", copied: "Link kopiert", email: "E-Mail" },
     langHint: "Diese Seite auf Deutsch lesen",
-    madeby: {
-      kicker: "Wer Markwell macht",
-      body: "Markwell ist ein Projekt von WiseMeld Technologies. WiseMeld untersucht, wie Arbeit tatsächlich abläuft, und macht aus diesem Verständnis präzise Werkzeuge mit klarem Zweck.",
-      cta: "WiseMeld besuchen",
-    },
     download: { mac: "Für macOS herunterladen", windows: "Für Windows herunterladen", all: "Alle Downloads" },
     notFound: { title: "Diese Seite hat sich verlaufen", body: "Vielleicht hat sich die Adresse geändert, vielleicht gab es die Seite nie. Deinen Markierungen geht es gut; sie haben dein Gerät nie verlassen.", home: "Zurück zum Anfang" },
   },
@@ -652,7 +647,7 @@ Dahinter steht eine sture Überzeugung: Was du liest, geht nur dich etwas an. De
 
 ## Wer dahintersteckt
 
-Markwell wird von Eric Tu entwickelt und gepflegt. Es ist ein Projekt von [WiseMeld Technologies](wisemeld:), einem Studio, das untersucht, wie Arbeit tatsächlich abläuft, und aus diesem Verständnis präzise Systeme mit klarem Zweck baut. Sein Leitsatz lautet *Driven by Human. AI in the Loop.* Markwell wendet diese Haltung auf etwas Kleines und Persönliches an: das Lesen.
+Markwell wird von Eric Tu entwickelt und gepflegt. Der Quellcode liegt offen auf [GitHub](repo:).
 
 ## Wie es kostenlos bleibt
 
@@ -696,7 +691,7 @@ Anbieter dieser Website und verantwortlich für ihren Inhalt:
 
 ## Links zu anderen Websites
 
-Seiten hier verlinken auf Amazon, Kobo, GitHub, Ko-fi, WiseMeld und andere. Sobald du einem Link folgst, gelten die Datenschutzbestimmungen der jeweiligen Seite.
+Seiten hier verlinken auf Amazon, Kobo, GitHub, Ko-fi und andere. Sobald du einem Link folgst, gelten die Datenschutzbestimmungen der jeweiligen Seite.
 
 ## Deine Rechte
 

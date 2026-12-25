@@ -31,7 +31,6 @@ export default {
 
   "privacy.badge": "Blijft op dit apparaat",
   "privacy.note": "Je bestand wordt hier gelezen, in je browser. Er wordt niets geüpload en je hebt geen account nodig.",
-  "credit.by_wisemeld": "Een project van WiseMeld",
   "storage.failed": "Deze browser wilde je bibliotheek niet opslaan (een privévenster?). Download een back-up voordat je het tabblad sluit.",
 
   "welcome.title": "Alles wat je ooit hebt gemarkeerd, op één plek",
@@ -319,7 +318,6 @@ export default {
   "settings.link_privacy": "Privacy",
   "settings.link_desktop": "Desktop-app voor Kobo-back-ups",
   "settings.link_source": "Broncode",
-  "settings.made_by": "Gemaakt door",
 
   "vocab.sub": "opgezocht op je Kindle",
   "vocab.anki": "Anki-flashcards",

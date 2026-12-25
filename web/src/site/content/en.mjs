@@ -19,7 +19,7 @@ export default mapStrings({
       tools: "Tools", guides: "Guides", about: "About", languages: "Languages",
       app: "Highlights app", desktop: "Desktop app for Kobo", kindle: "Export Kindle highlights", kobo: "Export Kobo highlights",
       tolino: "Export tolino notes", readwise: "Readwise alternative", aboutLink: "About Markwell", privacy: "Privacy",
-      source: "Source code", support: "Buy me a coffee", made: "Made by", rights: "The app is free and open source (MIT).",
+      source: "Source code", support: "Buy me a coffee", made: "Made by {name}", rights: "The app is free and open source (MIT).",
     },
     updated: "Updated", minutes: "{n} min read", toc: "On this page", related: "Keep reading", ad: "Advertisement",
     faq: "Questions readers ask",
@@ -35,11 +35,6 @@ export default mapStrings({
     },
     share: { label: "Share this page", native: "Share", copy: "Copy link", copied: "Link copied", email: "E-mail" },
     langHint: "Read this page in English",
-    madeby: {
-      kicker: "Who makes Markwell",
-      body: "Markwell is a WiseMeld Technologies project. WiseMeld studies how work really happens and turns that understanding into precise, purposeful tools.",
-      cta: "Visit WiseMeld",
-    },
     download: { mac: "Download for macOS", windows: "Download for Windows", all: "All downloads" },
     notFound: { title: "This page has wandered off", body: "The address may have changed, or the page never existed. Your highlights are fine; they never left your device.", home: "Back to the start" },
   },
@@ -578,7 +573,7 @@ It is built on one stubborn idea: what you read is your own business. So the app
 
 ## Who makes it
 
-Markwell is built and maintained by Eric Tu. It is a project of [WiseMeld Technologies](wisemeld:), a studio that studies how work actually happens, then turns that understanding into precise, purposeful systems. Its motto is *Driven by Human. AI in the Loop.* Markwell is that approach applied to something small and personal: reading.
+Markwell is built and maintained by Eric Tu, in the open: the source code is on [GitHub](repo:).
 
 {{operator}}
 
@@ -613,7 +608,7 @@ Found a bug, or have an e-reader whose highlights Markwell can't read yet? [Open
 
 ## Links to other sites
 
-Pages here link to Amazon, Kobo, GitHub, Ko-fi, WiseMeld and others. Their own privacy policies apply once you follow a link.
+Pages here link to Amazon, Kobo, GitHub, Ko-fi and others. Their own privacy policies apply once you follow a link.
 
 ## Your rights
 

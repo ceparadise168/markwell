@@ -19,7 +19,7 @@ export default {
       tools: "Tools", guides: "Handleidingen", about: "Over Markwell", languages: "Talen",
       app: "De app", desktop: "Desktop-app voor Kobo", kindle: "Kindle-markeringen exporteren", kobo: "Kobo-aantekeningen exporteren",
       tolino: "tolino-notities exporteren", readwise: "Alternatief voor Readwise", aboutLink: "Over Markwell en colofon", privacy: "Privacy",
-      source: "Broncode", support: "Trakteer op een koffie", made: "Gemaakt door", rights: "De app is gratis en open source (MIT).",
+      source: "Broncode", support: "Trakteer op een koffie", made: "Gemaakt door {name}", rights: "De app is gratis en open source (MIT).",
     },
     updated: "Bijgewerkt op", minutes: "{n} min leestijd", toc: "Op deze pagina", related: "Lees verder", ad: "Advertentie",
     faq: "Veelgestelde vragen",
@@ -35,11 +35,6 @@ export default {
     },
     share: { label: "Deel deze pagina", native: "Delen", copy: "Link kopiëren", copied: "Link gekopieerd", email: "E-mail" },
     langHint: "Lees deze pagina in het Nederlands",
-    madeby: {
-      kicker: "Wie Markwell maakt",
-      body: "Markwell is een project van WiseMeld Technologies. WiseMeld onderzoekt hoe werk in de praktijk echt verloopt en maakt van dat inzicht precieze tools met een duidelijk doel.",
-      cta: "Naar WiseMeld",
-    },
     download: { mac: "Downloaden voor macOS", windows: "Downloaden voor Windows", all: "Alle downloads" },
     notFound: { title: "Deze pagina is zoekgeraakt", body: "Misschien is het adres veranderd, of heeft de pagina nooit bestaan. Met je markeringen is niets aan de hand; die hebben je apparaat nooit verlaten.", home: "Terug naar het begin" },
   },
@@ -647,7 +642,7 @@ Daaronder ligt één koppig idee: wat jij leest, gaat alleen jou aan. Daarom wer
 
 ## Wie het maakt
 
-Markwell wordt ontwikkeld en onderhouden door Eric Tu. Het is een project van [WiseMeld Technologies](wisemeld:), een studio die onderzoekt hoe werk in de praktijk echt verloopt en daar precieze systemen van maakt, met een duidelijk doel. Het motto: *Driven by Human. AI in the Loop.* Markwell past die aanpak toe op iets kleins en persoonlijks: lezen.
+Markwell wordt ontwikkeld en onderhouden door Eric Tu. De broncode staat openbaar op [GitHub](repo:).
 
 ## Hoe het gratis blijft
 
@@ -689,7 +684,7 @@ Een bug gevonden, of heb je een e-reader waarvan Markwell de markeringen nog nie
 
 ## Links naar andere sites
 
-De pagina’s op deze site verwijzen naar Kobo, Amazon, GitHub, Ko-fi, WiseMeld en andere. Zodra je een link volgt, geldt het privacybeleid van die site.
+De pagina’s op deze site verwijzen naar Kobo, Amazon, GitHub, Ko-fi en andere. Zodra je een link volgt, geldt het privacybeleid van die site.
 
 ## Je rechten
 

@@ -7,7 +7,7 @@ import { app, navigate, rerender, saveSettingsNow, applyTheme, forgetLibrary } f
 import { persist } from "../store.js";
 import { totals } from "../lib/library.js";
 import { exportVocab } from "../lib/exporters.js";
-import { pagePath, wisemeldUrl, REPO } from "../site-map.js";
+import { pagePath, REPO } from "../site-map.js";
 import { downloadBackup } from "./home.js";
 
 export const VERSION = "1.0.0";
@@ -63,7 +63,6 @@ export function settingsView() {
             <li><a href="${pagePath(lc, "desktop")}">${t("settings.link_desktop")}</a></li>
             <li><a href="${REPO}" target="_blank" rel="noopener">${t("settings.link_source")}</a></li>
           </ul>
-          <p class="made-by">${t("settings.made_by")} <a href="${wisemeldUrl("app_settings", lc)}" target="_blank" rel="noopener">WiseMeld</a></p>
           <p class="muted">Markwell ${VERSION}</p>
         </section>
       </section>`,

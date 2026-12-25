@@ -23,7 +23,6 @@ export default {
 
   "privacy.badge": "資料只留在這台裝置",
   "privacy.note": "檔案只在你的瀏覽器裡讀取，不會上傳，也不需要帳號。",
-  "credit.by_wisemeld": "WiseMeld 的作品",
   "storage.failed": "瀏覽器不讓我們儲存書櫃（是不是開了無痕視窗？）。關閉分頁前，請先下載一份備份。",
 
   "welcome.title": "你劃過的每一句，都收在這裡",
@@ -309,7 +308,6 @@ export default {
   "settings.link_privacy": "隱私",
   "settings.link_desktop": "備份 Kobo 用的桌面版",
   "settings.link_source": "原始碼",
-  "settings.made_by": "製作",
 
   "vocab.sub": "在 Kindle 上查過的字",
   "vocab.anki": "Anki 字卡",

@@ -78,9 +78,10 @@ manual. In short:
   settings" link in the footer reopens it for visitors who were asked.
 - The privacy page of each language has two versions of its advertising
   section (`adsOff`, `adsOn`), and the build picks the one that is true.
-- `operator` (name, postal address, responsible person, contact) is printed
-  on the About and Privacy pages. German, French and Dutch law expect a
-  real postal address there once the site earns money.
+- `operator` is who makes and runs the site: credited in every footer and
+  printed (name, postal address, responsible person, contact) on the About
+  and Privacy pages. German, French and Dutch law expect a real postal
+  address there once the site earns money.
 
 After changing the config, run `node build.mjs` and commit `../site` too.
 
@@ -88,10 +89,9 @@ After changing the config, run `node build.mjs` and commit `../site` too.
 
 Pages are Markdown-ish strings in `src/site/content/<language>.mjs`. Links
 are written by intent, not by address: `[text](page:kindle)` is that
-language's Kindle guide, `[text](app:)` the app, `[text](wisemeld:)` the
-studio's site with its tracking tag, `[text](repo:)` the source code. Slots
-such as `{{cta}}`, `{{ad}}`, `{{faq}}`, `{{operator}}` and `{{downloads}}`
-are filled by the templates.
+language's Kindle guide, `[text](app:)` the app, `[text](repo:)` the source
+code. Slots such as `{{cta}}`, `{{ad}}`, `{{faq}}`, `{{operator}}` and
+`{{downloads}}` are filled by the templates.
 
 Bump `updated` in `site.config.mjs` when the content of the pages changes;
 it is the date shown on guides and written to the sitemap.

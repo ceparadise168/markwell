@@ -33,7 +33,7 @@
 <script type="module" src="/assets/site.js"></script>
 
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Zo exporteer je de markeringen en notities van je Kobo","description":"Exporteer markeringen en notities van je Kobo, ook uit boeken die je er zelf op hebt gezet: KoboReader.sqlite, Kobo’s eigen export en een verborgen optie op de e-reader.","inLanguage":"nl","mainEntityOfPage":"https://markwell.page/nl/kobo-aantekeningen-exporteren/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"publisher":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"image":"https://markwell.page/img/og/nl.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Zo exporteer je de markeringen en notities van je Kobo","description":"Exporteer markeringen en notities van je Kobo, ook uit boeken die je er zelf op hebt gezet: KoboReader.sqlite, Kobo’s eigen export en een verborgen optie op de e-reader.","inLanguage":"nl","mainEntityOfPage":"https://markwell.page/nl/kobo-aantekeningen-exporteren/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/nl.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/nl/"},{"@type":"ListItem","position":2,"name":"Kobo-aantekeningen exporteren","item":"https://markwell.page/nl/kobo-aantekeningen-exporteren/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Waar staat KoboReader.sqlite?","acceptedAnswer":{"@type":"Answer","text":"In de verborgen map .kobo , in de bovenste map van de opslag van je Kobo. Zie je die map niet, maak dan eerst verborgen bestanden zichtbaar."}},{"@type":"Question","name":"Is het veilig om KoboReader.sqlite op een website te openen?","acceptedAnswer":{"@type":"Answer","text":"Markwell opent een kopie van het bestand in het geheugen van je browser, met SQLite dat naar WebAssembly is gecompileerd. Er wordt alleen gelezen. Er wordt niets geüpload en het bestand op je Kobo blijft onaangeroerd."}},{"@type":"Question","name":"Werkt het ook voor EPUB’s die ik er zelf op heb gezet en voor bibliotheekboeken?","acceptedAnswer":{"@type":"Answer","text":"Ja. In de database staan de markeringen uit alle EPUB- en KEPUB-boeken op het apparaat, waar ze ook vandaan komen. Handschrift en tekeningen met de stylus worden als tekening opgeslagen, niet als tekst, en zitten er niet bij."}},{"@type":"Question","name":"En markeringen die ik in de Kobo-app heb gemaakt?","acceptedAnswer":{"@type":"Answer","text":"Markeringen in boeken die je bij Kobo hebt gekocht, worden gesynchroniseerd met je e-reader. Zodra ze daar staan, neemt manier 1 ze mee."}},{"@type":"Question","name":"Verandert er iets op mijn Kobo?","acceptedAnswer":{"@type":"Answer","text":"Nee. Markwell schrijft nooit naar het apparaat of naar het bestand."}}]}</script>
 </head>
@@ -108,12 +108,6 @@
   <button class="chip" type="button" data-copy-link data-done="Link gekopieerd">Link kopiëren</button>
 </div>
     
-    <aside class="madeby">
-  <p class="madeby-kicker">Wie Markwell maakt</p>
-  <p class="madeby-body">Markwell is een project van WiseMeld Technologies. WiseMeld onderzoekt hoe werk in de praktijk echt verloopt en maakt van dat inzicht precieze tools met een duidelijk doel.</p>
-  <p><a class="btn btn-small" href="https://wisemeld.com/?utm_source=markwell&amp;utm_medium=referral&amp;utm_campaign=article_end&amp;utm_content=nl" target="_blank" rel="noopener">Naar WiseMeld →</a></p>
-  <p class="madeby-motto" lang="en">Driven by Human. AI in the Loop.</p>
-</aside>
     <nav class="related" aria-label="Lees verder"><h2>Lees verder</h2><ul>
 <li><a href="/nl/kindle-markeringen-exporteren/"><span class="related-title">Zo exporteer je de markeringen en notities van je Kindle</span><span class="related-desc">Haal je markeringen en notities van je Kindle: My Clippings.txt, de export per e-mail en de Kindle-app, stap voor stap. Met een gratis tool die ze alle drie leest.</span></a></li>
 <li><a href="/nl/tolino-notities-exporteren/"><span class="related-title">Zo exporteer je de markeringen en notities van je tolino</span><span class="related-desc">Zo haal je markeringen en notities van je tolino: kopieer het bestand notes.txt via USB en lees, doorzoek en exporteer het met een gratis tool naar Obsidian, Notion of Anki.</span></a></li>
@@ -127,7 +121,7 @@
     <div class="foot-brand">
       <a class="brand" href="/nl/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
       <p class="foot-tagline">Onthoud wat je leest.</p>
-      <p class="foot-made">Gemaakt door <a href="https://wisemeld.com/?utm_source=markwell&amp;utm_medium=referral&amp;utm_campaign=footer&amp;utm_content=nl" target="_blank" rel="noopener">WiseMeld Technologies</a><br><span class="foot-motto" lang="en">Driven by Human. AI in the Loop.</span></p>
+      <p class="foot-made">Gemaakt door <a href="https://github.com/ceparadise168" target="_blank" rel="noopener">Eric Tu</a></p>
     </div>
     <nav class="foot-col" aria-label="Tools"><h2>Tools</h2><ul>
       <li><a href="/app/?lang=nl">De app</a></li>
@@ -146,7 +140,7 @@
     </ul></nav>
   </div>
   <nav class="foot-langs" aria-label="Talen"><ul><li><a href="/kobo-highlights-export/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/kobo-highlights-export/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><a href="/ja/kobo-highlights-export/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><a href="/ko/kobo-highlights-export/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li><li><a href="/de/kobo-markierungen-exportieren/" hreflang="de" lang="de" data-lang-link="de">Deutsch</a></li><li><a href="/fr/exporter-annotations-kobo/" hreflang="fr" lang="fr" data-lang-link="fr">Français</a></li><li><span aria-current="true" lang="nl">Nederlands</span></li></ul></nav>
-  <p class="foot-legal">© 2026 WiseMeld Technologies · De app is gratis en open source (MIT).</p>
+  <p class="foot-legal">© 2026 Eric Tu · De app is gratis en open source (MIT).</p>
 </footer>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <aside id="lang-hint" class="lang-hint" aria-label="Talen" hidden></aside>

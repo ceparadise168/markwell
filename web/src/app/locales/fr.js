@@ -44,7 +44,6 @@ const strings = {
 
   "privacy.badge": "Reste sur cet appareil",
   "privacy.note": "Votre fichier est lu ici, dans votre navigateur. Rien n’est envoyé, et il n’y a pas de compte.",
-  "credit.by_wisemeld": "Un projet WiseMeld",
   "storage.failed": "Ce navigateur a refusé d’enregistrer votre bibliothèque (fenêtre privée ?). Téléchargez une sauvegarde avant de fermer l’onglet.",
 
   "welcome.title": "Tout ce que vous avez surligné, au même endroit",
@@ -332,7 +331,6 @@ const strings = {
   "settings.link_privacy": "Confidentialité",
   "settings.link_desktop": "Application de bureau pour sauvegarder une Kobo",
   "settings.link_source": "Code source",
-  "settings.made_by": "Conçu par",
 
   "vocab.sub": "recherchés sur votre Kindle",
   "vocab.anki": "Cartes Anki",

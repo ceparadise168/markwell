@@ -23,7 +23,6 @@ export default {
 
   "privacy.badge": "이 기기에만 저장됩니다",
   "privacy.note": "파일은 이 브라우저 안에서만 읽습니다. 업로드하지 않으며 계정도 필요 없습니다.",
-  "credit.by_wisemeld": "WiseMeld 프로젝트",
   "storage.failed": "브라우저가 서재 저장을 거부했습니다(시크릿 창일 수 있습니다). 탭을 닫기 전에 백업을 내려받으세요.",
 
   "welcome.title": "밑줄 친 모든 문장을 한곳에",
@@ -309,7 +308,6 @@ export default {
   "settings.link_privacy": "개인정보 보호 안내",
   "settings.link_desktop": "Kobo 백업용 데스크톱 앱",
   "settings.link_source": "소스 코드",
-  "settings.made_by": "만든 곳",
 
   "vocab.sub": "Kindle에서 찾아본 단어",
   "vocab.anki": "Anki 암기 카드",

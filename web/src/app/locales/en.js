@@ -34,7 +34,6 @@ const strings = {
 
   "privacy.badge": "Stays on this device",
   "privacy.note": "Your file is read here, in your browser. Nothing is uploaded, and there is no account.",
-  "credit.by_wisemeld": "A WiseMeld project",
   "storage.failed": "This browser refused to save your library (a private window?). Download a backup before you close the tab.",
 
   "welcome.title": "Every line you've highlighted, in one place",
@@ -322,7 +321,6 @@ const strings = {
   "settings.link_privacy": "Privacy",
   "settings.link_desktop": "Desktop app for Kobo backups",
   "settings.link_source": "Source code",
-  "settings.made_by": "Made by",
 
   "vocab.sub": "looked up on your Kindle",
   "vocab.anki": "Anki flashcards",

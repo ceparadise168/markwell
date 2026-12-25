@@ -14,7 +14,7 @@ import {
 } from "./state.js";
 import { sourceName } from "./components.js";
 import { sampleBooks } from "./sample.js";
-import { pagePath, wisemeldUrl } from "./site-map.js";
+import { pagePath } from "./site-map.js";
 import { homeView } from "./views/home.js";
 import { welcomeView, importView } from "./views/import.js";
 import { libraryView, bookView } from "./views/library.js";
@@ -288,7 +288,6 @@ function shell(current, view) {
             <a class="side-link side-words" href="#/vocab" aria-label="${t("nav.vocab")}"${here("vocab")}>${ICON.vocab}<span>${t("nav.vocab")}</span></a>` : ""}
           <a class="side-link" href="#/settings" aria-label="${t("nav.settings")}"${here("settings")}>${ICON.settings}<span>${t("nav.settings")}</span></a>
           <p class="side-private">${ICON.shield}<span>${t("privacy.badge")}</span></p>
-          <a class="side-credit" href="${wisemeldUrl("app_sidebar", locale())}" target="_blank" rel="noopener">${t("credit.by_wisemeld")}</a>
         </div>
       </header>
       <main id="main" class="main" tabindex="-1">

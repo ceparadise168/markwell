@@ -107,8 +107,8 @@ curl -sI https://markwell.page/app/vendor/sql-wasm.wasm | grep -i content-type
 
 ## 六、營運者資訊
 
-`web/site.config.mjs` 的 `operator` 會顯示在每個語言的「關於」與「隱私權」
-頁。目前只有名稱、網址與聯絡信箱。**網站開始有廣告收入之後**，德國
+`web/site.config.mjs` 的 `operator` 是網站的製作者與營運者：每一頁的頁尾
+會署名，「關於」與「隱私權」頁會列出聯絡方式。目前只有姓名、網址與聯絡信箱。**網站開始有廣告收入之後**，德國
 （Impressum，§ 5 DDG）、法國（mentions légales）與荷蘭的法規都要求公開
 實際的營運者名稱、郵寄地址與負責人，請在開啟廣告的同一個 PR 補上：
 
@@ -129,11 +129,6 @@ operator: {
 用的是 Cloudflare Web Analytics（不放 Cookie）。Token 在
 `web/site.config.mjs` 的 `analytics.cloudflareToken`，只會載入在內容頁；
 工具（`/app/`）不載入任何第三方程式。把 token 清空並重新建置就會關閉。
-
-導向 WiseMeld 的連結都帶有 `utm_source=markwell`，`utm_campaign` 標示
-點擊位置（`footer`、`article_end`、`home_end`、`content`、`operator`、
-`app_sidebar`、`app_settings`），`utm_content` 是語言，可以在 WiseMeld 那邊的統計直接看出
-哪個語言、哪個位置帶來訪客。
 
 ## 八、換網域
 

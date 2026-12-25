@@ -27,7 +27,7 @@ export default mapStrings({
       tools: "Outils", guides: "Guides", about: "À propos", languages: "Langues",
       app: "L’application", desktop: "Application de bureau pour Kobo", kindle: "Exporter ses surlignements Kindle", kobo: "Exporter ses annotations Kobo",
       tolino: "Exporter ses notes tolino", readwise: "Alternative à Readwise", aboutLink: "À propos et mentions légales", privacy: "Confidentialité",
-      source: "Code source", support: "Offrir un café", made: "Conçu par", rights: "L’application est gratuite et open source (MIT).",
+      source: "Code source", support: "Offrir un café", made: "Conçu par {name}", rights: "L’application est gratuite et open source (MIT).",
     },
     updated: "Mis à jour le", minutes: "{n} min de lecture", toc: "Sur cette page", related: "À lire ensuite", ad: "Publicité",
     faq: "Questions fréquentes",
@@ -43,11 +43,6 @@ export default mapStrings({
     },
     share: { label: "Partager cette page", native: "Partager", copy: "Copier le lien", copied: "Lien copié", email: "E-mail" },
     langHint: "Lire cette page en français",
-    madeby: {
-      kicker: "Qui fait Markwell",
-      body: "Markwell est un projet de WiseMeld Technologies. WiseMeld étudie la façon dont le travail se fait réellement et en tire des outils précis, pensés pour un usage clair.",
-      cta: "Découvrir WiseMeld",
-    },
     download: { mac: "Télécharger pour macOS", windows: "Télécharger pour Windows", all: "Tous les téléchargements" },
     notFound: { title: "Cette page s’est égarée", body: "L’adresse a peut-être changé, ou la page n’a jamais existé. Vos surlignements vont bien : ils n’ont jamais quitté votre appareil.", home: "Retour à l’accueil" },
   },
@@ -587,7 +582,7 @@ Il repose sur une idée têtue : ce que vous lisez ne regarde que vous. L’appl
 
 ## Qui le fait
 
-Markwell est développé et maintenu par Eric Tu. C’est un projet de [WiseMeld Technologies](wisemeld:), un studio qui étudie la façon dont le travail se fait réellement, puis en tire des systèmes précis, pensés pour un usage clair. Sa devise : *Driven by Human. AI in the Loop.* Markwell applique cette démarche à quelque chose de petit et de personnel : la lecture.
+Markwell est développé et maintenu par Eric Tu. Le code source est public, sur [GitHub](repo:).
 
 ## Comment il reste gratuit
 
@@ -633,7 +628,7 @@ Hébergeur : Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, Ét
 
 ## Liens vers d’autres sites
 
-Les pages de ce site renvoient vers Amazon, Kobo, GitHub, Ko-fi, WiseMeld et d’autres. Leurs propres politiques de confidentialité s’appliquent dès que vous suivez un lien.
+Les pages de ce site renvoient vers Amazon, Kobo, GitHub, Ko-fi et d’autres. Leurs propres politiques de confidentialité s’appliquent dès que vous suivez un lien.
 
 ## Vos droits
 

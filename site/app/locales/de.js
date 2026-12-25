@@ -29,7 +29,6 @@ export default {
 
   "privacy.badge": "Bleibt auf diesem Gerät",
   "privacy.note": "Deine Datei wird hier im Browser gelesen. Nichts wird hochgeladen, und es gibt kein Konto.",
-  "credit.by_wisemeld": "Ein Projekt von WiseMeld",
   "storage.failed": "Dieser Browser hat das Speichern deiner Bibliothek abgelehnt (privates Fenster?). Lade ein Backup herunter, bevor du den Tab schließt.",
 
   "welcome.title": "Alles, was du je markiert hast, an einem Ort",
@@ -317,7 +316,6 @@ export default {
   "settings.link_privacy": "Datenschutz",
   "settings.link_desktop": "Desktop-App für Kobo-Backups",
   "settings.link_source": "Quellcode",
-  "settings.made_by": "Gemacht von",
 
   "vocab.sub": "auf deinem Kindle nachgeschlagen",
   "vocab.anki": "Anki-Karteikarten",

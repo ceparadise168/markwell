@@ -30,8 +30,6 @@ noscript { display: block; max-width: 560px; margin: 18vh auto; padding: 0 24px;
 .side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 4px; }
 .side-private { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; padding: 0 12px; font-size: .82rem; color: var(--ink-faint); }
 .side-private .ico { width: 16px; height: 16px; color: var(--accent-ink); }
-.side-credit { padding: 2px 12px; font-size: .82rem; color: var(--ink-faint); text-decoration: none; }
-.side-credit:hover { color: var(--accent-ink); text-decoration: underline; }
 .lang-pick { display: block; padding: 0 2px; }
 
 .main { min-width: 0; padding: clamp(22px, 4vw, 44px) clamp(18px, 4vw, 48px) 96px; }
@@ -56,7 +54,7 @@ noscript { display: block; max-width: 560px; margin: 18vh auto; padding: 0 24px;
 }
 .shell-empty .brand { padding: 4px 0; }
 .shell-empty .side-foot { margin: 0; flex-direction: row; align-items: center; gap: 4px; }
-.shell-empty .side-private, .shell-empty .side-credit { display: none; }
+.shell-empty .side-private { display: none; }
 .shell-empty .side-link span { display: none; }
 .shell-empty .main { padding-top: clamp(8px, 3vw, 28px); }
 
@@ -71,7 +69,7 @@ noscript { display: block; max-width: 560px; margin: 18vh auto; padding: 0 24px;
   .nav { display: none; }
   .side-add { margin: 0; min-height: 40px; padding: 6px 14px; }
   .side-foot { margin: 0; flex-direction: row; align-items: center; }
-  .side-foot .side-link span, .side-private, .side-credit { display: none; }
+  .side-foot .side-link span, .side-private { display: none; }
   .side-link { padding: 8px 10px; }
   .side-words { display: flex; }
   .main { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
@@ -291,7 +289,6 @@ noscript { display: block; max-width: 560px; margin: 18vh auto; padding: 0 24px;
 .settings .panel .select { min-width: 220px; }
 .settings .btn-row { margin-top: 14px; }
 .links { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 6px; }
-.made-by { font-family: var(--font-read); font-size: 1.05rem; margin: 0 0 6px; }
 .vocab { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 8px; }
 .vocab li { padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); }
 .vocab p { margin: 0; }

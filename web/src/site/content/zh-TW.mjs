@@ -16,7 +16,7 @@ export default {
       tools: "工具", guides: "教學", about: "關於", languages: "語言",
       app: "劃線整理工具", desktop: "Kobo 桌面備份版", kindle: "匯出 Kindle 劃線", kobo: "匯出 Kobo 劃線",
       tolino: "匯出 tolino 筆記", readwise: "Readwise 替代方案", aboutLink: "關於 Markwell", privacy: "隱私權",
-      source: "原始碼", support: "請我喝杯咖啡", made: "製作：", rights: "工具免費，並以 MIT 授權開放原始碼。",
+      source: "原始碼", support: "請我喝杯咖啡", made: "製作：{name}", rights: "工具免費，並以 MIT 授權開放原始碼。",
     },
     updated: "更新於", minutes: "閱讀約 {n} 分鐘", toc: "本頁內容", related: "延伸閱讀", ad: "廣告",
     faq: "常見問題",
@@ -32,11 +32,6 @@ export default {
     },
     share: { label: "分享這一頁", native: "分享", copy: "複製連結", copied: "連結已複製", email: "Email" },
     langHint: "閱讀繁體中文版",
-    madeby: {
-      kicker: "誰做了 Markwell",
-      body: "Markwell 是 WiseMeld Technologies 的作品。WiseMeld 研究工作實際上是怎麼進行的，再把這份理解做成精準、有目的的工具。",
-      cta: "認識 WiseMeld",
-    },
     download: { mac: "下載 macOS 版", windows: "下載 Windows 版", all: "所有下載" },
     notFound: { title: "這一頁走失了", body: "網址可能改過，或是這一頁從來不存在。你的劃線沒事，它們一直都在你自己的裝置上。", home: "回到首頁" },
   },
@@ -576,7 +571,7 @@ Markwell 不會在背景安裝任何東西：沒有服務、沒有帳號、沒�
 
 ## 誰做的
 
-Markwell 由 Eric Tu 開發與維護，是 [WiseMeld Technologies](wisemeld:) 的專案。WiseMeld 是一間工作室：先研究工作實際上是怎麼進行的，再把這份理解做成精準、有目的的系統。它的座右銘是 *Driven by Human. AI in the Loop.* 而 Markwell，是把同一套做法用在一件小而私人的事情上：閱讀。
+Markwell 由 Eric Tu 開發與維護，程式碼公開在 [GitHub](repo:) 上。
 
 {{operator}}
 
@@ -611,7 +606,7 @@ Markwell 由 Eric Tu 開發與維護，是 [WiseMeld Technologies](wisemeld:) �
 
 ## 連到其他網站的連結
 
-這裡的頁面會連到 Amazon、Kobo、GitHub、Ko-fi、WiseMeld 等網站。點進連結之後，適用的是對方的隱私權政策。
+這裡的頁面會連到 Amazon、Kobo、GitHub、Ko-fi 等網站。點進連結之後，適用的是對方的隱私權政策。
 
 ## 你的權利
 

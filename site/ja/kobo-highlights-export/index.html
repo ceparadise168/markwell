@@ -33,7 +33,7 @@
 <script type="module" src="/assets/site.js"></script>
 
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Kobo のハイライトとメモを書き出す方法","description":"楽天 Kobo の端末からハイライトとメモを書き出す方法。ほかのストアの本や自分で入れた EPUB も含められる KoboReader.sqlite のほか、公式の書き出しと隠し設定も解説します。","inLanguage":"ja","mainEntityOfPage":"https://markwell.page/ja/kobo-highlights-export/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"publisher":{"@type":"Organization","name":"WiseMeld Technologies","url":"https://wisemeld.com/"},"image":"https://markwell.page/img/og/ja.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Kobo のハイライトとメモを書き出す方法","description":"楽天 Kobo の端末からハイライトとメモを書き出す方法。ほかのストアの本や自分で入れた EPUB も含められる KoboReader.sqlite のほか、公式の書き出しと隠し設定も解説します。","inLanguage":"ja","mainEntityOfPage":"https://markwell.page/ja/kobo-highlights-export/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/ja.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/ja/"},{"@type":"ListItem","position":2,"name":"Kobo のハイライトを書き出す","item":"https://markwell.page/ja/kobo-highlights-export/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"KoboReader.sqlite はどこにありますか？","acceptedAnswer":{"@type":"Answer","text":"Kobo のストレージのいちばん上の階層にある、隠しフォルダ .kobo の中です。フォルダが見えない場合は、先に隠しファイルを表示してください。"}},{"@type":"Question","name":"KoboReader.sqlite をウェブサイトで開いても安全ですか？","acceptedAnswer":{"@type":"Answer","text":"Markwell は、WebAssembly にコンパイルした SQLite を使い、ブラウザのメモリ上でファイルのコピーを開きます。読み取るだけです。何もアップロードされず、Kobo 本体のファイルにも触れません。"}},{"@type":"Question","name":"自分で入れた EPUB や、図書館で借りた本にも対応していますか？","acceptedAnswer":{"@type":"Answer","text":"はい。データベースには、入手先にかかわらず、端末上のすべての EPUB と KEPUB のハイライトが入っています。手書きやスタイラスのマークアップは、文字ではなく図として保存されているため、含まれません。"}},{"@type":"Question","name":"Kobo アプリで引いたハイライトは？","acceptedAnswer":{"@type":"Answer","text":"Kobo ストアで購入した本のハイライトは、端末と同期されます。端末に届いていれば、方法 1 で読み出せます。"}},{"@type":"Question","name":"Kobo の中身が変わってしまうことはありませんか？","acceptedAnswer":{"@type":"Answer","text":"ありません。Markwell が端末やファイルに書き込むことは、いっさいありません。"}}]}</script>
 </head>
@@ -106,12 +106,6 @@
   <button class="chip" type="button" data-copy-link data-done="リンクをコピーしました">リンクをコピー</button>
 </div>
     
-    <aside class="madeby">
-  <p class="madeby-kicker">Markwell をつくっている人</p>
-  <p class="madeby-body">Markwell は WiseMeld Technologies のプロジェクトです。WiseMeld は、仕事が実際にどう進むのかを観察し、その理解を、目的のはっきりした精密な道具に仕立てています。</p>
-  <p><a class="btn btn-small" href="https://wisemeld.com/?utm_source=markwell&amp;utm_medium=referral&amp;utm_campaign=article_end&amp;utm_content=ja" target="_blank" rel="noopener">WiseMeld を見る →</a></p>
-  <p class="madeby-motto" lang="en">Driven by Human. AI in the Loop.</p>
-</aside>
     <nav class="related" aria-label="あわせて読みたい"><h2>あわせて読みたい</h2><ul>
 <li><a href="/ja/kindle-highlights-export/"><span class="related-title">Kindle のハイライトとメモを書き出す方法</span><span class="related-desc">Kindle のハイライトとメモを取り出す方法を、手順つきで解説します。My Clippings.txt、メールでのエクスポート、Kindle アプリ。どれも読み込める無料ツールも紹介。</span></a></li>
 <li><a href="/ja/kindle-highlights-to-obsidian/"><span class="related-title">Kindle や Kobo のハイライトを Obsidian に取り込む方法</span><span class="related-desc">Kindle や Kobo のハイライトを、Obsidian 用の整った Markdown ノートにします。1 冊につき 1 ノート、プロパティ、章、自分のメモつき。プラグインは不要です。</span></a></li>
@@ -125,7 +119,7 @@
     <div class="foot-brand">
       <a class="brand" href="/ja/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
       <p class="foot-tagline">読んだ言葉を、心に刻む。</p>
-      <p class="foot-made">制作： <a href="https://wisemeld.com/?utm_source=markwell&amp;utm_medium=referral&amp;utm_campaign=footer&amp;utm_content=ja" target="_blank" rel="noopener">WiseMeld Technologies</a><br><span class="foot-motto" lang="en">Driven by Human. AI in the Loop.</span></p>
+      <p class="foot-made">制作：<a href="https://github.com/ceparadise168" target="_blank" rel="noopener">Eric Tu</a></p>
     </div>
     <nav class="foot-col" aria-label="ツール"><h2>ツール</h2><ul>
       <li><a href="/app/?lang=ja">ハイライト整理アプリ</a></li>
@@ -144,7 +138,7 @@
     </ul></nav>
   </div>
   <nav class="foot-langs" aria-label="言語"><ul><li><a href="/kobo-highlights-export/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/kobo-highlights-export/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><span aria-current="true" lang="ja">日本語</span></li><li><a href="/ko/kobo-highlights-export/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li><li><a href="/de/kobo-markierungen-exportieren/" hreflang="de" lang="de" data-lang-link="de">Deutsch</a></li><li><a href="/fr/exporter-annotations-kobo/" hreflang="fr" lang="fr" data-lang-link="fr">Français</a></li><li><a href="/nl/kobo-aantekeningen-exporteren/" hreflang="nl" lang="nl" data-lang-link="nl">Nederlands</a></li></ul></nav>
-  <p class="foot-legal">© 2026 WiseMeld Technologies · アプリは無料で、オープンソース（MIT ライセンス）です。</p>
+  <p class="foot-legal">© 2026 Eric Tu · アプリは無料で、オープンソース（MIT ライセンス）です。</p>
 </footer>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <aside id="lang-hint" class="lang-hint" aria-label="言語" hidden></aside>

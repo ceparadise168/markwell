@@ -42,12 +42,12 @@ export default {
      console gives you). Optional when the domain is verified through DNS. */
   verification: { google: "", bing: "" },
 
-  /* Who runs the site — shown on About and Privacy, and required by law for
-     the German pages (Impressum, § 5 DDG) once `address` is filled in. */
+  /* Who makes and runs the site — credited in the footer, shown on About and
+     Privacy, and required by law for the German pages (Impressum, § 5 DDG)
+     once `address` is filled in. */
   operator: {
-    name: "WiseMeld Technologies",
-    url: "https://wisemeld.com/",
-    tagline: "Driven by Human. AI in the Loop.",
+    name: "Eric Tu",
+    url: "https://github.com/ceparadise168",   // where the name links to
     address: "",          // full postal address, lines separated by "\n"
     email: "hi@markwell.page",   // a contact address that may be published
     representative: "",   // the person responsible for the content

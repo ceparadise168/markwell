@@ -17,7 +17,7 @@ export default {
       tools: "ツール", guides: "ガイド", about: "このサイトについて", languages: "言語",
       app: "ハイライト整理アプリ", desktop: "Kobo 用デスクトップアプリ", kindle: "Kindle のハイライトを書き出す", kobo: "Kobo のハイライトを書き出す",
       tolino: "tolino のメモを書き出す", readwise: "Readwise の代わりに", aboutLink: "Markwell について", privacy: "プライバシー",
-      source: "ソースコード", support: "コーヒーをおごる", made: "制作：", rights: "アプリは無料で、オープンソース（MIT ライセンス）です。",
+      source: "ソースコード", support: "コーヒーをおごる", made: "制作：{name}", rights: "アプリは無料で、オープンソース（MIT ライセンス）です。",
     },
     updated: "更新日", minutes: "約 {n} 分で読めます", toc: "このページの内容", related: "あわせて読みたい", ad: "広告",
     faq: "よくある質問",
@@ -33,11 +33,6 @@ export default {
     },
     share: { label: "このページを共有", native: "共有", copy: "リンクをコピー", copied: "リンクをコピーしました", email: "メール" },
     langHint: "このページを日本語で読む",
-    madeby: {
-      kicker: "Markwell をつくっている人",
-      body: "Markwell は WiseMeld Technologies のプロジェクトです。WiseMeld は、仕事が実際にどう進むのかを観察し、その理解を、目的のはっきりした精密な道具に仕立てています。",
-      cta: "WiseMeld を見る",
-    },
     download: { mac: "macOS 版をダウンロード", windows: "Windows 版をダウンロード", all: "すべてのダウンロード" },
     notFound: { title: "このページは見つかりませんでした", body: "アドレスが変わったか、もともと存在しないページかもしれません。ハイライトは無事です。ずっとあなたの端末の中にあります。", home: "最初のページへ" },
   },
@@ -577,7 +572,7 @@ Markwell は、バックグラウンドに何もインストールしません�
 
 ## 誰が作っているのか
 
-Markwell は Eric Tu が開発し、保守しています。[WiseMeld Technologies](wisemeld:) のプロジェクトです。WiseMeld は、仕事が実際にどう進むのかを観察し、その理解を、目的のはっきりした精密な仕組みに仕立てるスタジオで、*Driven by Human. AI in the Loop.* を掲げています。Markwell は、その姿勢を、読書という小さく個人的なことに向けたものです。
+Markwell は Eric Tu が開発し、保守しています。ソースコードは [GitHub](repo:) で公開しています。
 
 {{operator}}
 
@@ -612,7 +607,7 @@ Markwell は Eric Tu が開発し、保守しています。[WiseMeld Technologi
 
 ## ほかのサイトへのリンク
 
-このサイトのページは、Amazon、Kobo、GitHub、Ko-fi、WiseMeld などへリンクしています。リンク先では、それぞれのプライバシーポリシーが適用されます。
+このサイトのページは、Amazon、Kobo、GitHub、Ko-fi などへリンクしています。リンク先では、それぞれのプライバシーポリシーが適用されます。
 
 ## あなたの権利
 

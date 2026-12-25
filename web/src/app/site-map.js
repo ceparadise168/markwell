@@ -12,7 +12,6 @@
 
 export const ORIGIN = "https://markwell.page";
 export const REPO = "https://github.com/ceparadise168/markwell";
-export const WISEMELD = "https://wisemeld.com/";
 
 export const SITE_LOCALES = [
   { code: "en", prefix: "", name: "English", og: "en_US" },
@@ -63,11 +62,4 @@ export function pagePath(locale, page) {
 /** The app, opened in a given interface language. */
 export function appPath(locale, route = "") {
   return `/app/?lang=${encodeURIComponent(locale)}${route ? "#" + route : ""}`;
-}
-
-/** A link to WiseMeld that says where on Markwell it was clicked. */
-export function wisemeldUrl(placement, locale) {
-  const q = new URLSearchParams({ utm_source: "markwell", utm_medium: "referral", utm_campaign: placement });
-  if (locale) q.set("utm_content", locale);
-  return WISEMELD + "?" + q.toString();
 }

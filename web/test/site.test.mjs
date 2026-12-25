@@ -156,23 +156,24 @@ test("the privacy page says what is true for the build it is in", () => {
   }
 });
 
-test("every link to WiseMeld says where the visit came from", () => {
-  const placements = new Set(["footer", "article_end", "home_end", "content", "operator"]);
+test("every page says who makes Markwell, and links out without a tracking tag", () => {
+  const { name, url, email } = siteConfig.operator;
   for (const p of pages) {
     const html = read("off", p.rel);
-    const links = (html.match(/href="https:\/\/wisemeld\.com\/[^"]*"/g) || []).map((m) => new URL(decode(m.slice(6, -1))));
-    assert.ok(links.length >= 1, `${p.rel}: no link to WiseMeld`);
-    for (const url of links) {
-      assert.equal(url.searchParams.get("utm_source"), "markwell", p.rel);
-      assert.equal(url.searchParams.get("utm_medium"), "referral", p.rel);
-      assert.ok(placements.has(url.searchParams.get("utm_campaign")), `${p.rel}: ${url.search}`);
-      assert.equal(url.searchParams.get("utm_content"), p.locale, p.rel);
+    const credit = (html.match(/<p class="foot-made">[\s\S]*?<\/p>/) || [""])[0];
+    assert.ok(credit.includes(`<a href="${url}" target="_blank" rel="noopener">${name}</a>`), `${p.rel}: the footer does not credit ${name}`);
+    assert.ok(html.includes(`© 2026 ${name} ·`), `${p.rel}: no copyright line`);
+    if (p.id === "about" || p.id === "privacy") {
+      const card = (html.match(/<address class="operator">[\s\S]*?<\/address>/) || [""])[0];
+      assert.ok(card.includes(`<strong>${name}</strong>`), `${p.rel}: does not say who is responsible`);
+      assert.ok(card.includes(`mailto:${email}`), `${p.rel}: no way to write to them`);
     }
-    const campaigns = links.map((u) => u.searchParams.get("utm_campaign"));
-    assert.ok(campaigns.includes("footer"), `${p.rel}: no footer credit`);
-    if (p.id === "home") assert.ok(campaigns.includes("home_end"), `${p.rel}: no "who makes Markwell" block`);
-    if (carriesAds(on, p.id)) assert.ok(campaigns.includes("article_end"), `${p.rel}: no "who makes Markwell" block`);
-    assert.doesNotMatch(html, /href="https?:\/\/(www\.)?wisemeld\.com\/?"/, `${p.rel}: an untagged WiseMeld link`);
+    // A reader who follows a link away from here is not announced to the other site.
+    for (const m of html.matchAll(/href="(https?:\/\/[^"]*)"/g)) {
+      const target = new URL(decode(m[1]));
+      if (target.origin === ORIGIN) continue;
+      for (const key of target.searchParams.keys()) assert.doesNotMatch(key, /^utm_/, `${p.rel}: ${m[1]}`);
+    }
   }
 });
 
@@ -207,6 +208,11 @@ test("structured data parses and describes the page it is on", () => {
       }
     }
     assert.ok(types.length === new Set(types).size, `${p.rel}: the same type twice`);
+    // whoever a block names as author or publisher is the person in site.config.mjs
+    for (const who of blocks.flatMap((b) => [b.author, b.publisher]).filter(Boolean)) {
+      assert.deepEqual(who, { "@type": "Person", name: siteConfig.operator.name, url: siteConfig.operator.url }, p.rel);
+    }
+    assert.ok(blocks.some((b) => b.publisher), `${p.rel}: structured data names no publisher`);
   }
 });
 

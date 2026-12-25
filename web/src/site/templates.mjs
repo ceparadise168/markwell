@@ -1,7 +1,7 @@
 /* Markwell site — page templates. Pure functions from (content, config) to
    HTML strings; build.mjs decides which pages exist and writes the files. */
 
-import { ORIGIN, REPO, SITE_LOCALES, PAGES, pagePath, hasPage, appPath, wisemeldUrl, siteLocale } from "../app/site-map.js";
+import { ORIGIN, REPO, SITE_LOCALES, PAGES, pagePath, hasPage, appPath, siteLocale } from "../app/site-map.js";
 import { esc, render as md, inline, readingMinutes } from "./md.mjs";
 
 export const VERSION = "1.0.0";
@@ -26,7 +26,6 @@ export function linker(locale) {
     if (target === "app:") return { href: appPath(locale) };
     if (target === "app:sample") return { href: `/app/?lang=${locale}&sample=1` };
     if (target.startsWith("app:")) return { href: appPath(locale, target.slice(4)) };
-    if (target === "wisemeld:") return { href: wisemeldUrl("content", locale), external: true };
     if (target === "repo:") return { href: REPO, external: true };
     if (/^https:\/\//.test(target)) return { href: target, external: true };
     if (/^mailto:/.test(target)) return { href: target };
@@ -138,7 +137,7 @@ function footer(ctx) {
     <div class="foot-brand">
       <a class="brand" href="${pagePath(locale, "home")}">${LOGO}<span class="brand-name">Markwell</span></a>
       <p class="foot-tagline">${esc(ui.tagline)}</p>
-      <p class="foot-made">${esc(ui.foot.made)} <a href="${esc(wisemeldUrl("footer", locale))}" target="_blank" rel="noopener">${esc(op.name)}</a><br><span class="foot-motto" lang="en">${esc(op.tagline)}</span></p>
+      <p class="foot-made">${esc(ui.foot.made).replace("{name}", `<a href="${esc(op.url)}" target="_blank" rel="noopener">${esc(op.name)}</a>`)}</p>
     </div>
     <nav class="foot-col" aria-label="${esc(ui.foot.tools)}"><h2>${esc(ui.foot.tools)}</h2><ul>
       <li><a href="${appPath(locale)}">${esc(ui.foot.app)}</a></li>
@@ -221,7 +220,8 @@ function faqLd(faq, link) {
   };
 }
 
-const publisher = (config) => ({ "@type": "Organization", name: config.operator.name, url: config.operator.url });
+/** The person behind the site, as structured data: its author and its publisher. */
+const maker = (config) => ({ "@type": "Person", name: config.operator.name, url: config.operator.url });
 
 function related(ctx, ids) {
   const { locale, ui, pages } = ctx;
@@ -266,17 +266,6 @@ function shareRow(ctx, title) {
 </div>`;
 }
 
-/** The one place a page says who is behind Markwell. `placement` tells WiseMeld's own statistics where the visit came from. */
-function madeBy(ctx, placement = "article_end") {
-  const { ui, config, locale } = ctx;
-  return `<aside class="madeby">
-  <p class="madeby-kicker">${esc(ui.madeby.kicker)}</p>
-  <p class="madeby-body">${esc(ui.madeby.body)}</p>
-  <p><a class="btn btn-small" href="${esc(wisemeldUrl(placement, locale))}" target="_blank" rel="noopener">${esc(ui.madeby.cta)} →</a></p>
-  <p class="madeby-motto" lang="en">${esc(config.operator.tagline)}</p>
-</aside>`;
-}
-
 /* The "updated" date, written out by hand rather than with Intl, so the
    committed pages do not change with the locale data of whichever Node
    version happens to build them. */
@@ -309,7 +298,7 @@ export function renderHome(ctx) {
     "@context": "https://schema.org", "@type": "WebApplication", name: "Markwell", url: abs(pagePath(locale, "home")),
     applicationCategory: "UtilitiesApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript",
     inLanguage: siteLocale(locale).code, description: p.description, isAccessibleForFree: true,
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: publisher(config),
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: maker(config),
   }, faqLd(p.faq, link)];
 
   const feature = (f) => `<li class="feature"><h3>${esc(f.title)}</h3><p>${inline(f.body, link)}</p></li>`;
@@ -386,7 +375,6 @@ ${header(ctx)}
       </p>
       <p class="muted">${inline(p.closing.desktop, link)}</p>
       ${shareRow(ctx, p.title)}
-      ${madeBy(ctx, "home_end")}
     </div>
   </section>
 </main>
@@ -421,7 +409,7 @@ export function renderArticle(ctx) {
     "@context": "https://schema.org", "@type": plain ? "WebPage" : "Article",
     headline: p.h1, description: p.description, inLanguage: siteLocale(locale).code,
     mainEntityOfPage: url, dateModified: config.updated, datePublished: p.published || config.updated,
-    author: publisher(config), publisher: publisher(config), image: abs(`/img/og/${siteLocale(locale).prefix || "en"}.png`),
+    author: maker(config), publisher: maker(config), image: abs(`/img/og/${siteLocale(locale).prefix || "en"}.png`),
   }, {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: [
@@ -451,7 +439,6 @@ ${withFirstAd(body.html, adSlot(ctx, "top"))}
     ${p.faq && !/\{\{faq\}\}/.test(p.body) ? slots.faq : ""}
     ${plain ? "" : shareRow(ctx, p.title)}
     ${adSlot(ctx, "end")}
-    ${plain ? "" : madeBy(ctx)}
     ${related(ctx, p.related)}
   </article>
 </main>
@@ -468,7 +455,7 @@ function operatorHtml(ctx) {
     op.representative && esc(op.representative),
     ...(op.address ? op.address.split("\n").map(esc) : []),
     op.email && `<a href="mailto:${esc(op.email)}">${esc(op.email)}</a>`,
-    `<a href="${esc(wisemeldUrl("operator", ctx.locale))}" target="_blank" rel="noopener">${esc(op.url.replace(/^https:\/\/|\/$/g, ""))}</a>`,
+    `<a href="${esc(op.url)}" target="_blank" rel="noopener">${esc(op.url.replace(/^https:\/\/|\/$/g, ""))}</a>`,
   ].filter(Boolean);
   return `<address class="operator">${lines.join("<br>")}</address>`;
 }

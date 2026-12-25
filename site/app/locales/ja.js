@@ -23,7 +23,6 @@ export default {
 
   "privacy.badge": "データはこの端末の中だけ",
   "privacy.note": "ファイルはこのブラウザの中で読み込まれます。アップロードもアカウント登録もありません。",
-  "credit.by_wisemeld": "WiseMeld のプロジェクト",
   "storage.failed": "ブラウザがライブラリの保存を拒否しました（プライベートウィンドウかもしれません）。タブを閉じる前にバックアップをダウンロードしてください。",
 
   "welcome.title": "これまでのハイライトを、ひとつの場所に",
@@ -309,7 +308,6 @@ export default {
   "settings.link_privacy": "プライバシー",
   "settings.link_desktop": "Kobo バックアップ用デスクトップアプリ",
   "settings.link_source": "ソースコード",
-  "settings.made_by": "制作",
 
   "vocab.sub": "Kindle で調べた単語",
   "vocab.anki": "Anki の暗記カード",

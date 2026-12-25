@@ -19,7 +19,7 @@ export default {
       tools: "도구", guides: "안내", about: "소개", languages: "언어",
       app: "하이라이트 앱", desktop: "Kobo용 데스크톱 앱", kindle: "킨들 하이라이트 내보내기", kobo: "코보 하이라이트 내보내기",
       tolino: "tolino 메모 내보내기", readwise: "Readwise 대안", aboutLink: "Markwell 소개", privacy: "개인정보 보호",
-      source: "소스 코드", support: "커피 한 잔 사기", made: "만든 곳", rights: "앱은 무료이며 오픈 소스(MIT)입니다.",
+      source: "소스 코드", support: "커피 한 잔 사기", made: "만든 사람: {name}", rights: "앱은 무료이며 오픈 소스(MIT)입니다.",
     },
     updated: "최종 수정", minutes: "읽는 데 {n}분", toc: "이 글의 순서", related: "이어서 읽기", ad: "광고",
     faq: "자주 묻는 질문",
@@ -35,11 +35,6 @@ export default {
     },
     share: { label: "이 페이지 공유", native: "공유", copy: "링크 복사", copied: "링크를 복사했습니다", email: "이메일" },
     langHint: "이 페이지를 한국어로 읽기",
-    madeby: {
-      kicker: "Markwell을 만드는 곳",
-      body: "Markwell은 WiseMeld Technologies의 프로젝트입니다. WiseMeld는 일이 실제로 어떻게 이루어지는지 들여다보고, 그 이해를 목적이 분명하고 정밀한 도구로 만듭니다.",
-      cta: "WiseMeld 방문하기",
-    },
     download: { mac: "macOS용 다운로드", windows: "Windows용 다운로드", all: "모든 다운로드" },
     notFound: { title: "이 페이지는 자리를 비웠습니다", body: "주소가 바뀌었거나 처음부터 없던 페이지일 수 있습니다. 하이라이트는 무사합니다. 기기 밖으로 나간 적이 없으니까요.", home: "처음으로 돌아가기" },
   },
@@ -589,7 +584,7 @@ Markwell은 백그라운드에 아무것도 설치하지 않습니다. 상주 �
 
 ## 누가 만드나
 
-Markwell은 Eric Tu가 만들고 관리하며, [WiseMeld Technologies](wisemeld:)의 프로젝트입니다. WiseMeld는 일이 실제로 어떻게 이루어지는지 들여다보고, 그 이해를 목적이 분명하고 정밀한 시스템으로 만드는 스튜디오입니다. 내건 말은 *Driven by Human. AI in the Loop.* 입니다. Markwell은 그 태도를 독서라는 작고 개인적인 일에 적용한 것입니다.
+Markwell은 Eric Tu가 만들고 관리합니다. 소스 코드는 [GitHub](repo:)에 공개되어 있습니다.
 
 {{operator}}
 
@@ -624,7 +619,7 @@ Markwell은 Eric Tu가 만들고 관리하며, [WiseMeld Technologies](wisemeld:
 
 ## 다른 사이트로 가는 링크
 
-이 사이트의 페이지에는 Amazon, Kobo, GitHub, Ko-fi, WiseMeld 등으로 가는 링크가 있습니다. 그곳에서는 각 사이트의 개인정보 처리방침이 적용됩니다.
+이 사이트의 페이지에는 Amazon, Kobo, GitHub, Ko-fi 등으로 가는 링크가 있습니다. 그곳에서는 각 사이트의 개인정보 처리방침이 적용됩니다.
 
 ## 당신의 권리
 
