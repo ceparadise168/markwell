@@ -12,7 +12,7 @@
    again — next month, with forty new highlights at the end — adds exactly the
    forty new ones and keeps every favourite the reader has marked since. */
 
-import { hash, matchKey, textKey, clean, today } from "./util.js";
+import { hash, matchKey, titleKey, textKey, clean, today } from "./util.js";
 
 export const LIBRARY_VERSION = 1;
 
@@ -20,13 +20,14 @@ export function emptyLibrary() {
   return { version: LIBRARY_VERSION, books: [], vocab: [] };
 }
 
-/* A book is matched loosely (letters and digits only), because shops and
-   devices spell one title in many ways. What a reader marked inside it is
-   matched closely: every sign of the passage counts, so two passages are
-   only ever taken for one when a reader would call them the same text. */
+/* A book is matched loosely (letters and digits, and the "+" and "#" that
+   tell C from C++ from C#), because shops and devices spell one title in
+   many ways. What a reader marked inside it is matched closely: every sign
+   of the passage counts, so two passages are only ever taken for one when a
+   reader would call them the same text. */
 
 export function bookId(title, author) {
-  return "b" + hash(matchKey(title) + "|" + matchKey(author));
+  return "b" + hash(titleKey(title) + "|" + matchKey(author));
 }
 
 /** What tells one entry of a book from the others. */

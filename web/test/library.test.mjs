@@ -97,6 +97,22 @@ test("merge: a note written after the first import arrives with the next one", (
   assert.equal(bare.books[0].highlights[0].note, "first\n\nsecond");
 });
 
+test("merge: one book spelled many ways is one book, but C, C++ and C# are three", () => {
+  const lib = emptyLibrary();
+  const by = (title, text, author = "Paul Deitel") => ({ title, author, highlights: [hl(text)] });
+  mergeBooks(lib, [
+    by("C How to Program", "A pointer holds an address."),
+    by("C++ How to Program", "A reference is an alias."),
+    by("C# How to Program", "A delegate holds a method."),
+    by("\uFF23\uFF0B\uFF0B  how to program", "Destructors run in reverse order.", "PAUL  DEITEL"),      // full-width, from another shop
+    by("Walden; or, Life in the Woods", "Simplify, simplify.", "Henry David Thoreau"),
+    by("WALDEN, or Life in the Woods", "Our life is frittered away by detail.", "Henry David Thoreau"),
+  ], "kindle");
+  assert.deepEqual(lib.books.map((b) => [b.title, b.highlights.length]), [
+    ["C How to Program", 1], ["C++ How to Program", 2], ["C# How to Program", 1], ["Walden; or, Life in the Woods", 2],
+  ]);
+});
+
 test("merge: passages that differ only in a sign, a capital or a space are all kept", () => {
   // Inside one book these are different things somebody marked. A key of
   // letters and digits alone would take each pair for one passage and drop

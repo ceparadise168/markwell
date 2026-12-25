@@ -28,6 +28,16 @@ export function matchKey(s) {
     .replace(/[^\p{L}\p{N}]+/gu, "");
 }
 
+/** A title's key: as loose as matchKey(), except for the two signs that name
+    another book. "C How to Program", "C++ How to Program" and "C# How to
+    Program" are three books by one author, not one book spelled three ways. */
+export function titleKey(s) {
+  return String(s || "")
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}+#]+/gu, "");
+}
+
 /** The key of a passage: what two copies of the same text share, whichever
     device or export each came from. Only what differs between such copies is
     folded — the composition and width of a character (NFKC), invisible
