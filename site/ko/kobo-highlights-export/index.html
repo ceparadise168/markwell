@@ -2,7 +2,6 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>코보 하이라이트 내보내기: 직접 넣은 책까지 꺼내는 3가지 방법</title>
 <meta name="description" content="코보(Kobo) 단말기의 하이라이트와 메모를 내보내는 방법. KoboReader.sqlite, Kobo 자체 내보내기, 기기에 숨겨진 옵션을 비교합니다. 직접 넣은 책도 포함됩니다.">
@@ -24,13 +23,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="google-adsense-account" content="ca-pub-3030905927579703">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/base.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="module" src="/assets/site.js"></script>
 
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"코보 하이라이트와 메모를 내보내는 방법","description":"코보(Kobo) 단말기의 하이라이트와 메모를 내보내는 방법. KoboReader.sqlite, Kobo 자체 내보내기, 기기에 숨겨진 옵션을 비교합니다. 직접 넣은 책도 포함됩니다.","inLanguage":"ko","mainEntityOfPage":"https://markwell.page/ko/kobo-highlights-export/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/ko.png"}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030905927579703" crossorigin="anonymous"></script>
+<script defer src="/assets/ads.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"코보 하이라이트와 메모를 내보내는 방법","description":"코보(Kobo) 단말기의 하이라이트와 메모를 내보내는 방법. KoboReader.sqlite, Kobo 자체 내보내기, 기기에 숨겨진 옵션을 비교합니다. 직접 넣은 책도 포함됩니다.","inLanguage":"ko","mainEntityOfPage":"https://markwell.page/ko/kobo-highlights-export/","dateModified":"2026-12-25","datePublished":"2026-12-25","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/ko.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/ko/"},{"@type":"ListItem","position":2,"name":"코보 하이라이트 내보내기","item":"https://markwell.page/ko/kobo-highlights-export/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"KoboReader.sqlite는 어디에 있나요?","acceptedAnswer":{"@type":"Answer","text":"코보 저장 공간 맨 위의 숨겨진 .kobo 폴더 안에 있습니다. 폴더가 보이지 않으면 먼저 숨김 파일 표시를 켜세요."}},{"@type":"Question","name":"KoboReader.sqlite를 웹사이트에서 열어도 안전한가요?","acceptedAnswer":{"@type":"Answer","text":"Markwell은 WebAssembly로 컴파일한 SQLite를 써서 파일의 사본을 브라우저 메모리에서 엽니다. 읽기만 합니다. 업로드되는 것은 없고 코보에 있는 파일은 건드리지 않습니다."}},{"@type":"Question","name":"직접 넣은 EPUB에서도 되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 데이터베이스에는 출처와 상관없이 기기의 모든 EPUB과 KEPUB의 하이라이트가 들어 있습니다. 손글씨와 펜 표시는 글자가 아니라 그림으로 저장되어 포함되지 않습니다."}},{"@type":"Question","name":"Kobo 앱에서 그은 하이라이트는 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"Kobo에서 산 책의 하이라이트는 단말기로 동기화됩니다. 단말기에 들어온 뒤에는 방법 1에 포함됩니다."}},{"@type":"Question","name":"코보에서 무언가 바뀌나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. Markwell은 기기에도 파일에도 아무것도 쓰지 않습니다."}}]}</script>
 </head>
@@ -50,23 +52,19 @@
     <p class="crumbs"><a href="/ko/">Markwell</a><span aria-hidden="true"> › </span><span>코보 하이라이트 내보내기</span></p>
     <h1>코보 하이라이트와 메모를 내보내는 방법</h1>
     <p class="lede">코보는 모든 하이라이트를 단말기 안의 데이터베이스 하나에 보관합니다. 몇 초면 읽을 수 있고, Kobo 자체 내보내기에서는 빠지는, Kobo에서 사지 않은 책까지 들어 있습니다.</p>
-    <p class="byline">최종 수정 <time datetime="2026-12-24">2026년 12월 24일</time> · 읽는 데 2분</p>
+    <p class="byline">최종 수정 <time datetime="2026-12-25">2026년 12월 25일</time> · 읽는 데 2분</p>
     
     <nav class="toc" aria-label="이 글의 순서"><h2>이 글의 순서</h2><ol><li><a href="#요약">요약</a></li><li><a href="#방법-1-koboreader-sqlite-추천">방법 1: KoboReader.sqlite (추천)</a></li><li><a href="#방법-2-kobo-자체-내보내기">방법 2: Kobo 자체 내보내기</a></li><li><a href="#방법-3-숨겨진-export-highlights-옵션">방법 3: 숨겨진 “Export highlights” 옵션</a></li><li><a href="#어느-방법을-쓸까">어느 방법을 쓸까</a></li><li><a href="#다음에는-어디로">다음에는 어디로</a></li></ol></nav>
     <div class="prose">
 <section class="cta-box" aria-label="파일이 이미 있나요?">
   <h2 class="cta-title">파일이 이미 있나요?</h2>
-  <p>여기에 놓으면 몇 초 만에 모든 하이라이트가 펼쳐집니다.</p>
-  <div class="dropzone dropzone-compact" data-dropzone data-app="/app/?lang=ko">
-  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
-  <p class="dropzone-title">하이라이트 파일을 여기에 놓으세요</p>
+  <p>앱을 열고 파일을 놓으면 몇 초 만에 모든 하이라이트가 펼쳐집니다.</p>
+  <div class="dropzone dropzone-compact dropzone-link" data-droplink data-app="/app/?lang=ko">
   <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
   <div class="btn-row dropzone-actions">
-    <button class="btn btn-primary btn-large" type="button" data-pick>파일 선택</button>
+    <a class="btn btn-primary btn-large" href="/app/?lang=ko" data-app-link data-returning="내 서재 열기">앱 열기</a>
     <a class="btn btn-large" href="/app/?lang=ko&amp;sample=1">샘플 서재 보기</a>
   </div>
-  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
-  <noscript><p><a href="/app/?lang=ko">앱 열기</a></p></noscript>
 </div>
 <p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>브라우저 안에서만 읽습니다. 업로드도, 가입도 없습니다.</span></p>
 </section>
@@ -132,7 +130,7 @@
       <li><a href="/ko/about/">Markwell 소개</a></li><li><a href="/ko/privacy/">개인정보 보호</a></li>
       <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">소스 코드</a></li>
       <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">커피 한 잔 사기</a></li>
-      
+      <li><button class="linklike" type="button" data-consent hidden>개인정보 및 쿠키 설정</button></li>
     </ul></nav>
   </div>
   <nav class="foot-langs" aria-label="언어"><ul><li><a href="/kobo-highlights-export/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/kobo-highlights-export/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><a href="/ja/kobo-highlights-export/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><span aria-current="true" lang="ko">한국어</span></li></ul></nav>

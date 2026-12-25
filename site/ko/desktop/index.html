@@ -2,7 +2,6 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Markwell 데스크톱: 코보 하이라이트를 오프라인으로 백업</title>
 <meta name="description" content="코보(Kobo) 하이라이트를 백업해 읽을 수 있는 서재, Markdown, CSV, Anki로 바꿔 주는 macOS·Windows용 무료 오픈 소스 앱. 클라우드도 계정도 없습니다.">
@@ -24,13 +23,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="google-adsense-account" content="ca-pub-3030905927579703">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/base.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="module" src="/assets/site.js"></script>
 
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Markwell 데스크톱","description":"코보(Kobo) 하이라이트를 백업해 읽을 수 있는 서재, Markdown, CSV, Anki로 바꿔 주는 macOS·Windows용 무료 오픈 소스 앱. 클라우드도 계정도 없습니다.","inLanguage":"ko","mainEntityOfPage":"https://markwell.page/ko/desktop/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/ko.png"}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030905927579703" crossorigin="anonymous"></script>
+<script defer src="/assets/ads.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Markwell 데스크톱","description":"코보(Kobo) 하이라이트를 백업해 읽을 수 있는 서재, Markdown, CSV, Anki로 바꿔 주는 macOS·Windows용 무료 오픈 소스 앱. 클라우드도 계정도 없습니다.","inLanguage":"ko","mainEntityOfPage":"https://markwell.page/ko/desktop/","dateModified":"2026-12-25","datePublished":"2026-12-25","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/ko.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/ko/"},{"@type":"ListItem","position":2,"name":"데스크톱 앱","item":"https://markwell.page/ko/desktop/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"데스크톱 앱은 킨들을 지원하나요?","acceptedAnswer":{"@type":"Answer","text":"아직 지원하지 않습니다. 킨들과 tolino의 하이라이트는 파일을 바로 읽는 웹 앱을 쓰세요."}},{"@type":"Question","name":"인터넷에 연결하나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 페이지를 보여 주는 상대는 내 컴퓨터뿐이며, 외부로 나가는 연결은 만들지 않습니다."}},{"@type":"Question","name":"정말 무료인가요?","acceptedAnswer":{"@type":"Answer","text":"네. MIT 라이선스의 오픈 소스입니다."}}]}</script>
 </head>
@@ -50,7 +52,7 @@
     <p class="crumbs"><a href="/ko/">Markwell</a><span aria-hidden="true"> › </span><span>데스크톱 앱</span></p>
     <h1>Markwell 데스크톱</h1>
     <p class="lede">코보의 하이라이트를 백업해 읽고, 검색하고, 오래 간직할 수 있는 서재로 만드는 macOS·Windows용 작은 앱입니다. 모든 것은 내 컴퓨터 안에서만 이루어집니다.</p>
-    <p class="byline">최종 수정 <time datetime="2026-12-24">2026년 12월 24일</time> · 읽는 데 2분</p>
+    <p class="byline">최종 수정 <time datetime="2026-12-25">2026년 12월 25일</time> · 읽는 데 2분</p>
     
     <nav class="toc" aria-label="이 글의 순서"><h2>이 글의 순서</h2><ol><li><a href="#하는-일">하는 일</a></li><li><a href="#데스크톱-앱과-웹-앱">데스크톱 앱과 웹 앱</a></li><li><a href="#처음-열-때-컴퓨터가-머뭇거린다면">처음 열 때 컴퓨터가 머뭇거린다면</a></li><li><a href="#언제든-지울-수-있습니다">언제든 지울 수 있습니다</a></li></ol></nav>
     <div class="prose">
@@ -110,7 +112,7 @@
       <li><a href="/ko/about/">Markwell 소개</a></li><li><a href="/ko/privacy/">개인정보 보호</a></li>
       <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">소스 코드</a></li>
       <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">커피 한 잔 사기</a></li>
-      
+      <li><button class="linklike" type="button" data-consent hidden>개인정보 및 쿠키 설정</button></li>
     </ul></nav>
   </div>
   <nav class="foot-langs" aria-label="언어"><ul><li><a href="/desktop/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/desktop/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><a href="/ja/desktop/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><span aria-current="true" lang="ko">한국어</span></li></ul></nav>

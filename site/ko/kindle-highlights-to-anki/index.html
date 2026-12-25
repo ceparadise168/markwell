@@ -2,7 +2,6 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>킨들 하이라이트로 Anki 카드 만들기: 원서 단어장까지 (무료)</title>
 <meta name="description" content="킨들이나 코보의 하이라이트를 Anki 암기 카드로 만듭니다. 킨들에서 찾아본 영어 단어는 예문이 붙은 단어 카드가 됩니다. 무료이고, 브라우저 안에서 끝나며, 가져오기는 클릭 두 번입니다.">
@@ -24,13 +23,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="google-adsense-account" content="ca-pub-3030905927579703">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/base.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="module" src="/assets/site.js"></script>
 
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"킨들·코보 하이라이트를 Anki 암기 카드로 만드는 방법","description":"킨들이나 코보의 하이라이트를 Anki 암기 카드로 만듭니다. 킨들에서 찾아본 영어 단어는 예문이 붙은 단어 카드가 됩니다. 무료이고, 브라우저 안에서 끝나며, 가져오기는 클릭 두 번입니다.","inLanguage":"ko","mainEntityOfPage":"https://markwell.page/ko/kindle-highlights-to-anki/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/ko.png"}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030905927579703" crossorigin="anonymous"></script>
+<script defer src="/assets/ads.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"킨들·코보 하이라이트를 Anki 암기 카드로 만드는 방법","description":"킨들이나 코보의 하이라이트를 Anki 암기 카드로 만듭니다. 킨들에서 찾아본 영어 단어는 예문이 붙은 단어 카드가 됩니다. 무료이고, 브라우저 안에서 끝나며, 가져오기는 클릭 두 번입니다.","inLanguage":"ko","mainEntityOfPage":"https://markwell.page/ko/kindle-highlights-to-anki/","dateModified":"2026-12-25","datePublished":"2026-12-25","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/ko.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/ko/"},{"@type":"ListItem","position":2,"name":"하이라이트를 Anki로","item":"https://markwell.page/ko/kindle-highlights-to-anki/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Anki의 어떤 버전이 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"최근의 데스크톱 버전이면 됩니다. 2.1.55 이상은 구분 기호, HTML 설정, 태그 열을 파일에서 읽어 오므로 가져오기가 클릭 두 번으로 끝납니다."}},{"@type":"Question","name":"휴대폰에서 가져올 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"컴퓨터에서 가져온 뒤 동기화하세요. AnkiMobile이나 AnkiDroid에 카드가 나타납니다."}},{"@type":"Question","name":"코보나 tolino의 하이라이트로도 되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 어느 단말기의 하이라이트든 내보내는 형식은 같습니다. 단어장은 킨들의 vocab.db 만 지원합니다."}},{"@type":"Question","name":"Markwell 안에도 복습 기능이 있나요?","acceptedAnswer":{"@type":"Answer","text":"있습니다. 앱에서 하루 다섯 문장씩 내 구절을 다시 읽을 수 있습니다. 일정이 잡힌 본격적인 간격 반복은 Anki가 더 잘하기 때문에 이 내보내기를 마련했습니다."}}]}</script>
 </head>
@@ -50,23 +52,19 @@
     <p class="crumbs"><a href="/ko/">Markwell</a><span aria-hidden="true"> › </span><span>하이라이트를 Anki로</span></p>
     <h1>킨들·코보 하이라이트를 Anki 암기 카드로 만드는 방법</h1>
     <p class="lede">밑줄을 그으면 공부한 기분이 듭니다. 하지만 실제로 남는 것은 떠올리려고 애쓸 때입니다. 남기고 싶은 구절과 원서에서 찾아본 단어를 Anki에 넣고, 나머지는 간격 반복에 맡기세요.</p>
-    <p class="byline">최종 수정 <time datetime="2026-12-24">2026년 12월 24일</time> · 읽는 데 1분</p>
+    <p class="byline">최종 수정 <time datetime="2026-12-25">2026년 12월 25일</time> · 읽는 데 1분</p>
     
     
     <div class="prose">
 <section class="cta-box" aria-label="파일이 이미 있나요?">
   <h2 class="cta-title">파일이 이미 있나요?</h2>
-  <p>여기에 놓으면 몇 초 만에 모든 하이라이트가 펼쳐집니다.</p>
-  <div class="dropzone dropzone-compact" data-dropzone data-app="/app/?lang=ko">
-  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
-  <p class="dropzone-title">하이라이트 파일을 여기에 놓으세요</p>
+  <p>앱을 열고 파일을 놓으면 몇 초 만에 모든 하이라이트가 펼쳐집니다.</p>
+  <div class="dropzone dropzone-compact dropzone-link" data-droplink data-app="/app/?lang=ko">
   <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
   <div class="btn-row dropzone-actions">
-    <button class="btn btn-primary btn-large" type="button" data-pick>파일 선택</button>
+    <a class="btn btn-primary btn-large" href="/app/?lang=ko" data-app-link data-returning="내 서재 열기">앱 열기</a>
     <a class="btn btn-large" href="/app/?lang=ko&amp;sample=1">샘플 서재 보기</a>
   </div>
-  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
-  <noscript><p><a href="/app/?lang=ko">앱 열기</a></p></noscript>
 </div>
 <p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>브라우저 안에서만 읽습니다. 업로드도, 가입도 없습니다.</span></p>
 </section>
@@ -122,7 +120,7 @@
       <li><a href="/ko/about/">Markwell 소개</a></li><li><a href="/ko/privacy/">개인정보 보호</a></li>
       <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">소스 코드</a></li>
       <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">커피 한 잔 사기</a></li>
-      
+      <li><button class="linklike" type="button" data-consent hidden>개인정보 및 쿠키 설정</button></li>
     </ul></nav>
   </div>
   <nav class="foot-langs" aria-label="언어"><ul><li><a href="/kindle-highlights-to-anki/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/kindle-highlights-to-anki/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><a href="/ja/kindle-highlights-to-anki/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><span aria-current="true" lang="ko">한국어</span></li></ul></nav>

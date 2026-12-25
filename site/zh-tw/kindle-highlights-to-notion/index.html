@@ -2,7 +2,6 @@
 <html lang="zh-TW">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kindle、Kobo 劃線匯入 Notion：免費、不用訂閱</title>
 <meta name="description" content="不靠付費的同步服務，也能把 Kindle 或 Kobo 的劃線放進 Notion 資料庫：用 Markwell 匯出 CSV，一分鐘匯入完成。">
@@ -24,13 +23,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="google-adsense-account" content="ca-pub-3030905927579703">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/base.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="module" src="/assets/site.js"></script>
 
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"怎麼把 Kindle、Kobo 的劃線放進 Notion？","description":"不靠付費的同步服務，也能把 Kindle 或 Kobo 的劃線放進 Notion 資料庫：用 Markwell 匯出 CSV，一分鐘匯入完成。","inLanguage":"zh-TW","mainEntityOfPage":"https://markwell.page/zh-tw/kindle-highlights-to-notion/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/zh-tw.png"}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030905927579703" crossorigin="anonymous"></script>
+<script defer src="/assets/ads.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"怎麼把 Kindle、Kobo 的劃線放進 Notion？","description":"不靠付費的同步服務，也能把 Kindle 或 Kobo 的劃線放進 Notion 資料庫：用 Markwell 匯出 CSV，一分鐘匯入完成。","inLanguage":"zh-TW","mainEntityOfPage":"https://markwell.page/zh-tw/kindle-highlights-to-notion/","dateModified":"2026-12-25","datePublished":"2026-12-25","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/zh-tw.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/zh-tw/"},{"@type":"ListItem","position":2,"name":"劃線匯入 Notion","item":"https://markwell.page/zh-tw/kindle-highlights-to-notion/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kobo 和 tolino 的劃線也可以嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。不管劃線來自哪一台閱讀器，步驟都一樣。"}},{"@type":"Question","name":"需要付費的 Notion 方案嗎？","acceptedAnswer":{"@type":"Answer","text":"不需要。CSV 匯入是免費方案就有的功能。"}},{"@type":"Question","name":"為什麼句子放在第一欄？","acceptedAnswer":{"@type":"Answer","text":"Notion 會把第一欄當成每一列的標題，而句子本身就是最有用的標題。"}},{"@type":"Question","name":"Markwell 可以自動同步到 Notion 嗎？","acceptedAnswer":{"@type":"Answer","text":"不行。Markwell 沒有伺服器，也從不連到你的任何帳號。這正是它能保持隱私、保持免費的原因。"}}]}</script>
 </head>
@@ -50,23 +52,19 @@
     <p class="crumbs"><a href="/zh-tw/">Markwell</a><span aria-hidden="true"> › </span><span>劃線匯入 Notion</span></p>
     <h1>怎麼把 Kindle、Kobo 的劃線放進 Notion？</h1>
     <p class="lede">想在 Notion 裡保存劃線，不一定要付費訂閱同步服務。把劃線匯出成表格、匯入檔案，就有一個可以依書籍篩選的資料庫。</p>
-    <p class="byline">更新於 <time datetime="2026-12-24">2026年12月24日</time> · 閱讀約 1 分鐘</p>
+    <p class="byline">更新於 <time datetime="2026-12-25">2026年12月25日</time> · 閱讀約 1 分鐘</p>
     
     <nav class="toc" aria-label="本頁內容"><h2>本頁內容</h2><ol><li><a href="#最後會得到什麼">最後會得到什麼</a></li><li><a href="#步驟">步驟</a></li><li><a href="#值得建立的幾個檢視">值得建立的幾個檢視</a></li><li><a href="#之後有新的劃線怎麼辦">之後有新的劃線怎麼辦</a></li><li><a href="#免費-還是自動">免費，還是自動？</a></li></ol></nav>
     <div class="prose">
 <section class="cta-box" aria-label="檔案已經在手邊了？">
   <h2 class="cta-title">檔案已經在手邊了？</h2>
-  <p>拖進來，幾秒鐘就能看到每一則劃線。</p>
-  <div class="dropzone dropzone-compact" data-dropzone data-app="/app/?lang=zh-TW">
-  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
-  <p class="dropzone-title">把劃線檔拖到這裡</p>
+  <p>打開工具，把檔案拖進去，幾秒鐘就能看到每一則劃線。</p>
+  <div class="dropzone dropzone-compact dropzone-link" data-droplink data-app="/app/?lang=zh-TW">
   <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
   <div class="btn-row dropzone-actions">
-    <button class="btn btn-primary btn-large" type="button" data-pick>選擇檔案</button>
+    <a class="btn btn-primary btn-large" href="/app/?lang=zh-TW" data-app-link data-returning="打開我的書櫃">打開工具</a>
     <a class="btn btn-large" href="/app/?lang=zh-TW&amp;sample=1">看看範例書櫃</a>
   </div>
-  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
-  <noscript><p><a href="/app/?lang=zh-TW">打開工具</a></p></noscript>
 </div>
 <p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>只在你的瀏覽器裡讀取。不上傳，免帳號。</span></p>
 </section>
@@ -123,7 +121,7 @@
       <li><a href="/zh-tw/about/">關於 Markwell</a></li><li><a href="/zh-tw/privacy/">隱私權</a></li>
       <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">原始碼</a></li>
       <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">請我喝杯咖啡</a></li>
-      
+      <li><button class="linklike" type="button" data-consent hidden>隱私與 Cookie 設定</button></li>
     </ul></nav>
   </div>
   <nav class="foot-langs" aria-label="語言"><ul><li><a href="/kindle-highlights-to-notion/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><span aria-current="true" lang="zh-TW">繁體中文</span></li><li><a href="/ja/kindle-highlights-to-notion/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><a href="/ko/kindle-highlights-to-notion/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li></ul></nav>

@@ -97,7 +97,7 @@ ${alternates.map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
-${config.verification.google ? `<meta name="google-site-verification" content="${esc(config.verification.google)}">\n` : ""}${config.verification.bing ? `<meta name="msvalidate.01" content="${esc(config.verification.bing)}">\n` : ""}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+${config.ads.client ? `<meta name="google-adsense-account" content="${esc(config.ads.client)}">\n` : ""}${config.verification.google ? `<meta name="google-site-verification" content="${esc(config.verification.google)}">\n` : ""}${config.verification.bing ? `<meta name="msvalidate.01" content="${esc(config.verification.bing)}">\n` : ""}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/base.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="module" src="/assets/site.js"></script>

@@ -2,7 +2,6 @@
 <html lang="zh-TW">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kindle 劃線、筆記匯出教學：三種方法一次看懂</title>
 <meta name="description" content="把 Kindle 的劃線和筆記拿出來：My Clippings.txt、寄送筆記本、Kindle App 匯出，三種方法逐步教學，還有一個全部讀得懂的免費工具。">
@@ -24,13 +23,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="google-adsense-account" content="ca-pub-3030905927579703">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/base.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="module" src="/assets/site.js"></script>
 
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Kindle 的劃線與筆記，怎麼匯出？","description":"把 Kindle 的劃線和筆記拿出來：My Clippings.txt、寄送筆記本、Kindle App 匯出，三種方法逐步教學，還有一個全部讀得懂的免費工具。","inLanguage":"zh-TW","mainEntityOfPage":"https://markwell.page/zh-tw/kindle-highlights-export/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/zh-tw.png"}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030905927579703" crossorigin="anonymous"></script>
+<script defer src="/assets/ads.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Kindle 的劃線與筆記，怎麼匯出？","description":"把 Kindle 的劃線和筆記拿出來：My Clippings.txt、寄送筆記本、Kindle App 匯出，三種方法逐步教學，還有一個全部讀得懂的免費工具。","inLanguage":"zh-TW","mainEntityOfPage":"https://markwell.page/zh-tw/kindle-highlights-export/","dateModified":"2026-12-25","datePublished":"2026-12-25","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/zh-tw.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/zh-tw/"},{"@type":"ListItem","position":2,"name":"匯出 Kindle 劃線","item":"https://markwell.page/zh-tw/kindle-highlights-export/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"My Clippings.txt 在 Kindle 的哪裡？","acceptedAnswer":{"@type":"Answer","text":"在 Kindle 儲存空間最上層的 documents 資料夾裡。劃下第一則劃線之後，這個檔案才會出現。"}},{"@type":"Question","name":"不是在 Amazon 買的書也有嗎？","acceptedAnswer":{"@type":"Answer","text":"有。 My Clippings.txt 會記下裝置上所有內容的劃線，包含 EPUB、PDF，以及用 Send to Kindle 傳進去的文件。Amazon 的雲端筆記本則不包含這些。"}},{"@type":"Question","name":"為什麼有些劃線不見了，或是被截短？","acceptedAnswer":{"@type":"Answer","text":"那是出版社的匯出上限。當你在一本書裡劃的比例超過出版社允許的範圍，Kindle 就不再把完整的文字寫進檔案。"}},{"@type":"Question","name":"沒有電腦，也能匯出 Kindle 劃線嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。請 Kindle 把筆記本寄到信箱（方法二），用手機打開 markwell.page，選擇信裡附的 CSV 檔。"}},{"@type":"Question","name":"Kindle Unlimited 的書還回去之後，劃線還在嗎？","acceptedAnswer":{"@type":"Answer","text":"在 My Clippings.txt 裡，還在。這個檔案從來不會被刪減，所以書還回去之後，劃線依然留著。"}},{"@type":"Question","name":"我的檔案會被上傳嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。Markwell 是在你的瀏覽器裡讀取檔案的，沒有任何東西送到伺服器，也沒有帳號。"}}]}</script>
 </head>
@@ -50,23 +52,19 @@
     <p class="crumbs"><a href="/zh-tw/">Markwell</a><span aria-hidden="true"> › </span><span>匯出 Kindle 劃線</span></p>
     <h1>Kindle 的劃線與筆記，怎麼匯出？</h1>
     <p class="lede">Amazon 給了三種把劃線帶出 Kindle 的方法，卻沒有一種寫在明顯的地方。這裡把每一種的做法、內容和限制一次講清楚。</p>
-    <p class="byline">更新於 <time datetime="2026-12-24">2026年12月24日</time> · 閱讀約 3 分鐘</p>
+    <p class="byline">更新於 <time datetime="2026-12-25">2026年12月25日</time> · 閱讀約 3 分鐘</p>
     
     <nav class="toc" aria-label="本頁內容"><h2>本頁內容</h2><ol><li><a href="#先講結論">先講結論</a></li><li><a href="#方法一-用-usb-複製-my-clippings-txt">方法一：用 USB 複製 My Clippings.txt</a></li><li><a href="#方法二-請-kindle-把筆記本寄給你">方法二：請 Kindle 把筆記本寄給你</a></li><li><a href="#方法三-kindle-app">方法三：Kindle App</a></li><li><a href="#read-amazon-com-notebook-呢">read.amazon.com/notebook 呢？</a></li><li><a href="#出版社的匯出上限">出版社的匯出上限</a></li><li><a href="#查過的單字">查過的單字</a></li><li><a href="#接下來可以帶去哪裡">接下來可以帶去哪裡</a></li></ol></nav>
     <div class="prose">
 <section class="cta-box" aria-label="檔案已經在手邊了？">
   <h2 class="cta-title">檔案已經在手邊了？</h2>
-  <p>拖進來，幾秒鐘就能看到每一則劃線。</p>
-  <div class="dropzone dropzone-compact" data-dropzone data-app="/app/?lang=zh-TW">
-  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
-  <p class="dropzone-title">把劃線檔拖到這裡</p>
+  <p>打開工具，把檔案拖進去，幾秒鐘就能看到每一則劃線。</p>
+  <div class="dropzone dropzone-compact dropzone-link" data-droplink data-app="/app/?lang=zh-TW">
   <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
   <div class="btn-row dropzone-actions">
-    <button class="btn btn-primary btn-large" type="button" data-pick>選擇檔案</button>
+    <a class="btn btn-primary btn-large" href="/app/?lang=zh-TW" data-app-link data-returning="打開我的書櫃">打開工具</a>
     <a class="btn btn-large" href="/app/?lang=zh-TW&amp;sample=1">看看範例書櫃</a>
   </div>
-  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
-  <noscript><p><a href="/app/?lang=zh-TW">打開工具</a></p></noscript>
 </div>
 <p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>只在你的瀏覽器裡讀取。不上傳，免帳號。</span></p>
 </section>
@@ -137,7 +135,7 @@
       <li><a href="/zh-tw/about/">關於 Markwell</a></li><li><a href="/zh-tw/privacy/">隱私權</a></li>
       <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">原始碼</a></li>
       <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">請我喝杯咖啡</a></li>
-      
+      <li><button class="linklike" type="button" data-consent hidden>隱私與 Cookie 設定</button></li>
     </ul></nav>
   </div>
   <nav class="foot-langs" aria-label="語言"><ul><li><a href="/kindle-highlights-export/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><span aria-current="true" lang="zh-TW">繁體中文</span></li><li><a href="/ja/kindle-highlights-export/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><a href="/ko/kindle-highlights-export/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li></ul></nav>

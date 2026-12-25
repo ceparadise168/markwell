@@ -2,7 +2,6 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Markwell デスクトップ版：Kobo のハイライトをオフラインでバックアップ</title>
 <meta name="description" content="Kobo のハイライトをバックアップして、読めるライブラリ、Markdown、CSV、Anki に変える、macOS・Windows 用の無料オープンソースアプリ。クラウドなし、アカウントなし。">
@@ -24,13 +23,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="google-adsense-account" content="ca-pub-3030905927579703">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/base.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="module" src="/assets/site.js"></script>
 
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Markwell デスクトップ版","description":"Kobo のハイライトをバックアップして、読めるライブラリ、Markdown、CSV、Anki に変える、macOS・Windows 用の無料オープンソースアプリ。クラウドなし、アカウントなし。","inLanguage":"ja","mainEntityOfPage":"https://markwell.page/ja/desktop/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/ja.png"}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030905927579703" crossorigin="anonymous"></script>
+<script defer src="/assets/ads.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Markwell デスクトップ版","description":"Kobo のハイライトをバックアップして、読めるライブラリ、Markdown、CSV、Anki に変える、macOS・Windows 用の無料オープンソースアプリ。クラウドなし、アカウントなし。","inLanguage":"ja","mainEntityOfPage":"https://markwell.page/ja/desktop/","dateModified":"2026-12-25","datePublished":"2026-12-25","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/ja.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/ja/"},{"@type":"ListItem","position":2,"name":"デスクトップ版","item":"https://markwell.page/ja/desktop/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"デスクトップ版は Kindle に対応していますか？","acceptedAnswer":{"@type":"Answer","text":"まだ対応していません。Kindle と tolino のハイライトには、ファイルを直接読めるウェブ版をお使いください。"}},{"@type":"Question","name":"インターネットに接続しますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。ページを表示する相手はあなたのコンピュータだけで、外部への通信は行いません。"}},{"@type":"Question","name":"本当に無料ですか？","acceptedAnswer":{"@type":"Answer","text":"はい。MIT ライセンスのオープンソースです。"}}]}</script>
 </head>
@@ -50,7 +52,7 @@
     <p class="crumbs"><a href="/ja/">Markwell</a><span aria-hidden="true"> › </span><span>デスクトップ版</span></p>
     <h1>Markwell デスクトップ版</h1>
     <p class="lede">Kobo のハイライトをバックアップし、読んで、探して、ずっと残せるライブラリに変える、macOS と Windows 用の小さなアプリです。すべては、あなたのコンピュータの中だけで動きます。</p>
-    <p class="byline">更新日 <time datetime="2026-12-24">2026年12月24日</time> · 約 2 分で読めます</p>
+    <p class="byline">更新日 <time datetime="2026-12-25">2026年12月25日</time> · 約 2 分で読めます</p>
     
     <nav class="toc" aria-label="このページの内容"><h2>このページの内容</h2><ol><li><a href="#て-きること">できること</a></li><li><a href="#テ-スクトッフ-版と-ウェフ-版">デスクトップ版と、ウェブ版</a></li><li><a href="#初回起動て-コンヒ-ュータか-戸惑ったら">初回起動でコンピュータが戸惑ったら</a></li><li><a href="#いつて-も削除て-きます">いつでも削除できます</a></li></ol></nav>
     <div class="prose">
@@ -110,7 +112,7 @@
       <li><a href="/ja/about/">Markwell について</a></li><li><a href="/ja/privacy/">プライバシー</a></li>
       <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">ソースコード</a></li>
       <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">コーヒーをおごる</a></li>
-      
+      <li><button class="linklike" type="button" data-consent hidden>プライバシーと Cookie の設定</button></li>
     </ul></nav>
   </div>
   <nav class="foot-langs" aria-label="言語"><ul><li><a href="/desktop/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/desktop/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><span aria-current="true" lang="ja">日本語</span></li><li><a href="/ko/desktop/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li></ul></nav>

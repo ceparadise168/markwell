@@ -54,9 +54,12 @@ the built site to them.
   files.
 - **A reader's file is never uploaded.** There is no server to upload it
   to. Importers work on bytes in memory; the library lives in IndexedDB.
-- **A page that carries ads never opens a file.** Its "have the file
-  already?" box links to the app instead, and a file dropped on it is left
-  unread. The home pages and the app never carry ads.
+- **A page that carries ads never opens a highlights file.** Its "have the
+  file already?" box links to the app instead, and a file dropped on it is
+  left unread. The home pages and the app never carry ads. (The one file
+  such a page does read is the photo a reader may choose as a card's
+  background on the card maker: it is drawn in the browser and goes
+  nowhere.)
 - **Every string exists in all four languages.** `test/locales.test.mjs`
   checks the dictionaries key by key, and the build stops when a language
   lacks a page or an interface string.
@@ -66,13 +69,17 @@ the built site to them.
 All of it is switched in `site.config.mjs`; the comments there are the
 manual. In short:
 
-- **Ads are off until `ads.client` holds an AdSense publisher id.** While
-  it is empty nothing ad-related is emitted: no script, no ad places, no
-  `ads.txt`, and every page keeps a strict Content-Security-Policy.
-- With an id, ads appear only on the guide pages listed in `ads.pages`:
-  after the opening section, halfway down, and after the article. Each
-  place is labelled, reserves its height so the page does not jump, and
-  folds away when it stays empty.
+- **`ads.client` holds the AdSense publisher id.** If it is emptied,
+  nothing ad-related is emitted: no script, no ad places, no `ads.txt`, and
+  every page keeps a strict Content-Security-Policy.
+- With an id, the ad script is loaded only on the guide pages listed in
+  `ads.pages`. `/ads.txt` names the account, and so does a
+  `google-adsense-account` meta tag on every content page, which lets the
+  home page prove ownership to AdSense without carrying any ad code.
+- With unit ids in `ads.slots`, ads appear in three reserved places: after
+  the opening section, halfway down, and after the article. Each place is
+  labelled, reserves its height so the page does not jump, and folds away
+  when it stays empty. Without unit ids, placement is left to Auto ads.
 - Consent is handled by Google's own certified platform (AdSense → Privacy
   & messaging), delivered by the ad script. The "Privacy and cookie
   settings" link in the footer reopens it for visitors who were asked.

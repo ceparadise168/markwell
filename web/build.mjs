@@ -114,6 +114,9 @@ function diffKeys(ref, other, prefix = "") {
 
 /** Writes the whole site into `outDir`. `config` can be overridden, which is how the tests build an ads-on copy. */
 export async function build(outDir, config = siteConfig) {
+  if (config.ads.client && !/^ca-pub-\d{16}$/.test(config.ads.client)) {
+    throw new Error(`ads.client is not an AdSense publisher id ("ca-pub-" and 16 digits): ${config.ads.client}`);
+  }
   clean(outDir);
   const content = await loadContent();
   checkParity(content);
@@ -254,5 +257,7 @@ if (!runAsScript) {
 } else {
   const result = await build(SITE);
   console.log(`Built ${result.pages} pages in ${result.locales.length} languages (${result.locales.join(", ")}) → ${path.relative(process.cwd(), SITE) || "."}`);
-  if (!siteConfig.ads.client) console.log("Ads are off (no AdSense publisher id in site.config.mjs).");
+  console.log(siteConfig.ads.client
+    ? `Ads are on for ${siteConfig.ads.client}, on these pages: ${siteConfig.ads.pages.join(", ")}.`
+    : "Ads are off (no AdSense publisher id in site.config.mjs).");
 }

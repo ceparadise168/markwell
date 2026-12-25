@@ -2,7 +2,6 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kindle のハイライトを Notion に取り込む方法（無料・サブスク不要）</title>
 <meta name="description" content="有料の同期サービスを使わずに、Kindle や Kobo のハイライトを Notion のデータベースにする方法。Markwell で CSV を書き出して、1 分でインポートできます。">
@@ -24,13 +23,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="google-adsense-account" content="ca-pub-3030905927579703">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/base.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="module" src="/assets/site.js"></script>
 
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Kindle や Kobo のハイライトを Notion に取り込む方法","description":"有料の同期サービスを使わずに、Kindle や Kobo のハイライトを Notion のデータベースにする方法。Markwell で CSV を書き出して、1 分でインポートできます。","inLanguage":"ja","mainEntityOfPage":"https://markwell.page/ja/kindle-highlights-to-notion/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/ja.png"}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030905927579703" crossorigin="anonymous"></script>
+<script defer src="/assets/ads.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Kindle や Kobo のハイライトを Notion に取り込む方法","description":"有料の同期サービスを使わずに、Kindle や Kobo のハイライトを Notion のデータベースにする方法。Markwell で CSV を書き出して、1 分でインポートできます。","inLanguage":"ja","mainEntityOfPage":"https://markwell.page/ja/kindle-highlights-to-notion/","dateModified":"2026-12-25","datePublished":"2026-12-25","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/ja.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/ja/"},{"@type":"ListItem","position":2,"name":"ハイライトを Notion へ","item":"https://markwell.page/ja/kindle-highlights-to-notion/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kobo や tolino のハイライトでもできますか？","acceptedAnswer":{"@type":"Answer","text":"はい。どの端末のハイライトでも、手順は同じです。"}},{"@type":"Question","name":"Notion の有料プランが必要ですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。CSV のインポートは無料プランで使えます。"}},{"@type":"Question","name":"なぜ一節が最初の列なのですか？","acceptedAnswer":{"@type":"Answer","text":"Notion は最初の列を各行のタイトルにします。一節そのものが、いちばん役に立つタイトルだからです。"}},{"@type":"Question","name":"Markwell から Notion へ自動で同期できますか？","acceptedAnswer":{"@type":"Answer","text":"できません。Markwell にはサーバーがなく、あなたのアカウントに接続することもありません。それが、プライバシーを守り、無料でいられる理由です。"}}]}</script>
 </head>
@@ -50,23 +52,19 @@
     <p class="crumbs"><a href="/ja/">Markwell</a><span aria-hidden="true"> › </span><span>ハイライトを Notion へ</span></p>
     <h1>Kindle や Kobo のハイライトを Notion に取り込む方法</h1>
     <p class="lede">ハイライトを Notion に置いておくのに、有料の同期サービスは必須ではありません。表として書き出してインポートすれば、本ごとに絞り込めるデータベースができあがります。</p>
-    <p class="byline">更新日 <time datetime="2026-12-24">2026年12月24日</time> · 約 1 分で読めます</p>
+    <p class="byline">更新日 <time datetime="2026-12-25">2026年12月25日</time> · 約 1 分で読めます</p>
     
     <nav class="toc" aria-label="このページの内容"><h2>このページの内容</h2><ol><li><a href="#て-きあか-るもの">できあがるもの</a></li><li><a href="#手順">手順</a></li><li><a href="#作っておくと便利なヒ-ュー">作っておくと便利なビュー</a></li><li><a href="#あとから増えたハイライトを足すには">あとから増えたハイライトを足すには</a></li><li><a href="#無料か-自動か">無料か、自動か</a></li></ol></nav>
     <div class="prose">
 <section class="cta-box" aria-label="ファイルはもう手元にありますか？">
   <h2 class="cta-title">ファイルはもう手元にありますか？</h2>
-  <p>ここにドロップすれば、数秒ですべてのハイライトが並びます。</p>
-  <div class="dropzone dropzone-compact" data-dropzone data-app="/app/?lang=ja">
-  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
-  <p class="dropzone-title">ハイライトのファイルをここにドロップ</p>
+  <p>アプリを開いてファイルをドロップすれば、数秒ですべてのハイライトが並びます。</p>
+  <div class="dropzone dropzone-compact dropzone-link" data-droplink data-app="/app/?lang=ja">
   <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
   <div class="btn-row dropzone-actions">
-    <button class="btn btn-primary btn-large" type="button" data-pick>ファイルを選ぶ</button>
+    <a class="btn btn-primary btn-large" href="/app/?lang=ja" data-app-link data-returning="ライブラリを開く">アプリを開く</a>
     <a class="btn btn-large" href="/app/?lang=ja&amp;sample=1">サンプルを見てみる</a>
   </div>
-  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
-  <noscript><p><a href="/app/?lang=ja">アプリを開く</a></p></noscript>
 </div>
 <p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>ブラウザの中だけで読み込みます。アップロードなし、アカウント不要。</span></p>
 </section>
@@ -123,7 +121,7 @@
       <li><a href="/ja/about/">Markwell について</a></li><li><a href="/ja/privacy/">プライバシー</a></li>
       <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">ソースコード</a></li>
       <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">コーヒーをおごる</a></li>
-      
+      <li><button class="linklike" type="button" data-consent hidden>プライバシーと Cookie の設定</button></li>
     </ul></nav>
   </div>
   <nav class="foot-langs" aria-label="言語"><ul><li><a href="/kindle-highlights-to-notion/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/kindle-highlights-to-notion/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><span aria-current="true" lang="ja">日本語</span></li><li><a href="/ko/kindle-highlights-to-notion/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li></ul></nav>

@@ -2,7 +2,6 @@
 <html lang="zh-TW">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Markwell 桌面版：離線備份 Kobo 劃線</title>
 <meta name="description" content="免費、開放原始碼的 macOS 與 Windows App，把 Kobo 的劃線備份成可以閱讀的書櫃，並匯出 Markdown、CSV 和 Anki。不靠雲端，不用帳號。">
@@ -24,13 +23,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="google-adsense-account" content="ca-pub-3030905927579703">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/base.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="module" src="/assets/site.js"></script>
 
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Markwell 桌面版","description":"免費、開放原始碼的 macOS 與 Windows App，把 Kobo 的劃線備份成可以閱讀的書櫃，並匯出 Markdown、CSV 和 Anki。不靠雲端，不用帳號。","inLanguage":"zh-TW","mainEntityOfPage":"https://markwell.page/zh-tw/desktop/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/zh-tw.png"}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030905927579703" crossorigin="anonymous"></script>
+<script defer src="/assets/ads.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Markwell 桌面版","description":"免費、開放原始碼的 macOS 與 Windows App，把 Kobo 的劃線備份成可以閱讀的書櫃，並匯出 Markdown、CSV 和 Anki。不靠雲端，不用帳號。","inLanguage":"zh-TW","mainEntityOfPage":"https://markwell.page/zh-tw/desktop/","dateModified":"2026-12-25","datePublished":"2026-12-25","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/zh-tw.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/zh-tw/"},{"@type":"ListItem","position":2,"name":"桌面版","item":"https://markwell.page/zh-tw/desktop/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"桌面版支援 Kindle 嗎？","acceptedAnswer":{"@type":"Answer","text":"目前還沒有。Kindle 和 tolino 的劃線，請用網頁版，它可以直接讀取它們的檔案。"}},{"@type":"Question","name":"它會連上網路嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。它只對你自己的電腦提供頁面，不會建立任何網路連線。"}},{"@type":"Question","name":"真的免費嗎？","acceptedAnswer":{"@type":"Answer","text":"是的，而且以 MIT 授權開放原始碼。"}}]}</script>
 </head>
@@ -50,7 +52,7 @@
     <p class="crumbs"><a href="/zh-tw/">Markwell</a><span aria-hidden="true"> › </span><span>桌面版</span></p>
     <h1>Markwell 桌面版</h1>
     <p class="lede">一個給 macOS 和 Windows 用的小工具：備份你 Kobo 上的劃線，變成可以閱讀、搜尋、收藏的書櫃。一切都在你自己的電腦裡。</p>
-    <p class="byline">更新於 <time datetime="2026-12-24">2026年12月24日</time> · 閱讀約 1 分鐘</p>
+    <p class="byline">更新於 <time datetime="2026-12-25">2026年12月25日</time> · 閱讀約 1 分鐘</p>
     
     <nav class="toc" aria-label="本頁內容"><h2>本頁內容</h2><ol><li><a href="#它能做的事">它能做的事</a></li><li><a href="#桌面版-還是網頁版">桌面版，還是網頁版？</a></li><li><a href="#第一次打開時-電腦猶豫了一下">第一次打開時，電腦猶豫了一下？</a></li><li><a href="#不喜歡-隨時都能移除">不喜歡？隨時都能移除</a></li></ol></nav>
     <div class="prose">
@@ -110,7 +112,7 @@
       <li><a href="/zh-tw/about/">關於 Markwell</a></li><li><a href="/zh-tw/privacy/">隱私權</a></li>
       <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">原始碼</a></li>
       <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">請我喝杯咖啡</a></li>
-      
+      <li><button class="linklike" type="button" data-consent hidden>隱私與 Cookie 設定</button></li>
     </ul></nav>
   </div>
   <nav class="foot-langs" aria-label="語言"><ul><li><a href="/desktop/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><span aria-current="true" lang="zh-TW">繁體中文</span></li><li><a href="/ja/desktop/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><a href="/ko/desktop/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li></ul></nav>

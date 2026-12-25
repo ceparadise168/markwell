@@ -2,7 +2,6 @@
 <html lang="zh-TW">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kindle、Kobo 劃線匯入 Obsidian：一本書一則筆記，免費</title>
 <meta name="description" content="把 Kindle 或 Kobo 的劃線變成乾淨的 Markdown 筆記，放進 Obsidian：每本書一則，附屬性、章節和你自己的筆記。不必裝外掛。">
@@ -24,13 +23,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="google-adsense-account" content="ca-pub-3030905927579703">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/base.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="module" src="/assets/site.js"></script>
 
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"怎麼把 Kindle、Kobo 的劃線放進 Obsidian？","description":"把 Kindle 或 Kobo 的劃線變成乾淨的 Markdown 筆記，放進 Obsidian：每本書一則，附屬性、章節和你自己的筆記。不必裝外掛。","inLanguage":"zh-TW","mainEntityOfPage":"https://markwell.page/zh-tw/kindle-highlights-to-obsidian/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/zh-tw.png"}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030905927579703" crossorigin="anonymous"></script>
+<script defer src="/assets/ads.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"怎麼把 Kindle、Kobo 的劃線放進 Obsidian？","description":"把 Kindle 或 Kobo 的劃線變成乾淨的 Markdown 筆記，放進 Obsidian：每本書一則，附屬性、章節和你自己的筆記。不必裝外掛。","inLanguage":"zh-TW","mainEntityOfPage":"https://markwell.page/zh-tw/kindle-highlights-to-obsidian/","dateModified":"2026-12-25","datePublished":"2026-12-25","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/zh-tw.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/zh-tw/"},{"@type":"ListItem","position":2,"name":"劃線匯入 Obsidian","item":"https://markwell.page/zh-tw/kindle-highlights-to-obsidian/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"需要裝社群外掛嗎？","acceptedAnswer":{"@type":"Answer","text":"不需要。匯出的是純 Markdown 加上標準屬性，Obsidian 直接就能讀。"}},{"@type":"Question","name":"重新匯出會產生重複的筆記嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。同一本書的檔名永遠一樣，新檔案會直接取代舊的。"}},{"@type":"Question","name":"Logseq、Bear、iA Writer 可以用嗎？","acceptedAnswer":{"@type":"Answer","text":"可以，這就是一般的 Markdown。像 Logseq 這類大綱式筆記，請選項目清單的樣式。"}},{"@type":"Question","name":"自己放進閱讀器的書也有嗎？","acceptedAnswer":{"@type":"Answer","text":"有。 My Clippings.txt 和 KoboReader.sqlite 都包含裝置上每一本書的劃線。"}}]}</script>
 </head>
@@ -50,23 +52,19 @@
     <p class="crumbs"><a href="/zh-tw/">Markwell</a><span aria-hidden="true"> › </span><span>劃線匯入 Obsidian</span></p>
     <h1>怎麼把 Kindle、Kobo 的劃線放進 Obsidian？</h1>
     <p class="lede">每本書一則 Markdown 筆記，附上 Obsidian 看得懂的屬性，中間不需要外掛，也不需要帳號。</p>
-    <p class="byline">更新於 <time datetime="2026-12-24">2026年12月24日</time> · 閱讀約 1 分鐘</p>
+    <p class="byline">更新於 <time datetime="2026-12-25">2026年12月25日</time> · 閱讀約 1 分鐘</p>
     
     <nav class="toc" aria-label="本頁內容"><h2>本頁內容</h2><ol><li><a href="#最後會得到什麼">最後會得到什麼</a></li><li><a href="#步驟">步驟</a></li><li><a href="#變成你自己的">變成你自己的</a></li><li><a href="#之後怎麼更新">之後怎麼更新</a></li></ol></nav>
     <div class="prose">
 <section class="cta-box" aria-label="檔案已經在手邊了？">
   <h2 class="cta-title">檔案已經在手邊了？</h2>
-  <p>拖進來，幾秒鐘就能看到每一則劃線。</p>
-  <div class="dropzone dropzone-compact" data-dropzone data-app="/app/?lang=zh-TW">
-  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
-  <p class="dropzone-title">把劃線檔拖到這裡</p>
+  <p>打開工具，把檔案拖進去，幾秒鐘就能看到每一則劃線。</p>
+  <div class="dropzone dropzone-compact dropzone-link" data-droplink data-app="/app/?lang=zh-TW">
   <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
   <div class="btn-row dropzone-actions">
-    <button class="btn btn-primary btn-large" type="button" data-pick>選擇檔案</button>
+    <a class="btn btn-primary btn-large" href="/app/?lang=zh-TW" data-app-link data-returning="打開我的書櫃">打開工具</a>
     <a class="btn btn-large" href="/app/?lang=zh-TW&amp;sample=1">看看範例書櫃</a>
   </div>
-  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
-  <noscript><p><a href="/app/?lang=zh-TW">打開工具</a></p></noscript>
 </div>
 <p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>只在你的瀏覽器裡讀取。不上傳，免帳號。</span></p>
 </section>
@@ -121,7 +119,7 @@
       <li><a href="/zh-tw/about/">關於 Markwell</a></li><li><a href="/zh-tw/privacy/">隱私權</a></li>
       <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">原始碼</a></li>
       <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">請我喝杯咖啡</a></li>
-      
+      <li><button class="linklike" type="button" data-consent hidden>隱私與 Cookie 設定</button></li>
     </ul></nav>
   </div>
   <nav class="foot-langs" aria-label="語言"><ul><li><a href="/kindle-highlights-to-obsidian/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><span aria-current="true" lang="zh-TW">繁體中文</span></li><li><a href="/ja/kindle-highlights-to-obsidian/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><a href="/ko/kindle-highlights-to-obsidian/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li></ul></nav>

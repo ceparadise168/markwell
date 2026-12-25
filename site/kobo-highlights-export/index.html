@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Export Kobo Highlights &amp; Annotations: 3 Ways That Work</title>
 <meta name="description" content="Export highlights and notes from a Kobo e-reader, sideloaded books included: KoboReader.sqlite, Kobo’s own export, and a hidden on-device option.">
@@ -24,13 +23,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="google-adsense-account" content="ca-pub-3030905927579703">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/base.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="module" src="/assets/site.js"></script>
 
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to export your Kobo highlights and notes","description":"Export highlights and notes from a Kobo e-reader, sideloaded books included: KoboReader.sqlite, Kobo’s own export, and a hidden on-device option.","inLanguage":"en","mainEntityOfPage":"https://markwell.page/kobo-highlights-export/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/en.png"}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030905927579703" crossorigin="anonymous"></script>
+<script defer src="/assets/ads.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to export your Kobo highlights and notes","description":"Export highlights and notes from a Kobo e-reader, sideloaded books included: KoboReader.sqlite, Kobo’s own export, and a hidden on-device option.","inLanguage":"en","mainEntityOfPage":"https://markwell.page/kobo-highlights-export/","dateModified":"2026-12-25","datePublished":"2026-12-25","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/en.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/"},{"@type":"ListItem","position":2,"name":"Export Kobo highlights","item":"https://markwell.page/kobo-highlights-export/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where is KoboReader.sqlite?","acceptedAnswer":{"@type":"Answer","text":"In the hidden .kobo folder at the top level of the Kobo’s storage. If you can’t see the folder, turn on hidden files first."}},{"@type":"Question","name":"Is it safe to open KoboReader.sqlite in a website?","acceptedAnswer":{"@type":"Answer","text":"Markwell opens a copy of the file in your browser’s memory, using SQLite compiled to WebAssembly. It only reads. Nothing is uploaded and the file on your Kobo is not touched."}},{"@type":"Question","name":"Does it work for sideloaded EPUBs and library books?","acceptedAnswer":{"@type":"Answer","text":"Yes. The database holds highlights from every EPUB and KEPUB on the device, wherever it came from. Handwriting and stylus markups are stored as drawings, not text, and are not included."}},{"@type":"Question","name":"What about highlights made in the Kobo app?","acceptedAnswer":{"@type":"Answer","text":"Highlights in books bought from Kobo sync to your e-reader. Once they are there, Method 1 includes them."}},{"@type":"Question","name":"Will this change anything on my Kobo?","acceptedAnswer":{"@type":"Answer","text":"No. Markwell never writes to the device or to the file."}}]}</script>
 </head>
@@ -50,23 +52,19 @@
     <p class="crumbs"><a href="/">Markwell</a><span aria-hidden="true"> › </span><span>Export Kobo highlights</span></p>
     <h1>How to export your Kobo highlights and notes</h1>
     <p class="lede">A Kobo keeps every highlight in one database on the e-reader. You can read it in seconds, including the books you didn’t buy from Kobo, which Kobo’s own export leaves out.</p>
-    <p class="byline">Updated <time datetime="2026-12-24">December 24, 2026</time> · 2 min read</p>
+    <p class="byline">Updated <time datetime="2026-12-25">December 25, 2026</time> · 2 min read</p>
     
     <nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#the-short-version">The short version</a></li><li><a href="#method-1-koboreader-sqlite-recommended">Method 1: KoboReader.sqlite (recommended)</a></li><li><a href="#method-2-kobo-s-own-export">Method 2: Kobo’s own export</a></li><li><a href="#method-3-the-hidden-export-highlights-option">Method 3: the hidden &quot;Export highlights&quot; option</a></li><li><a href="#which-one-should-you-use">Which one should you use?</a></li><li><a href="#where-to-take-them-next">Where to take them next</a></li></ol></nav>
     <div class="prose">
 <section class="cta-box" aria-label="Have the file already?">
   <h2 class="cta-title">Have the file already?</h2>
-  <p>Drop it here and see every highlight in a few seconds.</p>
-  <div class="dropzone dropzone-compact" data-dropzone data-app="/app/?lang=en">
-  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
-  <p class="dropzone-title">Drop your highlights file here</p>
+  <p>Open the app and drop it in. Every highlight appears in a few seconds.</p>
+  <div class="dropzone dropzone-compact dropzone-link" data-droplink data-app="/app/?lang=en">
   <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
   <div class="btn-row dropzone-actions">
-    <button class="btn btn-primary btn-large" type="button" data-pick>Choose a file</button>
+    <a class="btn btn-primary btn-large" href="/app/?lang=en" data-app-link data-returning="Open my library">Open the app</a>
     <a class="btn btn-large" href="/app/?lang=en&amp;sample=1">See a sample library</a>
   </div>
-  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
-  <noscript><p><a href="/app/?lang=en">Open the app</a></p></noscript>
 </div>
 <p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Read in your browser. Never uploaded. No account.</span></p>
 </section>
@@ -131,7 +129,7 @@
       <li><a href="/about/">About Markwell</a></li><li><a href="/privacy/">Privacy</a></li>
       <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">Source code</a></li>
       <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">Buy me a coffee</a></li>
-      
+      <li><button class="linklike" type="button" data-consent hidden>Privacy and cookie settings</button></li>
     </ul></nav>
   </div>
   <nav class="foot-langs" aria-label="Languages"><ul><li><span aria-current="true" lang="en">English</span></li><li><a href="/zh-tw/kobo-highlights-export/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><a href="/ja/kobo-highlights-export/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><a href="/ko/kobo-highlights-export/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li></ul></nav>

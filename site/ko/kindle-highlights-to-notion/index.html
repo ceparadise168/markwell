@@ -2,7 +2,6 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>킨들 하이라이트를 노션으로 옮기기: 무료, 구독 없이</title>
 <meta name="description" content="유료 동기화 서비스 없이 킨들·코보 하이라이트를 노션(Notion) 데이터베이스로 만드는 방법. Markwell로 CSV를 내보내 1분 만에 가져옵니다.">
@@ -24,13 +23,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="google-adsense-account" content="ca-pub-3030905927579703">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/base.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="module" src="/assets/site.js"></script>
 
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"킨들·코보 하이라이트를 노션(Notion)으로 옮기는 방법","description":"유료 동기화 서비스 없이 킨들·코보 하이라이트를 노션(Notion) 데이터베이스로 만드는 방법. Markwell로 CSV를 내보내 1분 만에 가져옵니다.","inLanguage":"ko","mainEntityOfPage":"https://markwell.page/ko/kindle-highlights-to-notion/","dateModified":"2026-12-24","datePublished":"2026-12-24","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/ko.png"}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030905927579703" crossorigin="anonymous"></script>
+<script defer src="/assets/ads.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"킨들·코보 하이라이트를 노션(Notion)으로 옮기는 방법","description":"유료 동기화 서비스 없이 킨들·코보 하이라이트를 노션(Notion) 데이터베이스로 만드는 방법. Markwell로 CSV를 내보내 1분 만에 가져옵니다.","inLanguage":"ko","mainEntityOfPage":"https://markwell.page/ko/kindle-highlights-to-notion/","dateModified":"2026-12-25","datePublished":"2026-12-25","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/ko.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/ko/"},{"@type":"ListItem","position":2,"name":"하이라이트를 Notion으로","item":"https://markwell.page/ko/kindle-highlights-to-notion/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"코보나 tolino의 하이라이트로도 되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 어느 단말기의 하이라이트든 순서는 같습니다."}},{"@type":"Question","name":"노션 유료 요금제가 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. CSV 가져오기는 무료 요금제에 포함되어 있습니다."}},{"@type":"Question","name":"왜 구절이 첫 번째 열인가요?","acceptedAnswer":{"@type":"Answer","text":"노션은 첫 번째 열을 각 행의 제목으로 삼습니다. 구절 그 자체가 가장 쓸모 있는 제목이기 때문입니다."}},{"@type":"Question","name":"Markwell에서 노션으로 자동 동기화할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"할 수 없습니다. Markwell에는 서버가 없고 내 계정에 접속하지도 않습니다. 그래서 개인정보가 지켜지고 무료일 수 있습니다."}}]}</script>
 </head>
@@ -50,23 +52,19 @@
     <p class="crumbs"><a href="/ko/">Markwell</a><span aria-hidden="true"> › </span><span>하이라이트를 Notion으로</span></p>
     <h1>킨들·코보 하이라이트를 노션(Notion)으로 옮기는 방법</h1>
     <p class="lede">하이라이트를 노션에 모아 두는 데 유료 동기화 서비스가 꼭 필요한 것은 아닙니다. 표로 내보내 가져오면 책별로 걸러 볼 수 있는 데이터베이스가 만들어집니다.</p>
-    <p class="byline">최종 수정 <time datetime="2026-12-24">2026년 12월 24일</time> · 읽는 데 1분</p>
+    <p class="byline">최종 수정 <time datetime="2026-12-25">2026년 12월 25일</time> · 읽는 데 1분</p>
     
     <nav class="toc" aria-label="이 글의 순서"><h2>이 글의 순서</h2><ol><li><a href="#만들어지는-것">만들어지는 것</a></li><li><a href="#순서">순서</a></li><li><a href="#만들어-두면-좋은-보기">만들어 두면 좋은 보기</a></li><li><a href="#나중에-늘어난-하이라이트-더하기">나중에 늘어난 하이라이트 더하기</a></li><li><a href="#무료냐-자동이냐">무료냐, 자동이냐</a></li></ol></nav>
     <div class="prose">
 <section class="cta-box" aria-label="파일이 이미 있나요?">
   <h2 class="cta-title">파일이 이미 있나요?</h2>
-  <p>여기에 놓으면 몇 초 만에 모든 하이라이트가 펼쳐집니다.</p>
-  <div class="dropzone dropzone-compact" data-dropzone data-app="/app/?lang=ko">
-  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
-  <p class="dropzone-title">하이라이트 파일을 여기에 놓으세요</p>
+  <p>앱을 열고 파일을 놓으면 몇 초 만에 모든 하이라이트가 펼쳐집니다.</p>
+  <div class="dropzone dropzone-compact dropzone-link" data-droplink data-app="/app/?lang=ko">
   <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
   <div class="btn-row dropzone-actions">
-    <button class="btn btn-primary btn-large" type="button" data-pick>파일 선택</button>
+    <a class="btn btn-primary btn-large" href="/app/?lang=ko" data-app-link data-returning="내 서재 열기">앱 열기</a>
     <a class="btn btn-large" href="/app/?lang=ko&amp;sample=1">샘플 서재 보기</a>
   </div>
-  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
-  <noscript><p><a href="/app/?lang=ko">앱 열기</a></p></noscript>
 </div>
 <p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>브라우저 안에서만 읽습니다. 업로드도, 가입도 없습니다.</span></p>
 </section>
@@ -123,7 +121,7 @@
       <li><a href="/ko/about/">Markwell 소개</a></li><li><a href="/ko/privacy/">개인정보 보호</a></li>
       <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">소스 코드</a></li>
       <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">커피 한 잔 사기</a></li>
-      
+      <li><button class="linklike" type="button" data-consent hidden>개인정보 및 쿠키 설정</button></li>
     </ul></nav>
   </div>
   <nav class="foot-langs" aria-label="언어"><ul><li><a href="/kindle-highlights-to-notion/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/kindle-highlights-to-notion/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><a href="/ja/kindle-highlights-to-notion/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><span aria-current="true" lang="ko">한국어</span></li></ul></nav>

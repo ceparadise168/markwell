@@ -18,6 +18,7 @@ const on = { ...siteConfig, ads: { ...siteConfig.ads, client: CLIENT, slots: SLO
 const auto = { ...siteConfig, ads: { ...siteConfig.ads, client: CLIENT, slots: { top: "", middle: "", end: "" } } };
 
 const AD_NETWORK = /adsbygoogle|googlesyndication|doubleclick|googlefc/;
+const ACCOUNT_TAG = `<meta name="google-adsense-account" content="${CLIENT}">`;
 const dirs = {};
 
 before(async () => {
@@ -55,6 +56,7 @@ test("every page the site map lists is built, in each of the four languages", ()
 test("with no publisher id, nothing on the site touches an ad network", () => {
   for (const rel of [...pages.map((p) => p.rel), "app/index.html", "404.html"]) {
     assert.doesNotMatch(read("off", rel), AD_NETWORK, rel);
+    assert.doesNotMatch(read("off", rel), /google-adsense-account/, rel);
   }
   assert.equal(exists("off", "ads.txt"), false);
   assert.equal(exists("off", "assets/ads.js"), false);
@@ -77,6 +79,7 @@ test("the app loads nothing from anywhere else, with ads on or off", () => {
     assert.doesNotMatch(policy, /https?:/, "the app's policy names another origin");
     assert.doesNotMatch(html, /(?:src|href)="https?:/, "the app shell points at another origin");
     assert.doesNotMatch(html, AD_NETWORK);
+    assert.doesNotMatch(html, /google-adsense-account/);
     assert.doesNotMatch(html, /cloudflareinsights/);
   }
 });
@@ -105,6 +108,34 @@ test("with a publisher id, ads appear on the guide pages and nowhere else", () =
   for (const rel of ["404.html"]) assert.doesNotMatch(read("on", rel), AD_NETWORK, rel);
   assert.equal(read("on", "ads.txt"), "google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0\n");
   assert.ok(exists("on", "assets/ads.js"));
+});
+
+test("with a publisher id, every content page names the account, so ownership can be shown without ad code", () => {
+  for (const which of ["on", "auto"]) {
+    for (const p of pages) {
+      const html = read(which, p.rel);
+      assert.equal(html.split(ACCOUNT_TAG).length - 1, 1, `${p.rel}: the account tag is not there exactly once`);
+      assert.ok(html.indexOf(ACCOUNT_TAG) < html.indexOf("</head>"), `${p.rel}: the account tag is outside the head`);
+    }
+    // the home page proves ownership and still loads nothing from an ad network
+    assert.doesNotMatch(read(which, "index.html"), AD_NETWORK);
+  }
+});
+
+test("a publisher id that is not one stops the build", async () => {
+  for (const client of ["pub-3030905927579703", "ca-pub-123", "ca-pub-30309059275797030", " ca-pub-3030905927579703"]) {
+    const dir = scratchSite();
+    try {
+      await assert.rejects(build(dir, { ...siteConfig, ads: { ...siteConfig.ads, client } }), /not an AdSense publisher id/, client);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+});
+
+test("the site is configured with a well-formed publisher id, or with none", () => {
+  assert.match(siteConfig.ads.client, /^(ca-pub-\d{16})?$/);
+  for (const id of siteConfig.ads.pages) assert.ok(PAGES[id], `ads.pages lists "${id}", which is not a page`);
 });
 
 test("the first ad comes after the opening section, and ads are never back to back", () => {

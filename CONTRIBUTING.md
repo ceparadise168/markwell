@@ -93,7 +93,7 @@ follow the same spirit:
   build and test.
 - **A reader's file never leaves the browser,** and the app page loads
   nothing from another origin. Pages that carry advertising never open a
-  file.
+  highlights file.
 - **`site/` is generated and committed.** Change `web/`, run
   `node build.mjs`, and commit both. CI runs `node build.mjs --check`.
 - **Four locales in parity** (`en`, `zh-TW`, `ja`, `ko`), each written for
