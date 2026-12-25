@@ -60,13 +60,35 @@ function orderHighlights(list) {
     (a.ts || 0) - (b.ts || 0));
 }
 
+/* A note is never overwritten, and a note written since is never left
+   behind. A reader who adds a second note on the device and imports the file
+   again gets that note under the first; one who restores a backup over the
+   library it came from gets nothing twice. Lines are compared, because a
+   Kindle lists every note of a passage and the importer joins them. */
+function withNewNotes(mine, incoming) {
+  if (!textKey(incoming)) return mine || "";      // nothing in it that can be read
+  if (!mine) return incoming;
+  const have = new Set(mine.split("\n").map(textKey));
+  const fresh = [];
+  for (const line of incoming.split("\n")) {
+    const key = textKey(line);
+    if (!key || have.has(key)) continue;
+    have.add(key);
+    fresh.push(line.trim());
+  }
+  return fresh.length ? mine + "\n" + fresh.join("\n") : mine;
+}
+
 /**
  * Merge freshly imported books into the library, in place.
- * @returns {{newBooks: number, newHighlights: number, updated: number, total: number}}
+ * @returns {{newBooks: number, newHighlights: number, newWithNote: number, updated: number, newNotes: number, total: number}}
+ *   `newWithNote` counts the new highlights that carry a note. `updated`
+ *   counts highlights that were here already and gained something, and
+ *   `newNotes` those among them that gained a note.
  */
 export function mergeBooks(library, books, source) {
   const index = new Map(library.books.map((b) => [b.id, b]));
-  const report = { newBooks: 0, newHighlights: 0, updated: 0, total: 0 };
+  const report = { newBooks: 0, newHighlights: 0, newWithNote: 0, updated: 0, newNotes: 0, total: 0 };
   for (const incoming of books) {
     const title = clean(incoming.title) || "—";
     const author = clean(incoming.author);
@@ -89,9 +111,11 @@ export function mergeBooks(library, books, source) {
         // The same passage again: fill gaps, never overwrite what is there —
         // above all not a favourite or a note the reader added here.
         let changed = false;
-        for (const k of ["note", "date", "page", "chapter", "color"]) {
+        for (const k of ["date", "page", "chapter", "color"]) {
           if (!prior[k] && h[k]) { prior[k] = h[k]; changed = true; }
         }
+        const note = withNewNotes(prior.note, h.note);
+        if (note !== (prior.note || "")) { prior.note = note; changed = true; report.newNotes++; }
         if (!prior.ts && h.ts) { prior.ts = h.ts; changed = true; }
         if (prior.loc == null && h.loc != null) { prior.loc = h.loc; prior.locEnd = h.locEnd; changed = true; }
         if (h.fav && !prior.fav) { prior.fav = true; changed = true; }
@@ -107,6 +131,7 @@ export function mergeBooks(library, books, source) {
       book.highlights.push(item);
       known.set(hid, item);
       report.newHighlights++;
+      if (item.note) report.newWithNote++;
     }
     orderHighlights(book.highlights);
   }

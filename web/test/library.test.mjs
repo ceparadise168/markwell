@@ -44,23 +44,57 @@ test("merge: reading order, and a re-import adds only what is new", () => {
       hl("Simplify, simplify.", { loc: 900, date: "2024-07-01" }),
     ] },
   ], "kindle");
-  assert.deepEqual(again, { newBooks: 0, newHighlights: 1, updated: 0, total: 2 });
+  assert.deepEqual(again, { newBooks: 0, newHighlights: 1, newWithNote: 0, updated: 0, newNotes: 0, total: 2 });
   assert.equal(lib.books.length, 2);                       // same book despite spacing and case
   assert.equal(walden.highlights.length, 3);
   assert.equal(walden.highlights[0].fav, true);            // …and the re-import kept it
   assert.equal(walden.highlights[0].note, "Still true.");
 });
 
-test("merge: a second source fills gaps without overwriting", () => {
+test("merge: a second source fills gaps and adds its note, without overwriting", () => {
   const lib = sampleLibrary();
-  const r = mergeBooks(lib, [{ title: "Walden", author: "Henry David Thoreau", highlights: [
-    hl("The mass of men lead lives of quiet desperation.", { note: "another note", chapter: "Economy" }),
-  ] }], "kobo");
+  const fromKobo = () => [{ title: "Walden", author: "Henry David Thoreau", highlights: [
+    hl("The mass of men lead lives of quiet desperation.", { note: "another note", chapter: "Economy", page: "9" }),
+  ] }];
+  const r = mergeBooks(lib, fromKobo(), "kobo");
   const h = lib.books.find((b) => b.title === "Walden").highlights[0];
-  assert.equal(h.note, "Still true.");
-  assert.equal(h.chapter, "Economy");
-  assert.equal(r.updated, 1);
+  assert.equal(h.note, "Still true.\nanother note");      // the note that was here stays first, and stays as it was
+  assert.equal(h.chapter, "Economy");                     // a gap is filled
+  assert.equal(h.page, "5");                              // what was here is not replaced
+  assert.deepEqual([r.updated, r.newNotes], [1, 1]);
   assert.deepEqual(lib.books.find((b) => b.title === "Walden").sources, ["kindle", "kobo"]);
+
+  const again = mergeBooks(lib, fromKobo(), "kobo");     // and nothing is ever added twice
+  assert.deepEqual([again.updated, again.newNotes], [0, 0]);
+  assert.equal(h.note, "Still true.\nanother note");
+});
+
+test("merge: a note written after the first import arrives with the next one", () => {
+  // My Clippings.txt only grows. In June it lists the March note and the new
+  // one, and the importer hands both over as one note of two lines.
+  const passage = "The mass of men lead lives of quiet desperation.";
+  const file = (note) => [{ title: "Walden", author: "Henry David Thoreau", highlights: [hl(passage, { loc: 62, note })] }];
+  const lib = emptyLibrary();
+  assert.equal(mergeBooks(lib, file("Still true."), "kindle").newWithNote, 1);
+  const h = lib.books[0].highlights[0];
+  h.fav = true;
+
+  const june = mergeBooks(lib, file("Still true.\nRead it again in June: truer."), "kindle");
+  assert.deepEqual(june, { newBooks: 0, newHighlights: 0, newWithNote: 0, updated: 1, newNotes: 1, total: 1 });
+  assert.equal(h.note, "Still true.\nRead it again in June: truer.");     // exactly what a first import of the June file gives
+  assert.equal(h.fav, true);
+
+  // the same lines in another typographic dress, in another order, or fewer of them: nothing to add
+  for (const note of ["Read it again in June:  truer.\nStill true.", "Still true.", "", "  \n"]) {
+    assert.equal(mergeBooks(lib, file(note), "kindle").newNotes, 0);
+  }
+  assert.equal(h.note, "Still true.\nRead it again in June: truer.");
+
+  // a highlight that had no note gets the whole note, line breaks and all
+  const bare = emptyLibrary();
+  mergeBooks(bare, file(""), "kindle");
+  assert.equal(mergeBooks(bare, file("first\n\nsecond"), "kobo").newNotes, 1);
+  assert.equal(bare.books[0].highlights[0].note, "first\n\nsecond");
 });
 
 test("merge: passages that differ only in a sign, a capital or a space are all kept", () => {

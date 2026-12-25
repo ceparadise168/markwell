@@ -92,7 +92,7 @@ export async function importFiles(input) {
   }
 
   const report = {
-    files: [], newHighlights: 0, known: 0, newBooks: 0, vocab: 0, vocabKnown: 0, books: 0,
+    files: [], newHighlights: 0, known: 0, newNotes: 0, newBooks: 0, vocab: 0, vocabKnown: 0, books: 0,
     notes: 0, merged: 0, limited: 0, bookmarks: 0,
   };
   const good = results.filter((r) => !r.error && (r.books.length || r.vocab.length));
@@ -107,6 +107,8 @@ export async function importFiles(input) {
         const m = mergeBooks(app.library, r.books, r.source);
         report.newHighlights += m.newHighlights;
         report.known += m.total - m.newHighlights;
+        report.notes += m.newWithNote;
+        report.newNotes += m.newNotes;
         report.newBooks += m.newBooks;
         report.books += r.books.length;
         entry.highlights = m.total;
@@ -118,7 +120,6 @@ export async function importFiles(input) {
         entry.vocab = r.vocab.length;
       }
       if (r.stats) {
-        report.notes += r.stats.notes || 0;
         report.merged += r.stats.merged || 0;
         report.limited += r.stats.limited || 0;
         report.bookmarks += r.stats.bookmarks || 0;
@@ -138,26 +139,33 @@ export async function importFiles(input) {
 function showImportReport(report) {
   const anything = report.newHighlights + report.known + report.vocab + report.vocabKnown > 0;
   // When the news is about looked-up words, the report leads there, not to the books.
-  const aboutWords = !report.newHighlights && (report.vocab > 0 || (!report.known && report.vocabKnown > 0));
+  const aboutWords = !report.newHighlights && !report.newNotes && (report.vocab > 0 || (!report.known && report.vocabKnown > 0));
   const failed = report.files.filter((f) => f.error);
   const headline = report.newHighlights
     ? t("report.added", { highlights: tn("count.highlights", report.newHighlights), books: tn("count.books", report.books) })
+    // a note written since the last import, on a highlight that was here already, is news too
+    : report.newNotes ? t("report.notes_only", { notes: tn("count.notes", report.newNotes) })
     : report.vocab ? t("report.vocab_only", { words: tn("count.words", report.vocab) })
     : report.known ? t("report.nothing_new", { highlights: tn("count.highlights", report.known) })
     // ("{highlights}" is a counted phrase in every language, so the words fit the same sentence)
     : report.vocabKnown ? t("report.nothing_new", { highlights: tn("count.words", report.vocabKnown) })
     : t("report.nothing_found");
 
+  // The counts of highlights and notes say what this import did, not what the
+  // file holds: a file that has grown since last month is mostly things that
+  // were here already. (Merged, cut off, bookmarks: how the file was read.)
+  const untouched = report.known - report.newNotes;      // "left as they are"
   // Every fact below is about highlights. Under a headline about words it
   // would be read as a fact about the words, so there it is left out.
   const facts = aboutWords ? [] : [
-    report.newHighlights && report.known ? t("report.known", { n: num(report.known) }) : "",
+    report.newHighlights && untouched > 0 ? t("report.known", { n: num(untouched) }) : "",
     report.newBooks && report.newBooks !== report.books ? t("report.new_books", { n: num(report.newBooks) }) : "",
     report.notes && report.newHighlights ? t("report.notes", { n: num(report.notes) }) : "",
+    report.newNotes && report.newHighlights ? t("report.new_notes", { n: num(report.newNotes) }) : "",
     report.merged ? t("report.merged", { n: num(report.merged) }) : "",
     report.limited ? t("report.limited", { n: num(report.limited) }) : "",
     report.bookmarks ? t("report.bookmarks", { n: num(report.bookmarks) }) : "",
-    report.vocab && report.newHighlights ? t("report.vocab", { n: num(report.vocab) }) : "",
+    report.vocab && (report.newHighlights || report.newNotes) ? t("report.vocab", { n: num(report.vocab) }) : "",
   ].filter(Boolean);
 
   const fileLine = (f) => {
