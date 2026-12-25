@@ -600,8 +600,8 @@ Found a bug, or have an e-reader whose highlights Markwell can't read yet? [Open
 
 ## The website
 
-- The guide pages count visits with Cloudflare Web Analytics. It sets no cookies and does not follow you from site to site. We see totals: how many visits a page had, from which countries and which kinds of browser.
-- The site is served by Cloudflare. Like any web host, it processes your IP address and browser details in order to deliver pages and keep the service secure.
+- The website's pages, though not the app, count visits with Cloudflare Web Analytics. It sets no cookies and does not follow you from site to site. We see totals: how many visits a page had, from which countries and which kinds of browser.
+- The site is served by Cloudflare. Like any web host, it processes your IP address and browser details in order to deliver pages and keep the service secure. To tell visitors from automated traffic, Cloudflare may also store a security cookie named cf_clearance in your browser, for up to a year. It is set for this site only, it is not used for advertising, and we never read it.
 
 {{ads}}
 

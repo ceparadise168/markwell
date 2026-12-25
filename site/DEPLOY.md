@@ -142,10 +142,30 @@ operator: {
 ## 七、流量統計
 
 用的是 Cloudflare Web Analytics（不放 Cookie）。Token 在
-`web/site.config.mjs` 的 `analytics.cloudflareToken`，只會載入在內容頁；
+`web/site.config.mjs` 的 `analytics.cloudflareToken`，載入在所有內容頁（首頁、
+教學、關於、隱私權頁與 404 頁）；
 工具（`/app/`）不載入任何第三方程式。把 token 清空並重新建置就會關閉。
 
 ## 八、換網域
 
 網域寫在 `web/src/app/site-map.js` 的 `ORIGIN`。改掉之後重新建置，
 canonical、hreflang、網站地圖、預覽圖網址都會一起更新。
+
+## 九、Cloudflare 的防機器人功能（Bot Fight Mode）
+
+這個網域在 Cloudflare 開著 Bot Fight Mode。它不在 repo 裡，是 Cloudflare 後台
+的設定，但會改變訪客實際拿到的頁面，所以記在這裡：
+
+- Cloudflare 會在每個 HTML 頁面的結尾自動加一段程式（載入
+  `/cdn-cgi/challenge-platform/…`），用來分辨真人與自動化程式。
+- 教學頁沒有內容安全政策（因為要放廣告），這段程式會執行，並在訪客的瀏覽器
+  留下一個名為 `cf_clearance` 的 Cookie：只屬於本站、網頁上的程式讀不到、
+  期限一年。四個語言的隱私權頁都有說明這個 Cookie。
+- 首頁、關於、隱私權頁與工具（`/app/`）有嚴格的內容安全政策，瀏覽器會擋下這段
+  程式。功能完全不受影響，只是開發者工具的主控台會多一行「Refused to execute
+  inline script」的訊息，這是預期中的。
+
+不想要這段程式和這個 Cookie 的話，到 Cloudflare 後台的 Security → Settings，
+篩選 Bot traffic，把 Bot fight mode 關掉即可。這是靜態網站，沒有登入、表單
+或 API 需要保護，關掉不影響網站運作；代價是 Cloudflare 不再自動刁難已知的
+機器人流量。

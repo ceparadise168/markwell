@@ -190,6 +190,8 @@ test("the privacy page says what is true for the build it is in", () => {
     assert.doesNotMatch(read("off", p.rel), /adssettings\.google\.com/, p.rel);
     assert.match(read("on", p.rel), /adssettings\.google\.com/, p.rel);
     assert.match(read("on", p.rel), /policies\.google\.com\/technologies\/partner-sites/, p.rel);
+    // the host's own security cookie is named in every language, with ads or without
+    for (const which of ["off", "on", "auto"]) assert.match(read(which, p.rel), /cf_clearance/, p.rel);
   }
 });
 
