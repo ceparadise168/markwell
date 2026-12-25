@@ -195,6 +195,17 @@ test("the privacy page says what is true for the build it is in", () => {
   }
 });
 
+test("visits are counted on every page of the website and never in the app, as the privacy page says", () => {
+  // The privacy page tells readers exactly this, in each language. If the
+  // counter ever moves, that sentence has to move with it.
+  const counter = "static.cloudflareinsights.com/beacon.min.js";
+  const counted = Boolean(siteConfig.analytics.cloudflareToken);
+  for (const which of ["off", "on", "auto"]) {
+    for (const p of pages) assert.equal(read(which, p.rel).includes(counter), counted, `${which}: ${p.rel}`);
+    assert.equal(read(which, "app/index.html").includes(counter), false, `${which}: the app`);
+  }
+});
+
 test("every page says who makes Markwell, and links out without a tracking tag", () => {
   const { name, url, email } = siteConfig.operator;
   for (const p of pages) {

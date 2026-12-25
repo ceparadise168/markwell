@@ -143,7 +143,7 @@ operator: {
 
 用的是 Cloudflare Web Analytics（不放 Cookie）。Token 在
 `web/site.config.mjs` 的 `analytics.cloudflareToken`，載入在所有內容頁（首頁、
-教學、關於、隱私權頁與 404 頁）；
+教學、關於與隱私權頁）；404 頁不載入，
 工具（`/app/`）不載入任何第三方程式。把 token 清空並重新建置就會關閉。
 
 ## 八、換網域
@@ -151,13 +151,13 @@ operator: {
 網域寫在 `web/src/app/site-map.js` 的 `ORIGIN`。改掉之後重新建置，
 canonical、hreflang、網站地圖、預覽圖網址都會一起更新。
 
-## 九、Cloudflare 的防機器人功能（Bot Fight Mode）
+## 九、Cloudflare 的防機器人程式（JavaScript Detections）
 
-這個網域在 Cloudflare 開著 Bot Fight Mode。它不在 repo 裡，是 Cloudflare 後台
-的設定，但會改變訪客實際拿到的頁面，所以記在這裡：
+Cloudflare 會在這個網域的每個 HTML 頁面結尾自動加一段程式（載入
+`/cdn-cgi/challenge-platform/…`），用來分辨真人與自動化程式。這個功能叫
+JavaScript Detections。它不在 repo 裡，是 Cloudflare 那邊的設定，但會改變訪客
+實際拿到的頁面，所以記在這裡：
 
-- Cloudflare 會在每個 HTML 頁面的結尾自動加一段程式（載入
-  `/cdn-cgi/challenge-platform/…`），用來分辨真人與自動化程式。
 - 教學頁沒有內容安全政策（因為要放廣告），這段程式會執行，並在訪客的瀏覽器
   留下一個名為 `cf_clearance` 的 Cookie：只屬於本站、網頁上的程式讀不到、
   期限一年。四個語言的隱私權頁都有說明這個 Cookie。
@@ -165,7 +165,26 @@ canonical、hreflang、網站地圖、預覽圖網址都會一起更新。
   程式。功能完全不受影響，只是開發者工具的主控台會多一行「Refused to execute
   inline script」的訊息，這是預期中的。
 
-不想要這段程式和這個 Cookie 的話，到 Cloudflare 後台的 Security → Settings，
-篩選 Bot traffic，把 Bot fight mode 關掉即可。這是靜態網站，沒有登入、表單
-或 API 需要保護，關掉不影響網站運作；代價是 Cloudflare 不再自動刁難已知的
-機器人流量。
+後台 Security → Settings 的 Bot fight mode 開關管的是要不要刁難已知的機器人，
+不是這段程式。2026-12-25 實測：把 Bot fight mode 關掉之後，程式和 Cookie 都還在。
+所以不論那個開關是開是關，隱私權頁的說明都成立。
+
+免費方案的後台沒有 JavaScript Detections 的開關，要關只能用 Cloudflare 的 API。
+Token 需要這個網域的 Bot Management 編輯權限：
+
+```
+curl -X PUT "https://api.cloudflare.com/client/v4/zones/ZONE_ID/bot_management" \
+  -H "Authorization: Bearer TOKEN" -H "Content-Type: application/json" \
+  --data '{"enable_js":false}'
+```
+
+這個做法來自 Cloudflare 的 API 文件與社群的回報，本站沒有實際執行過。關掉之後，
+請把四個語言隱私權頁裡說明 `cf_clearance` 的那一句拿掉
+（`web/src/site/content/` 底下四個檔案），並拿掉 `web/test/site.test.mjs` 裡
+檢查這一句的那一行。
+
+檢查這段程式在不在：下面這行印出 1 表示在，0 表示不在。
+
+```
+curl -s https://markwell.page/ | grep -c challenge-platform
+```
