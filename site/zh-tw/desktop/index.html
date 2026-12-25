@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markwell 桌面版：離線備份 Kobo 劃線</title>
+<meta name="description" content="免費、開放原始碼的 macOS 與 Windows App，把 Kobo 的劃線備份成可以閱讀的書櫃，並匯出 Markdown、CSV 和 Anki。不靠雲端，不用帳號。">
+<link rel="canonical" href="https://markwell.page/zh-tw/desktop/">
+<link rel="alternate" hreflang="en" href="https://markwell.page/desktop/">
+<link rel="alternate" hreflang="zh-TW" href="https://markwell.page/zh-tw/desktop/">
+<link rel="alternate" hreflang="ja" href="https://markwell.page/ja/desktop/">
+<link rel="alternate" hreflang="ko" href="https://markwell.page/ko/desktop/">
+<link rel="alternate" hreflang="x-default" href="https://markwell.page/desktop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Markwell">
+<meta property="og:title" content="Markwell 桌面版：離線備份 Kobo 劃線">
+<meta property="og:description" content="免費、開放原始碼的 macOS 與 Windows App，把 Kobo 的劃線備份成可以閱讀的書櫃，並匯出 Markdown、CSV 和 Anki。不靠雲端，不用帳號。">
+<meta property="og:url" content="https://markwell.page/zh-tw/desktop/">
+<meta property="og:image" content="https://markwell.page/img/og/zh-tw.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="google-adsense-account" content="ca-pub-3030905927579703">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030905927579703" crossorigin="anonymous"></script>
+<script defer src="/assets/ads.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Markwell 桌面版","description":"免費、開放原始碼的 macOS 與 Windows App，把 Kobo 的劃線備份成可以閱讀的書櫃，並匯出 Markdown、CSV 和 Anki。不靠雲端，不用帳號。","inLanguage":"zh-TW","mainEntityOfPage":"https://markwell.page/zh-tw/desktop/","dateModified":"2026-12-25","datePublished":"2026-12-25","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/zh-tw.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/zh-tw/"},{"@type":"ListItem","position":2,"name":"桌面版","item":"https://markwell.page/zh-tw/desktop/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"桌面版支援 Kindle 嗎？","acceptedAnswer":{"@type":"Answer","text":"目前還沒有。Kindle 和 tolino 的劃線，請用網頁版，它可以直接讀取它們的檔案。"}},{"@type":"Question","name":"它會連上網路嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。它只對你自己的電腦提供頁面，不會建立任何網路連線。"}},{"@type":"Question","name":"真的免費嗎？","acceptedAnswer":{"@type":"Answer","text":"是的，而且以 MIT 授權開放原始碼。"}}]}</script>
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/zh-tw/" aria-label="Markwell"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+    <nav class="site-nav" aria-label="網站導覽">
+      <a href="/zh-tw/kobo-highlights-export/">Kobo</a><a href="/zh-tw/kindle-highlights-export/">Kindle</a><a href="/zh-tw/quote-card-maker/">金句圖卡</a><a href="/zh-tw/reading-notes/">讀書筆記</a>
+    </nav>
+    <a class="btn btn-primary btn-small site-cta" href="/app/?lang=zh-TW" data-app-link data-returning="打開我的書櫃">開始使用</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <p class="crumbs"><a href="/zh-tw/">Markwell</a><span aria-hidden="true"> › </span><span>桌面版</span></p>
+    <h1>Markwell 桌面版</h1>
+    <p class="lede">一個給 macOS 和 Windows 用的小工具：備份你 Kobo 上的劃線，變成可以閱讀、搜尋、收藏的書櫃。一切都在你自己的電腦裡。</p>
+    <p class="byline">更新於 <time datetime="2026-12-25">2026年12月25日</time> · 閱讀約 1 分鐘</p>
+    
+    <nav class="toc" aria-label="本頁內容"><h2>本頁內容</h2><ol><li><a href="#它能做的事">它能做的事</a></li><li><a href="#桌面版-還是網頁版">桌面版，還是網頁版？</a></li><li><a href="#第一次打開時-電腦猶豫了一下">第一次打開時，電腦猶豫了一下？</a></li><li><a href="#不喜歡-隨時都能移除">不喜歡？隨時都能移除</a></li></ol></nav>
+    <div class="prose">
+<p class="btn-row downloads">
+  <a class="btn btn-primary" href="https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-macOS.dmg">下載 macOS 版</a>
+  <a class="btn" href="https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-Windows.zip">下載 Windows 版</a>
+  <a class="btn btn-quiet" href="https://github.com/ceparadise168/markwell/releases/latest" target="_blank" rel="noopener">所有下載</a>
+</p>
+<p>macOS 請打開磁碟映像檔，把 Markwell 拖進「應用程式」；Windows 請解壓縮後打開。Markwell 會在你的瀏覽器中開啟。比較喜歡命令列？<code>pipx install markwell</code> 是同一個 App。</p>
+<figure class="shot"><img src="/img/desktop/library.zh-tw.webp" width="1280" height="860" alt="桌面版 Markwell 的書櫃畫面：最上方是一句值得重溫的劃線，下面是搜尋框和一本本書的卡片" loading="lazy" decoding="async"></figure>
+<h2 id="它能做的事">它能做的事</h2>
+<ul><li><strong>安全備份。</strong> 每次備份都是一份帶時間戳記的副本，絕不覆寫。Markwell 只會讀取你的 Kobo，什麼都不會寫入裝置。</li><li><strong>給你一個書櫃。</strong> 每本書一頁，依閱讀順序排列，筆記就在下方，每一句都能搜尋。</li><li><strong>把句子帶回來。</strong> 每天從你的閱讀裡帶回一句話，任何劃線都能變成金句圖卡。</li><li><strong>五種匯出格式。</strong> Markdown、JSON、CSV、Anki 字卡，以及可列印的 HTML 書櫃。</li><li><strong>用你自己的資料夾。</strong> 所有東西都放在一個普通資料夾裡。想同步的話，把它放在 iCloud 雲端硬碟、Google 雲端硬碟、Dropbox 或 OneDrive；Markwell 自己不會上傳任何東西。</li></ul>
+<h2 id="桌面版-還是網頁版">桌面版，還是網頁版？</h2>
+<p>想馬上看看自己的劃線、劃線來自 Kindle 或 tolino，或是人在手機上，用<a href="/app/?lang=zh-TW">網頁版</a>。想幫 Kobo 留下一份份帶日期、可以保存很多年的備份，或是想要可列印的書櫃，用桌面版。</p>
+<h2 id="第一次打開時-電腦猶豫了一下">第一次打開時，電腦猶豫了一下？</h2>
+<p>Markwell 是自由軟體，下載檔沒有程式碼簽署憑證，所以第一次啟動時，作業系統會多向你確認一次。</p>
+<ul><li><strong>macOS：</strong> 在 Markwell 上按右鍵，選擇<strong>打開</strong>，然後再按一次<strong>打開</strong>。較新的 macOS（Sequoia 之後）請先打開 Markwell 一次，再到<strong>系統設定 → 隱私權與安全性</strong>，按<strong>強制打開</strong>。</li><li><strong>Windows：</strong> 出現 SmartScreen 視窗時，點選<strong>其他資訊</strong>，再點<strong>仍要執行</strong>。</li></ul>
+<h2 id="不喜歡-隨時都能移除">不喜歡？隨時都能移除</h2>
+<p>Markwell 不會在背景安裝任何東西：沒有服務、沒有帳號、沒有網路連線。把它丟進垃圾桶或資源回收筒，就什麼都不會留下。你的書櫃放在它自己的資料夾裡（預設是 <code>~/Markwell</code>），不會被動到。</p>
+    </div>
+    <section class="faq"><h2 id="faq">常見問題</h2>
+<details><summary>桌面版支援 Kindle 嗎？</summary><div class="faq-a"><p>目前還沒有。Kindle 和 tolino 的劃線，請用網頁版，它可以直接讀取它們的檔案。</p></div></details>
+<details><summary>它會連上網路嗎？</summary><div class="faq-a"><p>不會。它只對你自己的電腦提供頁面，不會建立任何網路連線。</p></div></details>
+<details><summary>真的免費嗎？</summary><div class="faq-a"><p>是的，而且以 MIT 授權開放原始碼。</p></div></details>
+</section>
+    <div class="share" data-share>
+  <span class="share-label">分享這一頁</span>
+  <button class="chip" type="button" data-share-native data-title="Markwell 桌面版：離線備份 Kobo 劃線" hidden>分享</button>
+  <a class="chip" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fmarkwell.page%2Fzh-tw%2Fdesktop%2F" target="_blank" rel="noopener">LINE</a><a class="chip" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmarkwell.page%2Fzh-tw%2Fdesktop%2F" target="_blank" rel="noopener">Facebook</a><a class="chip" href="https://www.threads.net/intent/post?text=Markwell%20%E6%A1%8C%E9%9D%A2%E7%89%88%EF%BC%9A%E9%9B%A2%E7%B7%9A%E5%82%99%E4%BB%BD%20Kobo%20%E5%8A%83%E7%B7%9A%20https%3A%2F%2Fmarkwell.page%2Fzh-tw%2Fdesktop%2F" target="_blank" rel="noopener">Threads</a>
+  <button class="chip" type="button" data-copy-link data-done="連結已複製">複製連結</button>
+</div>
+    
+    <nav class="related" aria-label="延伸閱讀"><h2>延伸閱讀</h2><ul>
+<li><a href="/zh-tw/kobo-highlights-export/"><span class="related-title">Kobo 的劃線與筆記，怎麼匯出？</span><span class="related-desc">把 Kobo 閱讀器裡的劃線和筆記匯出來，連自己放進去的 EPUB 也包含：KoboReader.sqlite、Kobo 官方匯出，以及機器上的隱藏選項，逐步教學。</span></a></li>
+<li><a href="/zh-tw/kindle-highlights-to-obsidian/"><span class="related-title">怎麼把 Kindle、Kobo 的劃線放進 Obsidian？</span><span class="related-desc">把 Kindle 或 Kobo 的劃線變成乾淨的 Markdown 筆記，放進 Obsidian：每本書一則，附屬性、章節和你自己的筆記。不必裝外掛。</span></a></li>
+<li><a href="/zh-tw/kindle-highlights-to-anki/"><span class="related-title">怎麼把 Kindle、Kobo 的劃線變成 Anki 字卡？</span><span class="related-desc">把 Kindle 或 Kobo 的劃線做成 Anki 字卡，Kindle 查過的單字也能變成單字卡。免費、在瀏覽器裡完成，匯入只要點兩下。</span></a></li>
+</ul></nav>
+  </article>
+</main>
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/zh-tw/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+      <p class="foot-tagline">把讀過的，好好記下。</p>
+      <p class="foot-made">製作：<a href="https://github.com/ceparadise168" target="_blank" rel="noopener">Eric Tu</a></p>
+    </div>
+    <nav class="foot-col" aria-label="工具"><h2>工具</h2><ul>
+      <li><a href="/app/?lang=zh-TW">劃線整理工具</a></li>
+      <li><a href="/zh-tw/quote-card-maker/">金句圖卡</a></li><li><a href="/zh-tw/desktop/">Kobo 桌面備份版</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="教學"><h2>教學</h2><ul>
+      <li><a href="/zh-tw/kobo-highlights-export/">匯出 Kobo 劃線</a></li><li><a href="/zh-tw/kindle-highlights-export/">匯出 Kindle 劃線</a></li>
+      <li><a href="/zh-tw/kindle-highlights-to-notion/">Notion</a></li><li><a href="/zh-tw/kindle-highlights-to-obsidian/">Obsidian</a></li><li><a href="/zh-tw/kindle-highlights-to-anki/">Anki</a></li>
+      <li><a href="/zh-tw/readwise-alternative/">Readwise 替代方案</a></li><li><a href="/zh-tw/reading-notes/">讀書筆記</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="關於"><h2>關於</h2><ul>
+      <li><a href="/zh-tw/about/">關於 Markwell</a></li><li><a href="/zh-tw/privacy/">隱私權</a></li>
+      <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">原始碼</a></li>
+      <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">請我喝杯咖啡</a></li>
+      <li><button class="linklike" type="button" data-consent hidden>隱私與 Cookie 設定</button></li>
+    </ul></nav>
+  </div>
+  <nav class="foot-langs" aria-label="語言"><ul><li><a href="/desktop/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><span aria-current="true" lang="zh-TW">繁體中文</span></li><li><a href="/ja/desktop/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><a href="/ko/desktop/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li></ul></nav>
+  <p class="foot-legal">© 2026 Eric Tu · 工具免費，並以 MIT 授權開放原始碼。</p>
+</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<aside id="lang-hint" class="lang-hint" aria-label="語言" hidden></aside>
+</body>
+</html>

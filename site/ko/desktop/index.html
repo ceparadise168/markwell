@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markwell 데스크톱: 코보 하이라이트를 오프라인으로 백업</title>
+<meta name="description" content="코보(Kobo) 하이라이트를 백업해 읽을 수 있는 서재, Markdown, CSV, Anki로 바꿔 주는 macOS·Windows용 무료 오픈 소스 앱. 클라우드도 계정도 없습니다.">
+<link rel="canonical" href="https://markwell.page/ko/desktop/">
+<link rel="alternate" hreflang="en" href="https://markwell.page/desktop/">
+<link rel="alternate" hreflang="zh-TW" href="https://markwell.page/zh-tw/desktop/">
+<link rel="alternate" hreflang="ja" href="https://markwell.page/ja/desktop/">
+<link rel="alternate" hreflang="ko" href="https://markwell.page/ko/desktop/">
+<link rel="alternate" hreflang="x-default" href="https://markwell.page/desktop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Markwell">
+<meta property="og:title" content="Markwell 데스크톱: 코보 하이라이트를 오프라인으로 백업">
+<meta property="og:description" content="코보(Kobo) 하이라이트를 백업해 읽을 수 있는 서재, Markdown, CSV, Anki로 바꿔 주는 macOS·Windows용 무료 오픈 소스 앱. 클라우드도 계정도 없습니다.">
+<meta property="og:url" content="https://markwell.page/ko/desktop/">
+<meta property="og:image" content="https://markwell.page/img/og/ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="google-adsense-account" content="ca-pub-3030905927579703">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030905927579703" crossorigin="anonymous"></script>
+<script defer src="/assets/ads.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Markwell 데스크톱","description":"코보(Kobo) 하이라이트를 백업해 읽을 수 있는 서재, Markdown, CSV, Anki로 바꿔 주는 macOS·Windows용 무료 오픈 소스 앱. 클라우드도 계정도 없습니다.","inLanguage":"ko","mainEntityOfPage":"https://markwell.page/ko/desktop/","dateModified":"2026-12-25","datePublished":"2026-12-25","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/ko.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/ko/"},{"@type":"ListItem","position":2,"name":"데스크톱 앱","item":"https://markwell.page/ko/desktop/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"데스크톱 앱은 킨들을 지원하나요?","acceptedAnswer":{"@type":"Answer","text":"아직 지원하지 않습니다. 킨들과 tolino의 하이라이트는 파일을 바로 읽는 웹 앱을 쓰세요."}},{"@type":"Question","name":"인터넷에 연결하나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 페이지를 보여 주는 상대는 내 컴퓨터뿐이며, 외부로 나가는 연결은 만들지 않습니다."}},{"@type":"Question","name":"정말 무료인가요?","acceptedAnswer":{"@type":"Answer","text":"네. MIT 라이선스의 오픈 소스입니다."}}]}</script>
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/ko/" aria-label="Markwell"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+    <nav class="site-nav" aria-label="사이트">
+      <a href="/ko/kindle-highlights-export/">Kindle</a><a href="/ko/kobo-highlights-export/">Kobo</a><a href="/ko/quote-card-maker/">문장 카드</a><a href="/ko/reading-notes/">독서 노트</a>
+    </nav>
+    <a class="btn btn-primary btn-small site-cta" href="/app/?lang=ko" data-app-link data-returning="내 서재 열기">앱 열기</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <p class="crumbs"><a href="/ko/">Markwell</a><span aria-hidden="true"> › </span><span>데스크톱 앱</span></p>
+    <h1>Markwell 데스크톱</h1>
+    <p class="lede">코보의 하이라이트를 백업해 읽고, 검색하고, 오래 간직할 수 있는 서재로 만드는 macOS·Windows용 작은 앱입니다. 모든 것은 내 컴퓨터 안에서만 이루어집니다.</p>
+    <p class="byline">최종 수정 <time datetime="2026-12-25">2026년 12월 25일</time> · 읽는 데 2분</p>
+    
+    <nav class="toc" aria-label="이 글의 순서"><h2>이 글의 순서</h2><ol><li><a href="#하는-일">하는 일</a></li><li><a href="#데스크톱-앱과-웹-앱">데스크톱 앱과 웹 앱</a></li><li><a href="#처음-열-때-컴퓨터가-머뭇거린다면">처음 열 때 컴퓨터가 머뭇거린다면</a></li><li><a href="#언제든-지울-수-있습니다">언제든 지울 수 있습니다</a></li></ol></nav>
+    <div class="prose">
+<p class="btn-row downloads">
+  <a class="btn btn-primary" href="https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-macOS.dmg">macOS용 다운로드</a>
+  <a class="btn" href="https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-Windows.zip">Windows용 다운로드</a>
+  <a class="btn btn-quiet" href="https://github.com/ceparadise168/markwell/releases/latest" target="_blank" rel="noopener">모든 다운로드</a>
+</p>
+<p>macOS에서는 디스크 이미지를 열어 Markwell을 응용 프로그램 폴더로 드래그합니다. Windows에서는 압축을 풀고 엽니다. Markwell은 브라우저에서 열립니다. 명령줄이 더 편하다면 <code>pipx install markwell</code>로 같은 앱을 설치할 수 있습니다.</p>
+<figure class="shot"><img src="/img/desktop/library.webp" width="1280" height="860" alt="데스크톱용 Markwell의 서재 화면. 맨 위에 다시 읽을 한 문장이 있고, 그 아래에 검색 상자와 책 카드가 놓여 있습니다" loading="lazy" decoding="async"></figure>
+<h2 id="하는-일">하는 일</h2>
+<ul><li><strong>안전한 백업.</strong> 백업은 모두 타임스탬프가 붙은 사본으로 저장되고 절대 덮어쓰지 않습니다. Markwell은 코보를 읽기만 할 뿐 기기에 아무것도 쓰지 않습니다.</li><li><strong>읽을 수 있는 서재.</strong> 책마다 한 페이지, 읽은 순서대로, 메모는 바로 아래에. 모든 문장을 검색할 수 있습니다.</li><li><strong>문장이 돌아옵니다.</strong> 매일 내 독서에서 한 구절이 돌아옵니다. 어떤 하이라이트든 문장 카드로 만들 수 있습니다.</li><li><strong>다섯 가지 내보내기 형식.</strong> Markdown, JSON, CSV, Anki 암기 카드, 인쇄할 수 있는 HTML 서재.</li><li><strong>내 폴더 그대로.</strong> 모든 것은 평범한 폴더 하나에 담깁니다. 동기화하고 싶다면 그 폴더를 iCloud Drive, Google 드라이브, Dropbox, OneDrive에 두면 됩니다. Markwell은 아무것도 업로드하지 않습니다.</li></ul>
+<h2 id="데스크톱-앱과-웹-앱">데스크톱 앱과 웹 앱</h2>
+<p>지금 바로 하이라이트를 보고 싶을 때, 하이라이트가 킨들이나 tolino의 것일 때, 휴대폰에서 쓰고 싶을 때는 <a href="/app/?lang=ko">웹 앱</a>을 쓰세요. 코보의 날짜별 백업을 몇 년씩 쌓아 두고 싶거나 인쇄할 수 있는 서재가 필요하다면 데스크톱 앱이 맞습니다.</p>
+<h2 id="처음-열-때-컴퓨터가-머뭇거린다면">처음 열 때 컴퓨터가 머뭇거린다면</h2>
+<p>Markwell은 자유 소프트웨어이고, 다운로드에는 코드 서명 인증서가 없습니다. 그래서 처음 실행할 때 운영체제가 한 번 더 확인을 요청합니다.</p>
+<ul><li><strong>macOS:</strong> Markwell을 마우스 오른쪽 버튼으로 클릭해 <strong>열기</strong>를 고른 다음, 대화 상자에서 다시 <strong>열기</strong>를 클릭합니다. macOS Sequoia 이후에는 Markwell을 한 번 연 뒤 <strong>시스템 설정 → 개인정보 보호 및 보안</strong>에서 <strong>그래도 열기</strong>(Open Anyway)를 클릭하세요.</li><li><strong>Windows:</strong> SmartScreen 창이 나타나면 <strong>추가 정보</strong>를 클릭한 뒤 <strong>실행</strong>을 클릭합니다.</li></ul>
+<h2 id="언제든-지울-수-있습니다">언제든 지울 수 있습니다</h2>
+<p>Markwell은 백그라운드에 아무것도 설치하지 않습니다. 상주 서비스도, 계정도, 네트워크 연결도 없습니다. 휴지통으로 옮기면 남는 것이 없습니다. 서재는 별도의 폴더(기본값 <code>~/Markwell</code>)에 있으며 그대로 남습니다.</p>
+    </div>
+    <section class="faq"><h2 id="faq">자주 묻는 질문</h2>
+<details><summary>데스크톱 앱은 킨들을 지원하나요?</summary><div class="faq-a"><p>아직 지원하지 않습니다. 킨들과 tolino의 하이라이트는 파일을 바로 읽는 웹 앱을 쓰세요.</p></div></details>
+<details><summary>인터넷에 연결하나요?</summary><div class="faq-a"><p>아니요. 페이지를 보여 주는 상대는 내 컴퓨터뿐이며, 외부로 나가는 연결은 만들지 않습니다.</p></div></details>
+<details><summary>정말 무료인가요?</summary><div class="faq-a"><p>네. MIT 라이선스의 오픈 소스입니다.</p></div></details>
+</section>
+    <div class="share" data-share>
+  <span class="share-label">이 페이지 공유</span>
+  <button class="chip" type="button" data-share-native data-title="Markwell 데스크톱: 코보 하이라이트를 오프라인으로 백업" hidden>공유</button>
+  <a class="chip" href="https://x.com/intent/post?url=https%3A%2F%2Fmarkwell.page%2Fko%2Fdesktop%2F&amp;text=Markwell%20%EB%8D%B0%EC%8A%A4%ED%81%AC%ED%86%B1%3A%20%EC%BD%94%EB%B3%B4%20%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8%EB%A5%BC%20%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%EC%9C%BC%EB%A1%9C%20%EB%B0%B1%EC%97%85" target="_blank" rel="noopener">X</a><a class="chip" href="https://www.threads.net/intent/post?text=Markwell%20%EB%8D%B0%EC%8A%A4%ED%81%AC%ED%86%B1%3A%20%EC%BD%94%EB%B3%B4%20%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8%EB%A5%BC%20%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%EC%9C%BC%EB%A1%9C%20%EB%B0%B1%EC%97%85%20https%3A%2F%2Fmarkwell.page%2Fko%2Fdesktop%2F" target="_blank" rel="noopener">Threads</a><a class="chip" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmarkwell.page%2Fko%2Fdesktop%2F" target="_blank" rel="noopener">Facebook</a><a class="chip" href="https://band.us/plugin/share?body=Markwell%20%EB%8D%B0%EC%8A%A4%ED%81%AC%ED%86%B1%3A%20%EC%BD%94%EB%B3%B4%20%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8%EB%A5%BC%20%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%EC%9C%BC%EB%A1%9C%20%EB%B0%B1%EC%97%85%0Ahttps%3A%2F%2Fmarkwell.page%2Fko%2Fdesktop%2F&amp;route=markwell.page" target="_blank" rel="noopener">BAND</a>
+  <button class="chip" type="button" data-copy-link data-done="링크를 복사했습니다">링크 복사</button>
+</div>
+    
+    <nav class="related" aria-label="이어서 읽기"><h2>이어서 읽기</h2><ul>
+<li><a href="/ko/kobo-highlights-export/"><span class="related-title">코보 하이라이트와 메모를 내보내는 방법</span><span class="related-desc">코보(Kobo) 단말기의 하이라이트와 메모를 내보내는 방법. KoboReader.sqlite, Kobo 자체 내보내기, 기기에 숨겨진 옵션을 비교합니다. 직접 넣은 책도 포함됩니다.</span></a></li>
+<li><a href="/ko/kindle-highlights-to-obsidian/"><span class="related-title">킨들·코보 하이라이트를 옵시디언(Obsidian)으로 가져오는 방법</span><span class="related-desc">킨들이나 코보의 하이라이트를 옵시디언(Obsidian)용 Markdown 노트로 만듭니다. 책 한 권에 노트 하나, 속성과 장 제목, 내 메모까지. 플러그인이 필요 없습니다.</span></a></li>
+<li><a href="/ko/kindle-highlights-to-anki/"><span class="related-title">킨들·코보 하이라이트를 Anki 암기 카드로 만드는 방법</span><span class="related-desc">킨들이나 코보의 하이라이트를 Anki 암기 카드로 만듭니다. 킨들에서 찾아본 영어 단어는 예문이 붙은 단어 카드가 됩니다. 무료이고, 브라우저 안에서 끝나며, 가져오기는 클릭 두 번입니다.</span></a></li>
+</ul></nav>
+  </article>
+</main>
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/ko/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+      <p class="foot-tagline">읽은 문장을 오래 간직하세요.</p>
+      <p class="foot-made">만든 사람: <a href="https://github.com/ceparadise168" target="_blank" rel="noopener">Eric Tu</a></p>
+    </div>
+    <nav class="foot-col" aria-label="도구"><h2>도구</h2><ul>
+      <li><a href="/app/?lang=ko">하이라이트 앱</a></li>
+      <li><a href="/ko/quote-card-maker/">문장 카드</a></li><li><a href="/ko/desktop/">Kobo용 데스크톱 앱</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="안내"><h2>안내</h2><ul>
+      <li><a href="/ko/kindle-highlights-export/">킨들 하이라이트 내보내기</a></li><li><a href="/ko/kobo-highlights-export/">코보 하이라이트 내보내기</a></li>
+      <li><a href="/ko/kindle-highlights-to-notion/">Notion</a></li><li><a href="/ko/kindle-highlights-to-obsidian/">Obsidian</a></li><li><a href="/ko/kindle-highlights-to-anki/">Anki</a></li>
+      <li><a href="/ko/readwise-alternative/">Readwise 대안</a></li><li><a href="/ko/reading-notes/">독서 노트</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="소개"><h2>소개</h2><ul>
+      <li><a href="/ko/about/">Markwell 소개</a></li><li><a href="/ko/privacy/">개인정보 보호</a></li>
+      <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">소스 코드</a></li>
+      <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">커피 한 잔 사기</a></li>
+      <li><button class="linklike" type="button" data-consent hidden>개인정보 및 쿠키 설정</button></li>
+    </ul></nav>
+  </div>
+  <nav class="foot-langs" aria-label="언어"><ul><li><a href="/desktop/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/desktop/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><a href="/ja/desktop/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><span aria-current="true" lang="ko">한국어</span></li></ul></nav>
+  <p class="foot-legal">© 2026 Eric Tu · 앱은 무료이며 오픈 소스(MIT)입니다.</p>
+</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<aside id="lang-hint" class="lang-hint" aria-label="언어" hidden></aside>
+</body>
+</html>

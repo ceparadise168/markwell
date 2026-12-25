@@ -2,180 +2,166 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Markwell — Kobo のハイライトをバックアップして、手元に残す</title>
-<meta name="description" content="Kobo のハイライトとメモを読めるページにバックアップし、Markdown・JSON・CSV・Anki フラッシュカード・印刷できる HTML ライブラリに書き出せます。クラウドなし、アカウントなし。すべてはあなたのコンピュータの中だけ。無料のオープンソースです。">
-<meta property="og:title" content="Markwell — Kobo のハイライトをバックアップして、手元に残す">
-<meta property="og:description" content="Kobo のハイライトとメモを読めるページにバックアップし、Markdown・JSON・CSV・Anki フラッシュカード・印刷できる HTML ライブラリに書き出せます。クラウドなし、アカウントなし。すべてはあなたのコンピュータの中だけ。無料のオープンソースです。">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://markwell.page/img/og.png">
+<title>Markwell｜Kindle・Kobo のハイライトを整理、振り返り、引用カードに。無料</title>
+<meta name="description" content="Kindle や Kobo のハイライトファイルをドロップするだけで、線を引いたすべての一節が数秒で並びます。検索、毎日の振り返り、引用カード、Obsidian・Notion・Anki への書き出し。無料、アップロードなし。">
 <link rel="canonical" href="https://markwell.page/ja/">
 <link rel="alternate" hreflang="en" href="https://markwell.page/">
 <link rel="alternate" hreflang="zh-TW" href="https://markwell.page/zh-tw/">
 <link rel="alternate" hreflang="ja" href="https://markwell.page/ja/">
 <link rel="alternate" hreflang="ko" href="https://markwell.page/ko/">
 <link rel="alternate" hreflang="x-default" href="https://markwell.page/">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf8f3">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15130f">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/site.css">
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e09aab7cf0844786b4474b12fbdbb3b8"}'></script><!-- End Cloudflare Web Analytics -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Markwell">
+<meta property="og:title" content="Markwell｜Kindle・Kobo のハイライトを整理、振り返り、引用カードに。無料">
+<meta property="og:description" content="Kindle や Kobo のハイライトファイルをドロップするだけで、線を引いたすべての一節が数秒で並びます。検索、毎日の振り返り、引用カード、Obsidian・Notion・Anki への書き出し。無料、アップロードなし。">
+<meta property="og:url" content="https://markwell.page/ja/">
+<meta property="og:image" content="https://markwell.page/img/og/ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="google-adsense-account" content="ca-pub-3030905927579703">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Markwell","url":"https://markwell.page/ja/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ja","description":"Kindle や Kobo のハイライトファイルをドロップするだけで、線を引いたすべての一節が数秒で並びます。検索、毎日の振り返り、引用カード、Obsidian・Notion・Anki への書き出し。無料、アップロードなし。","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Markwell は無料ですか？","acceptedAnswer":{"@type":"Answer","text":"はい。アプリは無料のオープンソースで、アカウントも有料プランもありません。このサイトのガイドページには、運営費のために広告を載せることがありますが、アプリそのものに広告が出ることはありません。"}},{"@type":"Question","name":"ハイライトはどこに保存されますか？","acceptedAnswer":{"@type":"Answer","text":"お使いの端末の、ブラウザ自身の保存領域です。サーバーには何も送られません。ブラウザがサイトのデータを消すこともあるため、Markwell はバックアップファイルのダウンロードをおすすめします。バックアップは、ここでも別のブラウザでも復元できます。"}},{"@type":"Question","name":"どの端末に対応していますか？","acceptedAnswer":{"@type":"Answer","text":"Kindle 端末と Kindle アプリ、Kobo 端末、tolino 端末です。CSV ファイル（Readwise の書き出しを含む）も読め、手で引用を追加することもできます。"}},{"@type":"Question","name":"Amazon や楽天 Kobo 以外で手に入れた本も含まれますか？","acceptedAnswer":{"@type":"Answer","text":"はい。 My Clippings.txt と KoboReader.sqlite には、自分で入れた EPUB やドキュメントも含め、端末上のすべての本のハイライトが記録されています。"}},{"@type":"Question","name":"KoboReader.sqlite をウェブサイトにドロップしても安全ですか？","acceptedAnswer":{"@type":"Answer","text":"ファイルはブラウザのメモリ上で開かれ、読み取られるだけです。変更もアップロードもされず、Kobo 本体のファイルにも触れません。"}},{"@type":"Question","name":"スマートフォンでも使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。引用カードと振り返りは、スマートフォンでも快適です。読み込みには、ハイライトのファイルがスマートフォンにある必要があります。Kindle からノートブックをメールで送るのが、いちばん手軽です。"}}]}</script>
 </head>
-<body>
+<body class="home">
 <a class="skip-link" href="#main">本文へスキップ</a>
-
-<header class="top">
-  <nav class="langs" aria-label="言語">
-    <a href="/" lang="en" hreflang="en">English</a>
-    <a href="/zh-tw/" lang="zh-TW" hreflang="zh-TW">中文（台灣）</a>
-    <strong>日本語</strong>
-    <a href="/ko/" lang="ko" hreflang="ko">한국어</a>
-  </nav>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/ja/" aria-label="Markwell"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+    <nav class="site-nav" aria-label="サイト内メニュー">
+      <a href="/ja/kindle-highlights-export/">Kindle</a><a href="/ja/kobo-highlights-export/">Kobo</a><a href="/ja/quote-card-maker/">引用カード</a><a href="/ja/reading-notes/">読書ノート</a>
+    </nav>
+    <a class="btn btn-primary btn-small site-cta" href="/app/?lang=ja" data-app-link data-returning="ライブラリを開く">アプリを開く</a>
+  </div>
 </header>
-
-<main id="main" tabindex="-1">
-
-  <section class="hero wrap">
-    <p class="fleuron" aria-hidden="true">❊</p>
-    <p class="wordmark">Markwell</p>
-    <p class="motto">読んだ言葉を、心に刻む。</p>
-    <h1>Kobo のハイライトを、<mark>あなたの手元に</mark>。</h1>
-    <p class="promise">Markwell はハイライトとメモを安全にバックアップし、
-    読んで、探して、ずっと残せるライブラリに変えます。すべては、あなたの
-    コンピュータの中だけで。</p>
-    <ul class="trust">
-      <li>クラウドなし</li>
-      <li>アカウントなし</li>
-      <li>Kobo には決して書き込まない</li>
-    </ul>
-    <div class="dl">
-      <a class="btn" href="https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-macOS.dmg">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-2"/></svg>
-        macOS 版をダウンロード</a>
-      <a class="btn" href="https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-Windows.zip">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-2"/></svg>
-        Windows 版をダウンロード</a>
+<main id="main">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">線を引きながら読む人へ</p>
+      <h1>これまでのハイライトを、ひとつの場所に</h1>
+      <p class="lede">Kindle、Kobo、tolino のハイライトファイルをドロップしてください。これまでに線を引いたすべての一節が数秒で並び、検索も、読み返しも、引用カードづくりも、Obsidian・Notion・Anki への書き出しもできます。</p>
+      <div class="dropzone" data-dropzone data-app="/app/?lang=ja">
+  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
+  <p class="dropzone-title">ハイライトのファイルをここにドロップ</p>
+  <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
+  <div class="btn-row dropzone-actions">
+    <button class="btn btn-primary btn-large" type="button" data-pick>ファイルを選ぶ</button>
+    <a class="btn btn-large" href="/app/?lang=ja&amp;sample=1">サンプルを見てみる</a>
+  </div>
+  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
+  <noscript><p><a href="/app/?lang=ja">アプリを開く</a></p></noscript>
+</div>
+<p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>ブラウザの中だけで読み込みます。アップロードなし、アカウント不要。</span></p>
     </div>
-    <p class="dl-hint">GitHub の最新リリースから直接ダウンロードします。macOS はディスクイメージを開いて Markwell を「アプリケーション」フォルダへドラッグ、Windows は解凍して開くと、Markwell がブラウザで開きます。</p>
-    <p class="cmdline">コマンドラインがお好みなら — <code>pipx install markwell</code></p>
-  </section>
-
-  <figure class="shot wrap">
-    <div class="frame"><img src="/img/03-library.png" width="1280" height="860"
-      alt="ブラウザで開いた Markwell のライブラリ画面"></div>
-    <figcaption>ライブラリ：本がカードで並び、すべてのハイライトを検索できます。</figcaption>
-  </figure>
-
-  <section class="features wrap" aria-labelledby="features-h">
-    <h2 id="features-h">Markwell でできること</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>安全なバックアップ</h3>
-        <p>バックアップはすべてタイムスタンプ付きの保存コピーで、決して
-        上書きされません。Markwell は Kobo を読み取るだけ。端末には何ひとつ
-        書き込みません。</p>
+    <div class="hero-demo" aria-hidden="true">
+      <div class="demo-today">
+        <p class="eyebrow">あなたが線を引いた一節</p>
+        <blockquote class="demo-quote">智に働けば角が立つ。情に棹させば流される。意地を通せば窮屈だ。とかくに人の世は住みにくい。</blockquote>
+        <p class="demo-meta"><strong>草枕</strong> 夏目漱石<span>3 年前の今日</span></p>
       </div>
-      <div class="card">
-        <h3>読む・探す</h3>
-        <p>落ち着いた、本のようなライブラリ。本ごとに 1 ページ、読書の順番
-        どおり、メモはその下に。どの一行も検索できます。</p>
-      </div>
-      <div class="card">
-        <h3>振り返りとシェアカード</h3>
-        <p>毎日、あなたの読書から一句が戻ってきます。どのハイライトも引用
-        カードに。3 つのサイズと 3 つのスタイル、すべてあなたのマシンの上で
-        描かれます。</p>
-      </div>
-      <div class="card">
-        <h3>5 つの書き出し形式</h3>
-        <p>Markdown・JSON・CSV・Anki フラッシュカード・印刷できる HTML
-        ライブラリ。Obsidian や Anki、Excel、自作のスクリプトにそのまま
-        渡せます。</p>
-      </div>
-      <div class="card">
-        <h3>あなたのクラウド、あなたのフォルダ</h3>
-        <p>すべては 1 つの普通のフォルダの中。iCloud Drive・Google ドライブ・
-        Dropbox・OneDrive を選べば、同期はお使いのクラウドアプリが行います。
-        Markwell は 1 バイトもアップロードしません。</p>
-      </div>
-      <div class="card">
-        <h3>4 つの言語</h3>
-        <p>アプリ全体も、書き出されるファイルも、English・繁體中文・日本語・
-        한국어を話します。ハイライトそのものは常に原文のまま。翻訳される
-        ことはありません。</p>
-      </div>
+      <canvas class="demo-card" width="1080" height="1080" data-card="{&quot;theme&quot;:&quot;paper&quot;,&quot;size&quot;:&quot;square&quot;,&quot;face&quot;:&quot;serif&quot;,&quot;align&quot;:&quot;left&quot;,&quot;vertical&quot;:true,&quot;ornament&quot;:&quot;fleuron&quot;,&quot;watermark&quot;:false,&quot;text&quot;:&quot;智に働けば角が立つ。情に棹させば流される。意地を通せば窮屈だ。とかくに人の世は住みにくい。&quot;,&quot;title&quot;:&quot;草枕&quot;,&quot;author&quot;:&quot;夏目漱石&quot;,&quot;locale&quot;:&quot;ja&quot;}"></canvas>
     </div>
   </section>
 
-  <figure class="shot wrap">
-    <div class="frame"><img src="/img/04-book-detail.png" width="1280" height="860"
-      alt="Markwell の本のページ：ハイライトとメモ"></div>
-    <figcaption>本のページ：ハイライトが読書順に並び、メモがその下に。</figcaption>
-  </figure>
-
-  <section class="firstlaunch wrap-narrow" aria-labelledby="firstlaunch-h">
-    <h2 id="firstlaunch-h">初回起動でコンピュータが戸惑ったら</h2>
-    <p class="section-sub">Markwell はフリーソフトウェアで、ダウンロードには
-    コード署名証明書が付いていません。そのため、初回起動時に OS がもう一度
-    だけ確認を求めます。</p>
-    <details>
-      <summary>macOS での初回起動</summary>
-      <div class="details-body">
-        <p><strong>Markwell</strong> を右クリック（または Control キーを押し
-        ながらクリック）して<strong>開く</strong>を選び、ダイアログでもう一度
-        <strong>開く</strong>をクリックします。macOS は選択を覚えるので、
-        必要なのは最初の一度だけです。</p>
-        <p>新しい macOS（Sequoia 以降）では右クリックの方法が使えません。
-        Markwell を一度開いてから、<strong>システム設定 → プライバシーと
-        セキュリティ</strong>で<strong>このまま開く</strong>をクリックして
-        ください。</p>
-      </div>
-    </details>
-    <details>
-      <summary>Windows での初回起動</summary>
-      <div class="details-body">
-        <p>SmartScreen のウィンドウが表示されたら、<strong>詳細情報</strong>を
-        クリックし、続けて<strong>実行</strong>をクリックします。</p>
-      </div>
-    </details>
-    <p class="fallback-line">未署名のダウンロードを実行したくない場合は、
-    <code>pipx install markwell</code> をどうぞ。同じアプリで、同梱の実行
-    ファイルはありません。</p>
+  <section class="band">
+    <div class="band-in">
+      <h2 class="band-title">ファイルをドロップすると</h2>
+      <ul class="features"><li class="feature"><h3>すべてが見渡せる</h3><p>何年分ものハイライトが、本ごとに、読んだ順に並びます。自分のメモもその隣に。検索窓ひとつで、一節もメモも書名も著者も探せます。</p></li><li class="feature"><h3>言葉にもう一度出会える</h3><p>毎日 1 つ、自分が線を引いた一節が戻ってきます。過去の同じ日に引いた線も見られます。1 日 5 つで、読んだものは残っていきます。</p></li><li class="feature"><h3>いい一節はシェアできる</h3><p>どの一節も引用カードに。正方形、縦長、ストーリーズ、横長。日本語は縦書きにもできます。<a href="/ja/quote-card-maker/">カードメーカーを試す</a>。</p></li><li class="feature"><h3>どこへでも持っていける</h3><p><a href="/ja/kindle-highlights-to-obsidian/">Obsidian</a>、<a href="/ja/kindle-highlights-to-notion/">Notion</a>、<a href="/ja/kindle-highlights-to-anki/">Anki</a>、Markdown、CSV、Readwise へ書き出せます。ハイライトは、1 台の端末に閉じ込めておくものではありません。</p></li></ul>
+    </div>
   </section>
 
-  <section class="uninstall wrap-narrow" aria-labelledby="uninstall-h">
-    <h2 id="uninstall-h">いつでも削除できます</h2>
-    <p>気に入らなければ、すぐに消せます。Markwell はバックグラウンドに何も
-    インストールしません。常駐サービスも、アカウントも、レジストリへの
-    書き込みも、ネットワーク接続も一切ありません。macOS と Windows では、
-    <strong>Markwell</strong> をゴミ箱に移すだけで、あとには何も残りません。
-    コマンドラインから入れた場合は <code>pipx uninstall markwell</code> です。</p>
-    <p>ライブラリと保存コピーは別のフォルダ（既定では <code>~/Markwell</code>）に
-    あるため、アンインストールしてもそれらには触れません。きれいに消したい
-    場合は、そのフォルダと、設定を保存する <code>~/.markwell/</code> も
-    削除してください。</p>
+  <section class="band band-alt">
+    <div class="band-in">
+      <h2 class="band-title">いま使っている端末で、そのまま</h2>
+      <p class="band-lede">プラグインも、Amazon や楽天のアカウントへのログインも要りません。Markwell が読むのは、端末がもともと持っているファイルです。</p>
+      <ul class="source-cards"><li class="source-card"><h3>Kindle</h3><p>USB で取り出した <code>My Clippings.txt</code>、Kindle がメールで送るノートブック、Kindle アプリの書き出しに対応。端末の表示言語を問わず読め、重複はまとめます。</p><a class="more-link" href="/ja/kindle-highlights-export/">Kindle のハイライトを書き出す方法 →</a></li><li class="source-card"><h3>楽天 Kobo</h3><p><code>KoboReader.sqlite</code> をブラウザの中で安全に読み取ります。Kobo 公式の書き出しでは対象外になる、ほかのストアの本や自分で入れた EPUB も含まれます。</p><a class="more-link" href="/ja/kobo-highlights-export/">Kobo のハイライトを書き出す方法 →</a></li><li class="source-card"><h3>そのほか</h3><p>Readwise の CSV や、自分でまとめた表計算ファイルも読めます。紙の本の一節は手で入力できます。Apple Books などへの対応は、今後のバージョンで予定しています。</p></li></ul>
+    </div>
   </section>
 
-  <section class="yours wrap-narrow" aria-labelledby="yours-h">
-    <h2 id="yours-h">あなたのデータは、あなたのもの</h2>
-    <p>Markwell はあなたのコンピュータの中だけで動きます。127.0.0.1 だけに
-    サービスし、ネットワーク接続は一切行いません。ハイライトがあなたの
-    マシンの外へ出ることはありません。コードは
-    <a href="https://github.com/ceparadise168/markwell/blob/main/LICENSE">MIT ライセンス</a>の
-    <a href="https://github.com/ceparadise168/markwell">オープンソース</a> —
-    すべての行も、<a href="https://github.com/ceparadise168/markwell/blob/main/SECURITY.md">セキュリティポリシー</a>も、GitHub で読めます。</p>
+  <section class="band">
+    <div class="band-in">
+      <h2 class="band-title">あなたの読み方に合わせて</h2>
+      <ul class="features features-4"><li class="feature"><h3>読んだことを覚えていたい</h3><p>毎日いくつかの自分の言葉と、「あの年の今日」の思い出。本当に残したいものは Anki の暗記カードに。</p></li><li class="feature"><h3>ノートで考える</h3><p>1 冊 1 ノートの整った Markdown を Obsidian や Logseq へ。あるいは表にして Notion へ。章、日付、自分のメモも一緒です。</p></li><li class="feature"><h3>言葉を集めるのが好き</h3><p>お気に入り、すばやい検索、紙の本から手で写した一節の置き場所。ひとりでに育っていく<a href="/ja/reading-notes/">読書ノート</a>です。</p></li><li class="feature"><h3>読んだものを誰かに伝えたい</h3><p>著者と書名をきちんと添えた引用カードを、タイムラインにもストーリーズにもスライドにも合うサイズで。どの一節も、出典つきでワンタップでコピーできます。</p></li></ul>
+    </div>
   </section>
 
+  <section class="band band-alt">
+    <div class="band-in band-narrow">
+      <h2 class="band-title">何を読むかは、あなただけのこと</h2>
+      <p>Markwell は、すべてブラウザの中で動きます。ドロップしたファイルは、あなたの端末の上で読み込まれるだけです。アップロードはされず、アカウントもなく、アプリのページは第三者のコードをいっさい読み込みません。アクセス解析すらありません。</p>
+<p>言葉だけで信じていただく必要はありません。アプリは<a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">オープンソース</a>で、ブラウザのネットワークパネルを開けば、何も外へ出ていないことを確かめられます。くわしくは<a href="/ja/privacy/">プライバシーについて</a>をご覧ください。</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-in band-narrow">
+      <section class="faq"><h2 id="faq">よくある質問</h2>
+<details><summary>Markwell は無料ですか？</summary><div class="faq-a"><p>はい。アプリは無料のオープンソースで、アカウントも有料プランもありません。このサイトのガイドページには、運営費のために広告を載せることがありますが、アプリそのものに広告が出ることはありません。</p></div></details>
+<details><summary>ハイライトはどこに保存されますか？</summary><div class="faq-a"><p>お使いの端末の、ブラウザ自身の保存領域です。サーバーには何も送られません。ブラウザがサイトのデータを消すこともあるため、Markwell はバックアップファイルのダウンロードをおすすめします。バックアップは、ここでも別のブラウザでも復元できます。</p></div></details>
+<details><summary>どの端末に対応していますか？</summary><div class="faq-a"><p>Kindle 端末と Kindle アプリ、Kobo 端末、tolino 端末です。CSV ファイル（Readwise の書き出しを含む）も読め、手で引用を追加することもできます。</p></div></details>
+<details><summary>Amazon や楽天 Kobo 以外で手に入れた本も含まれますか？</summary><div class="faq-a"><p>はい。<code>My Clippings.txt</code> と <code>KoboReader.sqlite</code> には、自分で入れた EPUB やドキュメントも含め、端末上のすべての本のハイライトが記録されています。</p></div></details>
+<details><summary>KoboReader.sqlite をウェブサイトにドロップしても安全ですか？</summary><div class="faq-a"><p>ファイルはブラウザのメモリ上で開かれ、読み取られるだけです。変更もアップロードもされず、Kobo 本体のファイルにも触れません。</p></div></details>
+<details><summary>スマートフォンでも使えますか？</summary><div class="faq-a"><p>はい。引用カードと振り返りは、スマートフォンでも快適です。読み込みには、ハイライトのファイルがスマートフォンにある必要があります。Kindle からノートブックをメールで送るのが、いちばん手軽です。</p></div></details>
+</section>
+    </div>
+  </section>
+
+  <section class="band closing">
+    <div class="band-in band-narrow">
+      <h2 class="band-title">ご自分のハイライトで試してみてください</h2>
+      <p class="band-lede">この文を二度読むより、早く終わります。</p>
+      <p class="btn-row closing-actions">
+        <a class="btn btn-primary btn-large" href="/app/?lang=ja" data-app-link data-returning="ライブラリを開く">アプリを開く</a>
+        <a class="btn btn-large" href="/app/?lang=ja&amp;sample=1">サンプルを見てみる</a>
+      </p>
+      <p class="muted">オフラインで、Kobo を定期的にバックアップしたい方には<a href="/ja/desktop/">デスクトップ版の Markwell</a> もあります。</p>
+      <div class="share" data-share>
+  <span class="share-label">このページを共有</span>
+  <button class="chip" type="button" data-share-native data-title="Markwell｜Kindle・Kobo のハイライトを整理、振り返り、引用カードに。無料" hidden>共有</button>
+  <a class="chip" href="https://x.com/intent/post?url=https%3A%2F%2Fmarkwell.page%2Fja%2F&amp;text=Markwell%EF%BD%9CKindle%E3%83%BBKobo%20%E3%81%AE%E3%83%8F%E3%82%A4%E3%83%A9%E3%82%A4%E3%83%88%E3%82%92%E6%95%B4%E7%90%86%E3%80%81%E6%8C%AF%E3%82%8A%E8%BF%94%E3%82%8A%E3%80%81%E5%BC%95%E7%94%A8%E3%82%AB%E3%83%BC%E3%83%89%E3%81%AB%E3%80%82%E7%84%A1%E6%96%99" target="_blank" rel="noopener">X</a><a class="chip" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fmarkwell.page%2Fja%2F" target="_blank" rel="noopener">LINE</a><a class="chip" href="https://b.hatena.ne.jp/add?mode=confirm&amp;url=https%3A%2F%2Fmarkwell.page%2Fja%2F&amp;title=Markwell%EF%BD%9CKindle%E3%83%BBKobo%20%E3%81%AE%E3%83%8F%E3%82%A4%E3%83%A9%E3%82%A4%E3%83%88%E3%82%92%E6%95%B4%E7%90%86%E3%80%81%E6%8C%AF%E3%82%8A%E8%BF%94%E3%82%8A%E3%80%81%E5%BC%95%E7%94%A8%E3%82%AB%E3%83%BC%E3%83%89%E3%81%AB%E3%80%82%E7%84%A1%E6%96%99" target="_blank" rel="noopener">はてなブックマーク</a>
+  <button class="chip" type="button" data-copy-link data-done="リンクをコピーしました">リンクをコピー</button>
+</div>
+    </div>
+  </section>
 </main>
-
-<div class="orn" aria-hidden="true">❊ ❊ ❊</div>
 <footer class="site-foot">
-  <p>Eric Tu が開発・維持しています ·
-  <a href="https://github.com/ceparadise168">@ceparadise168</a> ·
-  <a href="mailto:hi@markwell.page">hi@markwell.page</a> ·
-  <a href="https://github.com/ceparadise168/markwell">GitHub</a> ·
-  <a href="https://github.com/ceparadise168/markwell/blob/main/LICENSE">MIT</a> ·
-  <a href="https://ko-fi.com/erictu">☕ コーヒーを奢る</a></p>
+  <div class="site-foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/ja/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+      <p class="foot-tagline">読んだ言葉を、心に刻む。</p>
+      <p class="foot-made">制作：<a href="https://github.com/ceparadise168" target="_blank" rel="noopener">Eric Tu</a></p>
+    </div>
+    <nav class="foot-col" aria-label="ツール"><h2>ツール</h2><ul>
+      <li><a href="/app/?lang=ja">ハイライト整理アプリ</a></li>
+      <li><a href="/ja/quote-card-maker/">引用カード</a></li><li><a href="/ja/desktop/">Kobo 用デスクトップアプリ</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="ガイド"><h2>ガイド</h2><ul>
+      <li><a href="/ja/kindle-highlights-export/">Kindle のハイライトを書き出す</a></li><li><a href="/ja/kobo-highlights-export/">Kobo のハイライトを書き出す</a></li>
+      <li><a href="/ja/kindle-highlights-to-notion/">Notion</a></li><li><a href="/ja/kindle-highlights-to-obsidian/">Obsidian</a></li><li><a href="/ja/kindle-highlights-to-anki/">Anki</a></li>
+      <li><a href="/ja/readwise-alternative/">Readwise の代わりに</a></li><li><a href="/ja/reading-notes/">読書ノート</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="このサイトについて"><h2>このサイトについて</h2><ul>
+      <li><a href="/ja/about/">Markwell について</a></li><li><a href="/ja/privacy/">プライバシー</a></li>
+      <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">ソースコード</a></li>
+      <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">コーヒーをおごる</a></li>
+      
+    </ul></nav>
+  </div>
+  <nav class="foot-langs" aria-label="言語"><ul><li><a href="/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><span aria-current="true" lang="ja">日本語</span></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li></ul></nav>
+  <p class="foot-legal">© 2026 Eric Tu · アプリは無料で、オープンソース（MIT ライセンス）です。</p>
 </footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<aside id="lang-hint" class="lang-hint" aria-label="言語" hidden></aside>
 </body>
 </html>

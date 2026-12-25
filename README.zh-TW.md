@@ -69,6 +69,18 @@ markwell-gui             # 與桌面版下載相同的 App
 解除安裝完全不會碰到它們。想清得乾乾淨淨？把那個資料夾、連同存放設定的
 `~/.markwell/` 一併刪除即可——兩個都是完全由你掌握的普通資料夾。
 
+## 網頁版 Markwell
+
+不用安裝，也不只支援 Kobo。[markwell.page/app](https://markwell.page/app/?lang=zh-TW)
+直接在瀏覽器裡讀取 **Kindle**（`My Clippings.txt` 與筆記本匯出檔）、**Kobo**
+（`KoboReader.sqlite`）和 **tolino**（`notes.txt`）的劃線：可以搜尋、每天重溫
+幾則、把一句話做成金句圖卡，並匯出成 Obsidian、Markdown、Notion、CSV、Anki 或
+JSON。檔案只在你的裝置上讀取，不會上傳，也不需要帳號。介面有繁體中文、
+English、日本語與한국어。
+
+這一頁介紹的桌面 App，仍然是定期、離線備份 Kobo 的工具。網頁版與網站的
+原始碼在 [`web/`](web/README.md)（英文）。
+
 ## 為什麼選 Markwell
 
 劃線與筆記，是你的閱讀裡無可取代的部分。Markwell：
@@ -225,6 +237,8 @@ output/
 pip install -e ".[dev]"
 pytest
 ```
+
+網頁版與 markwell.page 網站有自己的資料夾和說明：[`web/README.md`](web/README.md)。
 
 架構不變量與專案規範見 [CONTRIBUTING.md](CONTRIBUTING.md)，版本變動見
 [CHANGELOG.md](CHANGELOG.md)，回報安全性問題的方式見

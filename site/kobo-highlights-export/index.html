@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export Kobo Highlights &amp; Annotations: 3 Ways That Work</title>
+<meta name="description" content="Export highlights and notes from a Kobo e-reader, sideloaded books included: KoboReader.sqlite, Kobo’s own export, and a hidden on-device option.">
+<link rel="canonical" href="https://markwell.page/kobo-highlights-export/">
+<link rel="alternate" hreflang="en" href="https://markwell.page/kobo-highlights-export/">
+<link rel="alternate" hreflang="zh-TW" href="https://markwell.page/zh-tw/kobo-highlights-export/">
+<link rel="alternate" hreflang="ja" href="https://markwell.page/ja/kobo-highlights-export/">
+<link rel="alternate" hreflang="ko" href="https://markwell.page/ko/kobo-highlights-export/">
+<link rel="alternate" hreflang="x-default" href="https://markwell.page/kobo-highlights-export/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Markwell">
+<meta property="og:title" content="Export Kobo Highlights &amp; Annotations: 3 Ways That Work">
+<meta property="og:description" content="Export highlights and notes from a Kobo e-reader, sideloaded books included: KoboReader.sqlite, Kobo’s own export, and a hidden on-device option.">
+<meta property="og:url" content="https://markwell.page/kobo-highlights-export/">
+<meta property="og:image" content="https://markwell.page/img/og/en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="google-adsense-account" content="ca-pub-3030905927579703">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030905927579703" crossorigin="anonymous"></script>
+<script defer src="/assets/ads.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to export your Kobo highlights and notes","description":"Export highlights and notes from a Kobo e-reader, sideloaded books included: KoboReader.sqlite, Kobo’s own export, and a hidden on-device option.","inLanguage":"en","mainEntityOfPage":"https://markwell.page/kobo-highlights-export/","dateModified":"2026-12-25","datePublished":"2026-12-25","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/en.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/"},{"@type":"ListItem","position":2,"name":"Export Kobo highlights","item":"https://markwell.page/kobo-highlights-export/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where is KoboReader.sqlite?","acceptedAnswer":{"@type":"Answer","text":"In the hidden .kobo folder at the top level of the Kobo’s storage. If you can’t see the folder, turn on hidden files first."}},{"@type":"Question","name":"Is it safe to open KoboReader.sqlite in a website?","acceptedAnswer":{"@type":"Answer","text":"Markwell opens a copy of the file in your browser’s memory, using SQLite compiled to WebAssembly. It only reads. Nothing is uploaded and the file on your Kobo is not touched."}},{"@type":"Question","name":"Does it work for sideloaded EPUBs and library books?","acceptedAnswer":{"@type":"Answer","text":"Yes. The database holds highlights from every EPUB and KEPUB on the device, wherever it came from. Handwriting and stylus markups are stored as drawings, not text, and are not included."}},{"@type":"Question","name":"What about highlights made in the Kobo app?","acceptedAnswer":{"@type":"Answer","text":"Highlights in books bought from Kobo sync to your e-reader. Once they are there, Method 1 includes them."}},{"@type":"Question","name":"Will this change anything on my Kobo?","acceptedAnswer":{"@type":"Answer","text":"No. Markwell never writes to the device or to the file."}}]}</script>
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/" aria-label="Markwell"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/kindle-highlights-export/">Kindle</a><a href="/kobo-highlights-export/" aria-current="page">Kobo</a><a href="/quote-card-maker/">Quote cards</a><a href="/commonplace-book/">Commonplace book</a>
+    </nav>
+    <a class="btn btn-primary btn-small site-cta" href="/app/?lang=en" data-app-link data-returning="Open my library">Open the app</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <p class="crumbs"><a href="/">Markwell</a><span aria-hidden="true"> › </span><span>Export Kobo highlights</span></p>
+    <h1>How to export your Kobo highlights and notes</h1>
+    <p class="lede">A Kobo keeps every highlight in one database on the e-reader. You can read it in seconds, including the books you didn’t buy from Kobo, which Kobo’s own export leaves out.</p>
+    <p class="byline">Updated <time datetime="2026-12-25">December 25, 2026</time> · 2 min read</p>
+    
+    <nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#the-short-version">The short version</a></li><li><a href="#method-1-koboreader-sqlite-recommended">Method 1: KoboReader.sqlite (recommended)</a></li><li><a href="#method-2-kobo-s-own-export">Method 2: Kobo’s own export</a></li><li><a href="#method-3-the-hidden-export-highlights-option">Method 3: the hidden &quot;Export highlights&quot; option</a></li><li><a href="#which-one-should-you-use">Which one should you use?</a></li><li><a href="#where-to-take-them-next">Where to take them next</a></li></ol></nav>
+    <div class="prose">
+<section class="cta-box" aria-label="Have the file already?">
+  <h2 class="cta-title">Have the file already?</h2>
+  <p>Open the app and drop it in. Every highlight appears in a few seconds.</p>
+  <div class="dropzone dropzone-compact dropzone-link" data-droplink data-app="/app/?lang=en">
+  <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
+  <div class="btn-row dropzone-actions">
+    <a class="btn btn-primary btn-large" href="/app/?lang=en" data-app-link data-returning="Open my library">Open the app</a>
+    <a class="btn btn-large" href="/app/?lang=en&amp;sample=1">See a sample library</a>
+  </div>
+</div>
+<p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Read in your browser. Never uploaded. No account.</span></p>
+</section>
+<h2 id="the-short-version">The short version</h2>
+<ul><li><strong>All books, sideloaded ones too:</strong> copy <code>KoboReader.sqlite</code> from the e-reader and drop it into <a href="/app/?lang=en">Markwell</a>.</li><li><strong>Kobo-store books only:</strong> use &quot;Export annotations&quot; on kobo.com.</li><li><strong>One book, on the device itself:</strong> switch on a hidden option and get a text file.</li></ul>
+<h2 id="method-1-koboreader-sqlite-recommended">Method 1: KoboReader.sqlite (recommended)</h2>
+<ol class="steps"><li>Connect the Kobo to your computer by USB and tap <strong>Connect</strong> on its screen.</li><li>Open the <code>KOBOeReader</code> drive.</li><li>Show hidden files. On a Mac, press <strong>⌘ + Shift + .</strong> in Finder. On Windows, choose <strong>View → Show → Hidden items</strong>.</li><li>Open the <code>.kobo</code> folder and find <code>KoboReader.sqlite</code>.</li><li>Drop it into <a href="/app/?lang=en">Markwell</a>.</li></ol>
+<p>You get every highlight and note from every book on the device, in reading order, grouped by chapter, with dates.</p>
+<p class="callout">The file is opened in your browser’s memory and only read. It is never changed and never uploaded. Don’t edit or delete it on the device, though: it is the Kobo’s whole library database.</p>
+<h2 id="method-2-kobo-s-own-export">Method 2: Kobo’s own export</h2>
+<ol class="steps"><li>Sign in at kobo.com and open <strong>My Books</strong>.</li><li>Open the <strong>Actions</strong> menu next to a book and choose <strong>Export annotations</strong>.</li><li>Pick a format and download the file.</li></ol>
+<p>This works without a cable, but it has limits: only books bought from Kobo or read with Kobo Plus, one book at a time, not for every publisher, and without handwritten markups. The exported file is kept for 30 days.</p>
+<h2 id="method-3-the-hidden-export-highlights-option">Method 3: the hidden &quot;Export highlights&quot; option</h2>
+<ol class="steps"><li>Connect the Kobo and open <code>.kobo/Kobo/Kobo eReader.conf</code> in a plain text editor.</li><li>Find the line <code>[FeatureSettings]</code>, or add it at the end if it isn’t there. Under it, add the line <code>ExportHighlights=true</code>.</li><li>Save, eject the Kobo, then long-press a book in your library and choose <strong>Export highlights</strong>.</li></ol>
+<p>The Kobo writes a text file for that one book. It is an unofficial setting, so it may disappear with a software update, and the file has no dates or chapters.</p>
+
+<h2 id="which-one-should-you-use">Which one should you use?</h2>
+<div class="table-wrap" role="region" aria-label="KoboReader.sqlite + Markwell · kobo.com export · Hidden option" tabindex="0"><table><thead><tr><td></td><th scope="col">KoboReader.sqlite + Markwell</th><th scope="col">kobo.com export</th><th scope="col">Hidden option</th></tr></thead><tbody><tr><th scope="row">Sideloaded books</th><td>Yes</td><td>No</td><td>Yes</td></tr><tr><th scope="row">All books at once</th><td>Yes</td><td>No</td><td>No</td></tr><tr><th scope="row">Notes, dates, chapters</th><td>Yes</td><td>Partly</td><td>Text and notes</td></tr><tr><th scope="row">Needs a cable</th><td>Yes</td><td>No</td><td>Once, to switch it on</td></tr></tbody></table></div>
+<h2 id="where-to-take-them-next">Where to take them next</h2>
+<ul><li><a href="/kindle-highlights-to-obsidian/">Obsidian</a>: one Markdown note per book, with chapters as headings.</li><li><a href="/kindle-highlights-to-notion/">Notion</a>: a database with one row per highlight.</li><li><a href="/kindle-highlights-to-anki/">Anki</a>: flashcards for the passages worth remembering.</li><li><a href="/quote-card-maker/">Quote cards</a>: an image for the lines worth sharing.</li></ul>
+<p>Want backups that keep themselves? <a href="/desktop/">Markwell for desktop</a> snapshots your Kobo’s highlights every time you plug it in.</p>
+    </div>
+    <section class="faq"><h2 id="faq">Questions readers ask</h2>
+<details><summary>Where is KoboReader.sqlite?</summary><div class="faq-a"><p>In the hidden <code>.kobo</code> folder at the top level of the Kobo’s storage. If you can’t see the folder, turn on hidden files first.</p></div></details>
+<details><summary>Is it safe to open KoboReader.sqlite in a website?</summary><div class="faq-a"><p>Markwell opens a copy of the file in your browser’s memory, using SQLite compiled to WebAssembly. It only reads. Nothing is uploaded and the file on your Kobo is not touched.</p></div></details>
+<details><summary>Does it work for sideloaded EPUBs and library books?</summary><div class="faq-a"><p>Yes. The database holds highlights from every EPUB and KEPUB on the device, wherever it came from. Handwriting and stylus markups are stored as drawings, not text, and are not included.</p></div></details>
+<details><summary>What about highlights made in the Kobo app?</summary><div class="faq-a"><p>Highlights in books bought from Kobo sync to your e-reader. Once they are there, Method 1 includes them.</p></div></details>
+<details><summary>Will this change anything on my Kobo?</summary><div class="faq-a"><p>No. Markwell never writes to the device or to the file.</p></div></details>
+</section>
+    <div class="share" data-share>
+  <span class="share-label">Share this page</span>
+  <button class="chip" type="button" data-share-native data-title="Export Kobo Highlights &amp; Annotations: 3 Ways That Work" hidden>Share</button>
+  <a class="chip" href="https://x.com/intent/post?url=https%3A%2F%2Fmarkwell.page%2Fkobo-highlights-export%2F&amp;text=Export%20Kobo%20Highlights%20%26%20Annotations%3A%203%20Ways%20That%20Work" target="_blank" rel="noopener">X</a><a class="chip" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmarkwell.page%2Fkobo-highlights-export%2F" target="_blank" rel="noopener">Facebook</a><a class="chip" href="https://wa.me/?text=Export%20Kobo%20Highlights%20%26%20Annotations%3A%203%20Ways%20That%20Work%20https%3A%2F%2Fmarkwell.page%2Fkobo-highlights-export%2F" target="_blank" rel="noopener">WhatsApp</a><a class="chip" href="mailto:?subject=Export%20Kobo%20Highlights%20%26%20Annotations%3A%203%20Ways%20That%20Work&amp;body=https%3A%2F%2Fmarkwell.page%2Fkobo-highlights-export%2F">E-mail</a>
+  <button class="chip" type="button" data-copy-link data-done="Link copied">Copy link</button>
+</div>
+    
+    <nav class="related" aria-label="Keep reading"><h2>Keep reading</h2><ul>
+<li><a href="/kindle-highlights-export/"><span class="related-title">How to export your Kindle highlights and notes</span><span class="related-desc">Get your Kindle highlights out: My Clippings.txt, the e-mail export and the Kindle app, step by step, plus a free tool that reads them all.</span></a></li>
+<li><a href="/kindle-highlights-to-obsidian/"><span class="related-title">How to get Kindle and Kobo highlights into Obsidian</span><span class="related-desc">Turn Kindle or Kobo highlights into clean Markdown notes for Obsidian: one note per book with properties, chapters and your own notes. No plug-in.</span></a></li>
+<li><a href="/kindle-highlights-to-notion/"><span class="related-title">How to get Kindle and Kobo highlights into Notion</span><span class="related-desc">Put your Kindle or Kobo highlights into a Notion database without a paid sync service: export a CSV with Markwell and import it in a minute.</span></a></li>
+<li><a href="/kindle-highlights-to-anki/"><span class="related-title">How to turn Kindle and Kobo highlights into Anki flashcards</span><span class="related-desc">Turn Kindle or Kobo highlights into Anki flashcards, and Kindle’s looked-up words into vocabulary cards. Free, in your browser, two clicks to import.</span></a></li>
+</ul></nav>
+  </article>
+</main>
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+      <p class="foot-tagline">Mark well what you read.</p>
+      <p class="foot-made">Made by <a href="https://github.com/ceparadise168" target="_blank" rel="noopener">Eric Tu</a></p>
+    </div>
+    <nav class="foot-col" aria-label="Tools"><h2>Tools</h2><ul>
+      <li><a href="/app/?lang=en">Highlights app</a></li>
+      <li><a href="/quote-card-maker/">Quote cards</a></li><li><a href="/desktop/">Desktop app for Kobo</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="Guides"><h2>Guides</h2><ul>
+      <li><a href="/kindle-highlights-export/">Export Kindle highlights</a></li><li><a href="/kobo-highlights-export/">Export Kobo highlights</a></li>
+      <li><a href="/kindle-highlights-to-notion/">Notion</a></li><li><a href="/kindle-highlights-to-obsidian/">Obsidian</a></li><li><a href="/kindle-highlights-to-anki/">Anki</a></li>
+      <li><a href="/readwise-alternative/">Readwise alternative</a></li><li><a href="/commonplace-book/">Commonplace book</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="About"><h2>About</h2><ul>
+      <li><a href="/about/">About Markwell</a></li><li><a href="/privacy/">Privacy</a></li>
+      <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">Source code</a></li>
+      <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">Buy me a coffee</a></li>
+      <li><button class="linklike" type="button" data-consent hidden>Privacy and cookie settings</button></li>
+    </ul></nav>
+  </div>
+  <nav class="foot-langs" aria-label="Languages"><ul><li><span aria-current="true" lang="en">English</span></li><li><a href="/zh-tw/kobo-highlights-export/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><a href="/ja/kobo-highlights-export/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><a href="/ko/kobo-highlights-export/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li></ul></nav>
+  <p class="foot-legal">© 2026 Eric Tu · The app is free and open source (MIT).</p>
+</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<aside id="lang-hint" class="lang-hint" aria-label="Languages" hidden></aside>
+</body>
+</html>

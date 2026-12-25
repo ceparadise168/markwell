@@ -14,3 +14,4 @@ These mirror the non-negotiables in [CONTRIBUTING.md](https://github.com/ceparad
 - [ ] Tests added or updated for the behavior I changed
 - [ ] If UI strings changed: **all four locales** (`en`, `zh-TW`, `ja`, `ko`) updated — key-parity test green
 - [ ] `pytest` green locally
+- [ ] If `web/` changed: `node --test "test/*.test.mjs"` green, `site/` regenerated with `node build.mjs` and committed, and **all four site locales** updated

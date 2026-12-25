@@ -2,169 +2,166 @@
 <html lang="zh-TW">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Markwell——備份並收藏你的 Kobo 劃線</title>
-<meta name="description" content="把 Kobo 劃線與筆記備份成可閱讀的頁面，並匯出 Markdown、JSON、CSV、Anki 字卡與可列印的 HTML 書櫃。不靠雲端、不用帳號——一切都留在你自己的電腦裡。免費且開放原始碼。">
-<meta property="og:title" content="Markwell——備份並收藏你的 Kobo 劃線">
-<meta property="og:description" content="把 Kobo 劃線與筆記備份成可閱讀的頁面，並匯出 Markdown、JSON、CSV、Anki 字卡與可列印的 HTML 書櫃。不靠雲端、不用帳號——一切都留在你自己的電腦裡。免費且開放原始碼。">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://markwell.page/img/og.png">
+<title>Markwell｜Kobo、Kindle 劃線匯出、複習、金句圖卡，免費</title>
+<meta name="description" content="把 Kobo、Kindle 或 tolino 的劃線檔拖進瀏覽器，幾秒鐘就看到每一句劃線。可搜尋、每天複習、做金句圖卡，匯出到 Notion、Obsidian、Anki。免費，檔案不上傳。">
 <link rel="canonical" href="https://markwell.page/zh-tw/">
 <link rel="alternate" hreflang="en" href="https://markwell.page/">
 <link rel="alternate" hreflang="zh-TW" href="https://markwell.page/zh-tw/">
 <link rel="alternate" hreflang="ja" href="https://markwell.page/ja/">
 <link rel="alternate" hreflang="ko" href="https://markwell.page/ko/">
 <link rel="alternate" hreflang="x-default" href="https://markwell.page/">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf8f3">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15130f">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/site.css">
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e09aab7cf0844786b4474b12fbdbb3b8"}'></script><!-- End Cloudflare Web Analytics -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Markwell">
+<meta property="og:title" content="Markwell｜Kobo、Kindle 劃線匯出、複習、金句圖卡，免費">
+<meta property="og:description" content="把 Kobo、Kindle 或 tolino 的劃線檔拖進瀏覽器，幾秒鐘就看到每一句劃線。可搜尋、每天複習、做金句圖卡，匯出到 Notion、Obsidian、Anki。免費，檔案不上傳。">
+<meta property="og:url" content="https://markwell.page/zh-tw/">
+<meta property="og:image" content="https://markwell.page/img/og/zh-tw.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="google-adsense-account" content="ca-pub-3030905927579703">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Markwell","url":"https://markwell.page/zh-tw/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"zh-TW","description":"把 Kobo、Kindle 或 tolino 的劃線檔拖進瀏覽器，幾秒鐘就看到每一句劃線。可搜尋、每天複習、做金句圖卡，匯出到 Notion、Obsidian、Anki。免費，檔案不上傳。","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Markwell 要錢嗎？","acceptedAnswer":{"@type":"Answer","text":"不用。工具免費、開放原始碼，沒有帳號，也沒有付費方案。這個網站的教學頁面可能會放廣告來支付主機費用，但工具本身永遠不會有廣告。"}},{"@type":"Question","name":"我的劃線存在哪裡？","acceptedAnswer":{"@type":"Answer","text":"存在你裝置上、瀏覽器自己的儲存空間裡，不會送到任何伺服器。因為瀏覽器有可能清掉網站資料，Markwell 會提醒你下載備份檔；備份檔可以在這裡還原，換一個瀏覽器也可以。"}},{"@type":"Question","name":"支援哪些閱讀器？","acceptedAnswer":{"@type":"Answer","text":"Kobo 閱讀器、Kindle 閱讀器與 Kindle App，以及 tolino 閱讀器。也能讀 CSV 檔（包含 Readwise 的匯出檔），還可以手動輸入句子。"}},{"@type":"Question","name":"不是在 Kobo 或 Amazon 買的書，也讀得到嗎？","acceptedAnswer":{"@type":"Answer","text":"讀得到。 KoboReader.sqlite 和 My Clippings.txt 會記下裝置上每一本書的劃線，包含自己放進去的 EPUB 和文件。"}},{"@type":"Question","name":"把 KoboReader.sqlite 丟進網站，安全嗎？","acceptedAnswer":{"@type":"Answer","text":"檔案是在瀏覽器的記憶體裡打開的，而且只讀不寫。不會被更動，不會被上傳，Kobo 上的那一份也完全不會被碰到。"}},{"@type":"Question","name":"手機可以用嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。金句圖卡和複習在手機上都很順手。要匯入的話，手機上得先有劃線檔：請 Kindle 把筆記本寄到信箱，是最簡單的方法。"}}]}</script>
 </head>
-<body>
+<body class="home">
 <a class="skip-link" href="#main">跳到主要內容</a>
-
-<header class="top">
-  <nav class="langs" aria-label="語言">
-    <a href="/" lang="en" hreflang="en">English</a>
-    <strong>中文（台灣）</strong>
-    <a href="/ja/" lang="ja" hreflang="ja">日本語</a>
-    <a href="/ko/" lang="ko" hreflang="ko">한국어</a>
-  </nav>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/zh-tw/" aria-label="Markwell"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+    <nav class="site-nav" aria-label="網站導覽">
+      <a href="/zh-tw/kobo-highlights-export/">Kobo</a><a href="/zh-tw/kindle-highlights-export/">Kindle</a><a href="/zh-tw/quote-card-maker/">金句圖卡</a><a href="/zh-tw/reading-notes/">讀書筆記</a>
+    </nav>
+    <a class="btn btn-primary btn-small site-cta" href="/app/?lang=zh-TW" data-app-link data-returning="打開我的書櫃">開始使用</a>
+  </div>
 </header>
-
-<main id="main" tabindex="-1">
-
-  <section class="hero wrap">
-    <p class="fleuron" aria-hidden="true">❊</p>
-    <p class="wordmark">Markwell</p>
-    <p class="motto">把讀過的，好好記下。</p>
-    <h1>把你的 Kobo 劃線，<mark>留在你身邊</mark>。</h1>
-    <p class="promise">Markwell 安全備份你的劃線與筆記，變成可以閱讀、搜尋、
-    收藏的書櫃——一切都在你自己的電腦裡。</p>
-    <ul class="trust">
-      <li>不靠雲端</li>
-      <li>不用帳號</li>
-      <li>絕不寫入你的 Kobo</li>
-    </ul>
-    <div class="dl">
-      <a class="btn" href="https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-macOS.dmg">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-2"/></svg>
-        下載 macOS 版</a>
-      <a class="btn" href="https://github.com/ceparadise168/markwell/releases/latest/download/Markwell-Windows.zip">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-2"/></svg>
-        下載 Windows 版</a>
+<main id="main">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">給邊讀邊劃線的人</p>
+      <h1>你劃過的每一句，都收在這裡</h1>
+      <p class="lede">把 Kobo、Kindle 或 tolino 的劃線檔拖進來，幾秒鐘就能看到你劃過的每一段話：可以搜尋、每天重讀幾句、做成金句圖卡，或是送進 Notion、Obsidian 和 Anki。</p>
+      <div class="dropzone" data-dropzone data-app="/app/?lang=zh-TW">
+  <span class="dropzone-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
+  <p class="dropzone-title">把劃線檔拖到這裡</p>
+  <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
+  <div class="btn-row dropzone-actions">
+    <button class="btn btn-primary btn-large" type="button" data-pick>選擇檔案</button>
+    <a class="btn btn-large" href="/app/?lang=zh-TW&amp;sample=1">看看範例書櫃</a>
+  </div>
+  <input type="file" multiple class="visually-hidden" tabindex="-1" aria-hidden="true" data-file>
+  <noscript><p><a href="/app/?lang=zh-TW">打開工具</a></p></noscript>
+</div>
+<p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>只在你的瀏覽器裡讀取。不上傳，免帳號。</span></p>
     </div>
-    <p class="dl-hint">直接來自 GitHub 最新版本。macOS 打開磁碟映像檔，把 Markwell 拖進「應用程式」；Windows 解壓縮後打開——Markwell 會在你的瀏覽器中開啟。</p>
-    <p class="cmdline">比較喜歡命令列？<code>pipx install markwell</code></p>
-  </section>
-
-  <figure class="shot wrap">
-    <div class="frame"><img src="/img/zh-tw/library.png" width="1280" height="860"
-      alt="Markwell 的書櫃畫面，在瀏覽器中開啟（繁體中文介面）"></div>
-    <figcaption>書櫃：書籍以卡片排列，每段劃線都能搜尋。</figcaption>
-  </figure>
-
-  <section class="features wrap" aria-labelledby="features-h">
-    <h2 id="features-h">Markwell 能做的事</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>安全備份</h3>
-        <p>每次備份都是一份帶時間戳記的副本，絕不覆寫。Markwell 只會讀取你的
-        Kobo——什麼都不會寫入裝置。</p>
+    <div class="hero-demo" aria-hidden="true">
+      <div class="demo-today">
+        <p class="eyebrow">你劃過的一句</p>
+        <blockquote class="demo-quote">學而不思則罔，思而不學則殆。</blockquote>
+        <p class="demo-meta"><strong>論語</strong> 孔子<span>3 年前的今天</span></p>
       </div>
-      <div class="card">
-        <h3>閱讀與搜尋</h3>
-        <p>安靜、像書一樣的書櫃：每本書一頁、依閱讀順序、筆記就在下方——
-        每一句都能搜尋。</p>
-      </div>
-      <div class="card">
-        <h3>複習與分享圖卡</h3>
-        <p>每天從你的閱讀裡帶回一句話。任何劃線都能變成引文圖卡——三種尺寸、
-        三種樣式，完全在你的電腦上繪製。</p>
-      </div>
-      <div class="card">
-        <h3>五種匯出格式</h3>
-        <p>Markdown、JSON、CSV、Anki 字卡，以及可列印的 HTML 書櫃——餵給
-        Obsidian、Anki、Excel 或你自己的程式都行。</p>
-      </div>
-      <div class="card">
-        <h3>你的雲端，你的資料夾</h3>
-        <p>所有東西都放在一個普通資料夾裡。指向 iCloud 雲端硬碟、Google
-        雲端硬碟、Dropbox 或 OneDrive——同步交給你的雲端 App，Markwell
-        絕不上傳任何一個位元組。</p>
-      </div>
-      <div class="card">
-        <h3>四種語言</h3>
-        <p>整個 App——連它寫出的檔案——都會說 English、繁體中文、日本語、
-        한국어。你的劃線永遠原文照錄，絕不翻譯。</p>
-      </div>
+      <canvas class="demo-card" width="1080" height="1080" data-card="{&quot;theme&quot;:&quot;paper&quot;,&quot;size&quot;:&quot;square&quot;,&quot;face&quot;:&quot;serif&quot;,&quot;align&quot;:&quot;left&quot;,&quot;vertical&quot;:true,&quot;ornament&quot;:&quot;fleuron&quot;,&quot;watermark&quot;:false,&quot;text&quot;:&quot;學而不思則罔，思而不學則殆。&quot;,&quot;title&quot;:&quot;論語&quot;,&quot;author&quot;:&quot;孔子&quot;,&quot;locale&quot;:&quot;zh-TW&quot;}"></canvas>
     </div>
   </section>
 
-  <figure class="shot wrap">
-    <div class="frame"><img src="/img/04-book-detail.png" width="1280" height="860"
-      alt="Markwell 的書籍頁面：劃線與筆記"></div>
-    <figcaption>書籍頁面：劃線依閱讀順序排列，筆記就在下方。</figcaption>
-  </figure>
-
-  <section class="firstlaunch wrap-narrow" aria-labelledby="firstlaunch-h">
-    <h2 id="firstlaunch-h">第一次打開時，電腦猶豫了一下？</h2>
-    <p class="section-sub">Markwell 是自由軟體，下載檔沒有程式碼簽署憑證，
-    所以第一次啟動時，作業系統會多向你確認一次。</p>
-    <details>
-      <summary>在 macOS 上第一次打開</summary>
-      <div class="details-body">
-        <p>在 <strong>Markwell</strong> 上按右鍵（或按住 Control 點一下），選擇
-        <strong>打開</strong>，然後在對話框中再按一次<strong>打開</strong>。
-        macOS 會記住你的選擇，這個步驟只需要做一次。</p>
-        <p>較新的 macOS（Sequoia 之後）已經沒有右鍵這條路：先打開 Markwell
-        一次，再到<strong>系統設定 → 隱私權與安全性</strong>，按
-        <strong>強制打開</strong>。</p>
-      </div>
-    </details>
-    <details>
-      <summary>在 Windows 上第一次打開</summary>
-      <div class="details-body">
-        <p>出現 SmartScreen 視窗時，點選<strong>其他資訊</strong>，再點
-        <strong>仍要執行</strong>。</p>
-      </div>
-    </details>
-    <p class="fallback-line">不想執行未簽署的下載檔？<code>pipx install markwell</code>
-    是同一個 App，沒有打包的執行檔。</p>
+  <section class="band">
+    <div class="band-in">
+      <h2 class="band-title">把檔案拖進來之後</h2>
+      <ul class="features"><li class="feature"><h3>全部攤開在眼前</h3><p>這些年在每一本書裡劃過的句子，照閱讀順序排好，你的筆記就在旁邊。一個搜尋框，劃線、筆記、書名、作者都找得到。</p></li><li class="feature"><h3>和舊句子重逢</h3><p>每天送你一句自己劃過的話，也讓你看看歷年的今天劃了什麼。一天五句，就足夠讓讀過的東西留下來。</p></li><li class="feature"><h3>好句子，分享出去</h3><p>任何一句都能變成金句圖卡：正方形、直式、限時動態或橫式，中文還能直排。<a href="/zh-tw/quote-card-maker/">試試圖卡製作器</a>。</p></li><li class="feature"><h3>帶去任何地方</h3><p>匯出到 <a href="/zh-tw/kindle-highlights-to-obsidian/">Obsidian</a>、<a href="/zh-tw/kindle-highlights-to-notion/">Notion</a>、<a href="/zh-tw/kindle-highlights-to-anki/">Anki</a>，或是 Markdown、CSV、Readwise。劃線本來就不該被關在一台機器裡。</p></li></ul>
+    </div>
   </section>
 
-  <section class="uninstall wrap-narrow" aria-labelledby="uninstall-h">
-    <h2 id="uninstall-h">不喜歡？隨時都能移除</h2>
-    <p>Markwell 不會在背景安裝任何東西——沒有常駐服務、不需要帳號、不寫入
-    登錄檔，也從不連線。在 macOS 與 Windows 上，把 <strong>Markwell</strong>
-    拖到垃圾桶或資源回收筒就好，不會留下任何殘留。用命令列安裝的？
-    <code>pipx uninstall markwell</code>。</p>
-    <p>你的書櫃與副本存放在另一個資料夾（預設 <code>~/Markwell</code>），
-    解除安裝完全不會碰到它們——想清得乾乾淨淨，把那個資料夾、連同存放設定的
-    <code>~/.markwell/</code> 一併刪除即可。</p>
+  <section class="band band-alt">
+    <div class="band-in">
+      <h2 class="band-title">你手上的閱讀器就能用</h2>
+      <p class="band-lede">不必裝外掛，也不必登入 Kobo 或 Amazon 帳號。Markwell 讀的是閱讀器本來就存著的那個檔案。</p>
+      <ul class="source-cards"><li class="source-card"><h3>Kobo</h3><p><code>KoboReader.sqlite</code>，在瀏覽器裡安全讀取。連官方匯出不包含的書（例如自己放進去的 EPUB）也讀得到。</p><a class="more-link" href="/zh-tw/kobo-highlights-export/">Kobo 劃線匯出教學 →</a></li><li class="source-card"><h3>Kindle</h3><p>用 USB 複製的 <code>My Clippings.txt</code>、Kindle 寄給你的筆記本，或 Kindle App 的匯出檔都可以。介面設成哪種語言都讀得懂，重複的會自動合併。</p><a class="more-link" href="/zh-tw/kindle-highlights-export/">Kindle 劃線匯出教學 →</a></li><li class="source-card"><h3>其他來源</h3><p>Readwise 匯出的 CSV、自己整理的試算表都可以，紙本書上的句子也能手動輸入。讀墨 Readmoo、Apple Books 等來源已經排進後續版本。</p></li></ul>
+    </div>
   </section>
 
-  <section class="yours wrap-narrow" aria-labelledby="yours-h">
-    <h2 id="yours-h">你的資料，永遠是你的</h2>
-    <p>Markwell 完全在你的電腦上運作：只服務 127.0.0.1、不建立任何網路連線，
-    你的劃線永遠不會離開你的機器。程式碼完全
-    <a href="https://github.com/ceparadise168/markwell">開放原始碼</a>，採
-    <a href="https://github.com/ceparadise168/markwell/blob/main/LICENSE">MIT 授權</a>——每一行
-    程式碼和<a href="https://github.com/ceparadise168/markwell/blob/main/SECURITY.md">安全政策</a>，
-    都可以在 GitHub 上讀到。</p>
+  <section class="band">
+    <div class="band-in">
+      <h2 class="band-title">照你的讀法設計</h2>
+      <ul class="features features-4"><li class="feature"><h3>想記住讀過的東西</h3><p>每天幾句自己劃的話、「歷年今日」的回顧，真正想留下來的，再做成 Anki 字卡。</p></li><li class="feature"><h3>習慣用筆記思考</h3><p>每本書一則乾淨的 Markdown 筆記，放進 Obsidian 或 Logseq；或是一張表格，匯入 Notion。章節、日期和你自己的筆記都在。</p></li><li class="feature"><h3>喜歡收藏句子</h3><p>最愛、即時搜尋，紙本書上的句子也能手動加入。一本會自己長大的<a href="/zh-tw/reading-notes/">讀書札記</a>。</p></li><li class="feature"><h3>喜歡分享閱讀</h3><p>金句圖卡會清楚標上作者和書名，尺寸剛好適合動態牆、限時動態和簡報。任何一句都能連同出處一鍵複製。</p></li></ul>
+    </div>
   </section>
 
+  <section class="band band-alt">
+    <div class="band-in band-narrow">
+      <h2 class="band-title">你讀什麼，是你自己的事</h2>
+      <p>Markwell 完全在你的瀏覽器裡執行。你拖進來的檔案只在自己的裝置上讀取：不上傳、沒有帳號，工具頁面也不載入任何第三方程式，連流量統計都沒有。</p>
+<p>你不必只聽我們說。工具是<a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">開放原始碼</a>的，打開瀏覽器的網路面板，就能親眼確認沒有任何東西被送出去。詳情請看<a href="/zh-tw/privacy/">隱私說明</a>。</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-in band-narrow">
+      <section class="faq"><h2 id="faq">常見問題</h2>
+<details><summary>Markwell 要錢嗎？</summary><div class="faq-a"><p>不用。工具免費、開放原始碼，沒有帳號，也沒有付費方案。這個網站的教學頁面可能會放廣告來支付主機費用，但工具本身永遠不會有廣告。</p></div></details>
+<details><summary>我的劃線存在哪裡？</summary><div class="faq-a"><p>存在你裝置上、瀏覽器自己的儲存空間裡，不會送到任何伺服器。因為瀏覽器有可能清掉網站資料，Markwell 會提醒你下載備份檔；備份檔可以在這裡還原，換一個瀏覽器也可以。</p></div></details>
+<details><summary>支援哪些閱讀器？</summary><div class="faq-a"><p>Kobo 閱讀器、Kindle 閱讀器與 Kindle App，以及 tolino 閱讀器。也能讀 CSV 檔（包含 Readwise 的匯出檔），還可以手動輸入句子。</p></div></details>
+<details><summary>不是在 Kobo 或 Amazon 買的書，也讀得到嗎？</summary><div class="faq-a"><p>讀得到。<code>KoboReader.sqlite</code> 和 <code>My Clippings.txt</code> 會記下裝置上每一本書的劃線，包含自己放進去的 EPUB 和文件。</p></div></details>
+<details><summary>把 KoboReader.sqlite 丟進網站，安全嗎？</summary><div class="faq-a"><p>檔案是在瀏覽器的記憶體裡打開的，而且只讀不寫。不會被更動，不會被上傳，Kobo 上的那一份也完全不會被碰到。</p></div></details>
+<details><summary>手機可以用嗎？</summary><div class="faq-a"><p>可以。金句圖卡和複習在手機上都很順手。要匯入的話，手機上得先有劃線檔：請 Kindle 把筆記本寄到信箱，是最簡單的方法。</p></div></details>
+</section>
+    </div>
+  </section>
+
+  <section class="band closing">
+    <div class="band-in band-narrow">
+      <h2 class="band-title">拿你自己的劃線試試看</h2>
+      <p class="band-lede">花的時間，比把這句話讀兩遍還短。</p>
+      <p class="btn-row closing-actions">
+        <a class="btn btn-primary btn-large" href="/app/?lang=zh-TW" data-app-link data-returning="打開我的書櫃">開始使用</a>
+        <a class="btn btn-large" href="/app/?lang=zh-TW&amp;sample=1">看看範例書櫃</a>
+      </p>
+      <p class="muted">想離線使用、幫 Kobo 定期備份？還有<a href="/zh-tw/desktop/">桌面版 Markwell</a>。</p>
+      <div class="share" data-share>
+  <span class="share-label">分享這一頁</span>
+  <button class="chip" type="button" data-share-native data-title="Markwell｜Kobo、Kindle 劃線匯出、複習、金句圖卡，免費" hidden>分享</button>
+  <a class="chip" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fmarkwell.page%2Fzh-tw%2F" target="_blank" rel="noopener">LINE</a><a class="chip" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmarkwell.page%2Fzh-tw%2F" target="_blank" rel="noopener">Facebook</a><a class="chip" href="https://www.threads.net/intent/post?text=Markwell%EF%BD%9CKobo%E3%80%81Kindle%20%E5%8A%83%E7%B7%9A%E5%8C%AF%E5%87%BA%E3%80%81%E8%A4%87%E7%BF%92%E3%80%81%E9%87%91%E5%8F%A5%E5%9C%96%E5%8D%A1%EF%BC%8C%E5%85%8D%E8%B2%BB%20https%3A%2F%2Fmarkwell.page%2Fzh-tw%2F" target="_blank" rel="noopener">Threads</a>
+  <button class="chip" type="button" data-copy-link data-done="連結已複製">複製連結</button>
+</div>
+    </div>
+  </section>
 </main>
-
-<div class="orn" aria-hidden="true">❊ ❊ ❊</div>
 <footer class="site-foot">
-  <p>由 Eric Tu 打造與維護 ·
-  <a href="https://github.com/ceparadise168">@ceparadise168</a> ·
-  <a href="mailto:hi@markwell.page">hi@markwell.page</a> ·
-  <a href="https://github.com/ceparadise168/markwell">GitHub</a> ·
-  <a href="https://github.com/ceparadise168/markwell/blob/main/LICENSE">MIT</a> ·
-  <a href="https://ko-fi.com/erictu">☕ 請我喝咖啡</a></p>
+  <div class="site-foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/zh-tw/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+      <p class="foot-tagline">把讀過的，好好記下。</p>
+      <p class="foot-made">製作：<a href="https://github.com/ceparadise168" target="_blank" rel="noopener">Eric Tu</a></p>
+    </div>
+    <nav class="foot-col" aria-label="工具"><h2>工具</h2><ul>
+      <li><a href="/app/?lang=zh-TW">劃線整理工具</a></li>
+      <li><a href="/zh-tw/quote-card-maker/">金句圖卡</a></li><li><a href="/zh-tw/desktop/">Kobo 桌面備份版</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="教學"><h2>教學</h2><ul>
+      <li><a href="/zh-tw/kobo-highlights-export/">匯出 Kobo 劃線</a></li><li><a href="/zh-tw/kindle-highlights-export/">匯出 Kindle 劃線</a></li>
+      <li><a href="/zh-tw/kindle-highlights-to-notion/">Notion</a></li><li><a href="/zh-tw/kindle-highlights-to-obsidian/">Obsidian</a></li><li><a href="/zh-tw/kindle-highlights-to-anki/">Anki</a></li>
+      <li><a href="/zh-tw/readwise-alternative/">Readwise 替代方案</a></li><li><a href="/zh-tw/reading-notes/">讀書筆記</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="關於"><h2>關於</h2><ul>
+      <li><a href="/zh-tw/about/">關於 Markwell</a></li><li><a href="/zh-tw/privacy/">隱私權</a></li>
+      <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">原始碼</a></li>
+      <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">請我喝杯咖啡</a></li>
+      
+    </ul></nav>
+  </div>
+  <nav class="foot-langs" aria-label="語言"><ul><li><a href="/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><span aria-current="true" lang="zh-TW">繁體中文</span></li><li><a href="/ja/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li></ul></nav>
+  <p class="foot-legal">© 2026 Eric Tu · 工具免費，並以 MIT 授權開放原始碼。</p>
 </footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<aside id="lang-hint" class="lang-hint" aria-label="語言" hidden></aside>
 </body>
 </html>

@@ -77,6 +77,21 @@ markwell-gui             # デスクトップ版と同じアプリ
 きれいに消したい場合は、そのフォルダと、設定を保存する `~/.markwell/` も
 削除してください。どちらもあなたが完全に管理できる、ふつうのフォルダです。
 
+## ウェブ版 Markwell
+
+インストール不要で、Kobo 以外にも対応しています。
+[markwell.page/app](https://markwell.page/app/?lang=ja) は、**Kindle**
+（`My Clippings.txt` とノートブックの書き出し）、**Kobo**
+（`KoboReader.sqlite`）、**tolino**（`notes.txt`）のハイライトをブラウザの
+中でそのまま読み込みます。検索し、毎日いくつかを読み返し、一文を引用カードに
+して、Obsidian・Markdown・Notion・CSV・Anki・JSON に書き出せます。ファイルは
+お使いの端末の中で読み込まれ、アップロードされません。アカウントも不要です。
+表示言語は日本語、English、繁體中文、한국어。
+
+このページのデスクトップアプリは、Kobo を定期的にオフラインでバックアップ
+するための道具として引き続き提供しています。ウェブ版とサイトのソースは
+[`web/`](web/README.md) にあります（英語）。
+
 ## なぜ Markwell なのか
 
 ハイライトとメモは、あなたの読書の中で何にも代えがたい部分です。Markwell は：
@@ -251,6 +266,9 @@ schema は `markwell/1` で、同じメジャーバージョン内の変更は�
 pip install -e ".[dev]"
 pytest
 ```
+
+ウェブ版と markwell.page のサイトには専用のフォルダと説明があります：
+[`web/README.md`](web/README.md)。
 
 アーキテクチャの不変条件とプロジェクトのルールは
 [CONTRIBUTING.md](CONTRIBUTING.md)、変更履歴は [CHANGELOG.md](CHANGELOG.md)、

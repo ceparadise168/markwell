@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>킨들 하이라이트를 Obsidian으로 가져오기: 책 한 권에 노트 하나, 무료</title>
+<meta name="description" content="킨들이나 코보의 하이라이트를 옵시디언(Obsidian)용 Markdown 노트로 만듭니다. 책 한 권에 노트 하나, 속성과 장 제목, 내 메모까지. 플러그인이 필요 없습니다.">
+<link rel="canonical" href="https://markwell.page/ko/kindle-highlights-to-obsidian/">
+<link rel="alternate" hreflang="en" href="https://markwell.page/kindle-highlights-to-obsidian/">
+<link rel="alternate" hreflang="zh-TW" href="https://markwell.page/zh-tw/kindle-highlights-to-obsidian/">
+<link rel="alternate" hreflang="ja" href="https://markwell.page/ja/kindle-highlights-to-obsidian/">
+<link rel="alternate" hreflang="ko" href="https://markwell.page/ko/kindle-highlights-to-obsidian/">
+<link rel="alternate" hreflang="x-default" href="https://markwell.page/kindle-highlights-to-obsidian/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Markwell">
+<meta property="og:title" content="킨들 하이라이트를 Obsidian으로 가져오기: 책 한 권에 노트 하나, 무료">
+<meta property="og:description" content="킨들이나 코보의 하이라이트를 옵시디언(Obsidian)용 Markdown 노트로 만듭니다. 책 한 권에 노트 하나, 속성과 장 제목, 내 메모까지. 플러그인이 필요 없습니다.">
+<meta property="og:url" content="https://markwell.page/ko/kindle-highlights-to-obsidian/">
+<meta property="og:image" content="https://markwell.page/img/og/ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="google-adsense-account" content="ca-pub-3030905927579703">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030905927579703" crossorigin="anonymous"></script>
+<script defer src="/assets/ads.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"킨들·코보 하이라이트를 옵시디언(Obsidian)으로 가져오는 방법","description":"킨들이나 코보의 하이라이트를 옵시디언(Obsidian)용 Markdown 노트로 만듭니다. 책 한 권에 노트 하나, 속성과 장 제목, 내 메모까지. 플러그인이 필요 없습니다.","inLanguage":"ko","mainEntityOfPage":"https://markwell.page/ko/kindle-highlights-to-obsidian/","dateModified":"2026-12-25","datePublished":"2026-12-25","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/ko.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/ko/"},{"@type":"ListItem","position":2,"name":"하이라이트를 Obsidian으로","item":"https://markwell.page/ko/kindle-highlights-to-obsidian/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"커뮤니티 플러그인이 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 내보낸 파일은 표준 속성이 붙은 평범한 Markdown이라 Obsidian이 그대로 읽습니다."}},{"@type":"Question","name":"다시 내보내면 노트가 중복되지 않나요?","acceptedAnswer":{"@type":"Answer","text":"되지 않습니다. 같은 책은 언제나 같은 파일 이름이 되므로 새 파일이 옛 파일을 대신합니다."}},{"@type":"Question","name":"Logseq, Bear, iA Writer에서도 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 평범한 Markdown입니다. Logseq 같은 아웃라이너에는 글머리 기호 목록 형식을 고르세요."}},{"@type":"Question","name":"직접 넣은 책도 포함되나요?","acceptedAnswer":{"@type":"Answer","text":"네. My Clippings.txt 에도 KoboReader.sqlite 에도 기기에 있는 모든 책의 하이라이트가 들어 있습니다."}}]}</script>
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/ko/" aria-label="Markwell"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+    <nav class="site-nav" aria-label="사이트">
+      <a href="/ko/kindle-highlights-export/">Kindle</a><a href="/ko/kobo-highlights-export/">Kobo</a><a href="/ko/quote-card-maker/">문장 카드</a><a href="/ko/reading-notes/">독서 노트</a>
+    </nav>
+    <a class="btn btn-primary btn-small site-cta" href="/app/?lang=ko" data-app-link data-returning="내 서재 열기">앱 열기</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <p class="crumbs"><a href="/ko/">Markwell</a><span aria-hidden="true"> › </span><span>하이라이트를 Obsidian으로</span></p>
+    <h1>킨들·코보 하이라이트를 옵시디언(Obsidian)으로 가져오는 방법</h1>
+    <p class="lede">책 한 권에 Markdown 노트 하나. Obsidian이 이해하는 속성이 붙어 있고, 플러그인도 계정도 거치지 않습니다.</p>
+    <p class="byline">최종 수정 <time datetime="2026-12-25">2026년 12월 25일</time> · 읽는 데 1분</p>
+    
+    <nav class="toc" aria-label="이 글의 순서"><h2>이 글의 순서</h2><ol><li><a href="#만들어지는-것">만들어지는 것</a></li><li><a href="#순서">순서</a></li><li><a href="#내-것으로-만들려면">내 것으로 만들려면</a></li><li><a href="#나중에-업데이트하려면">나중에 업데이트하려면</a></li></ol></nav>
+    <div class="prose">
+<section class="cta-box" aria-label="파일이 이미 있나요?">
+  <h2 class="cta-title">파일이 이미 있나요?</h2>
+  <p>앱을 열고 파일을 놓으면 몇 초 만에 모든 하이라이트가 펼쳐집니다.</p>
+  <div class="dropzone dropzone-compact dropzone-link" data-droplink data-app="/app/?lang=ko">
+  <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
+  <div class="btn-row dropzone-actions">
+    <a class="btn btn-primary btn-large" href="/app/?lang=ko" data-app-link data-returning="내 서재 열기">앱 열기</a>
+    <a class="btn btn-large" href="/app/?lang=ko&amp;sample=1">샘플 서재 보기</a>
+  </div>
+</div>
+<p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>브라우저 안에서만 읽습니다. 업로드도, 가입도 없습니다.</span></p>
+</section>
+<h2 id="만들어지는-것">만들어지는 것</h2>
+<p>평범한 Markdown 파일이 담긴 폴더입니다. 책 한 권이 노트 하나가 되고, 맨 위에 속성(제목, 저자, 하이라이트 수, 출처, 내보낸 날짜, <code>highlights</code> 태그)이, 그 아래에 구절이 인용 블록으로 이어집니다. 구절 아래에는 내 메모와 쪽수, 날짜가 붙습니다. 코보의 장은 제목이 됩니다. 모든 책으로 연결되는 <code>index.md</code>도 들어 있습니다.</p>
+<h2 id="순서">순서</h2>
+<ol class="steps"><li><a href="/ko/kindle-highlights-export/">킨들</a>이나 <a href="/ko/kobo-highlights-export/">코보</a>에서 하이라이트 파일을 꺼냅니다.</li><li><a href="/app/?lang=ko">Markwell</a>에 놓고 <strong>내보내기</strong>를 엽니다.</li><li><strong>Obsidian</strong>을 고릅니다. 속성을 넣을지, 쪽수와 날짜를 넣을지, 인용 블록으로 할지 글머리 기호 목록으로 할지 정합니다.</li><li><code>.zip</code> 파일을 내려받아 압축을 풉니다.</li><li>폴더를 보관소(vault)로 옮깁니다. 이름은 <code>Highlights</code> 정도면 됩니다. Obsidian이 바로 노트를 알아봅니다.</li></ol>
+<h2 id="내-것으로-만들려면">내 것으로 만들려면</h2>
+<ul><li><strong>생각은 내 노트에 쓰세요.</strong> 책 노트 안에 적지 말고 <code>[[책 제목]]</code>으로 연결하세요. 그래야 나중에 다시 내보내 책 노트를 바꿔도 내 생각은 그대로 남습니다.</li><li><strong>Dataview로 책 목록 만들기.</strong> <code>TABLE author, highlights FROM #highlights SORT highlights DESC</code> 한 줄이면 밑줄을 많이 그은 순서의 독서 목록이 됩니다.</li><li><strong>Logseq를 쓴다면</strong> 내보낼 때 글머리 기호 목록을 고르세요.</li></ul>
+
+<h2 id="나중에-업데이트하려면">나중에 업데이트하려면</h2>
+<p>다시 내보내 폴더를 바꾸면 됩니다. 파일 이름은 책 제목에서 정해지므로 링크가 끊어지지 않습니다.</p>
+    </div>
+    <section class="faq"><h2 id="faq">자주 묻는 질문</h2>
+<details><summary>커뮤니티 플러그인이 필요한가요?</summary><div class="faq-a"><p>아니요. 내보낸 파일은 표준 속성이 붙은 평범한 Markdown이라 Obsidian이 그대로 읽습니다.</p></div></details>
+<details><summary>다시 내보내면 노트가 중복되지 않나요?</summary><div class="faq-a"><p>되지 않습니다. 같은 책은 언제나 같은 파일 이름이 되므로 새 파일이 옛 파일을 대신합니다.</p></div></details>
+<details><summary>Logseq, Bear, iA Writer에서도 쓸 수 있나요?</summary><div class="faq-a"><p>네. 평범한 Markdown입니다. Logseq 같은 아웃라이너에는 글머리 기호 목록 형식을 고르세요.</p></div></details>
+<details><summary>직접 넣은 책도 포함되나요?</summary><div class="faq-a"><p>네. <code>My Clippings.txt</code>에도 <code>KoboReader.sqlite</code>에도 기기에 있는 모든 책의 하이라이트가 들어 있습니다.</p></div></details>
+</section>
+    <div class="share" data-share>
+  <span class="share-label">이 페이지 공유</span>
+  <button class="chip" type="button" data-share-native data-title="킨들 하이라이트를 Obsidian으로 가져오기: 책 한 권에 노트 하나, 무료" hidden>공유</button>
+  <a class="chip" href="https://x.com/intent/post?url=https%3A%2F%2Fmarkwell.page%2Fko%2Fkindle-highlights-to-obsidian%2F&amp;text=%ED%82%A8%EB%93%A4%20%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8%EB%A5%BC%20Obsidian%EC%9C%BC%EB%A1%9C%20%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0%3A%20%EC%B1%85%20%ED%95%9C%20%EA%B6%8C%EC%97%90%20%EB%85%B8%ED%8A%B8%20%ED%95%98%EB%82%98%2C%20%EB%AC%B4%EB%A3%8C" target="_blank" rel="noopener">X</a><a class="chip" href="https://www.threads.net/intent/post?text=%ED%82%A8%EB%93%A4%20%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8%EB%A5%BC%20Obsidian%EC%9C%BC%EB%A1%9C%20%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0%3A%20%EC%B1%85%20%ED%95%9C%20%EA%B6%8C%EC%97%90%20%EB%85%B8%ED%8A%B8%20%ED%95%98%EB%82%98%2C%20%EB%AC%B4%EB%A3%8C%20https%3A%2F%2Fmarkwell.page%2Fko%2Fkindle-highlights-to-obsidian%2F" target="_blank" rel="noopener">Threads</a><a class="chip" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmarkwell.page%2Fko%2Fkindle-highlights-to-obsidian%2F" target="_blank" rel="noopener">Facebook</a><a class="chip" href="https://band.us/plugin/share?body=%ED%82%A8%EB%93%A4%20%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8%EB%A5%BC%20Obsidian%EC%9C%BC%EB%A1%9C%20%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0%3A%20%EC%B1%85%20%ED%95%9C%20%EA%B6%8C%EC%97%90%20%EB%85%B8%ED%8A%B8%20%ED%95%98%EB%82%98%2C%20%EB%AC%B4%EB%A3%8C%0Ahttps%3A%2F%2Fmarkwell.page%2Fko%2Fkindle-highlights-to-obsidian%2F&amp;route=markwell.page" target="_blank" rel="noopener">BAND</a>
+  <button class="chip" type="button" data-copy-link data-done="링크를 복사했습니다">링크 복사</button>
+</div>
+    
+    <nav class="related" aria-label="이어서 읽기"><h2>이어서 읽기</h2><ul>
+<li><a href="/ko/kindle-highlights-export/"><span class="related-title">킨들 하이라이트와 메모를 내보내는 방법</span><span class="related-desc">킨들(Kindle)에서 밑줄 친 문장과 메모를 꺼내는 방법. My Clippings.txt, 이메일 내보내기, Kindle 앱을 단계별로 설명하고, 이 파일을 모두 읽는 무료 도구를 소개합니다.</span></a></li>
+<li><a href="/ko/kobo-highlights-export/"><span class="related-title">코보 하이라이트와 메모를 내보내는 방법</span><span class="related-desc">코보(Kobo) 단말기의 하이라이트와 메모를 내보내는 방법. KoboReader.sqlite, Kobo 자체 내보내기, 기기에 숨겨진 옵션을 비교합니다. 직접 넣은 책도 포함됩니다.</span></a></li>
+<li><a href="/ko/kindle-highlights-to-notion/"><span class="related-title">킨들·코보 하이라이트를 노션(Notion)으로 옮기는 방법</span><span class="related-desc">유료 동기화 서비스 없이 킨들·코보 하이라이트를 노션(Notion) 데이터베이스로 만드는 방법. Markwell로 CSV를 내보내 1분 만에 가져옵니다.</span></a></li>
+<li><a href="/ko/reading-notes/"><span class="related-title">독서 노트 쓰는 법: 밑줄 친 문장을 내 것으로</span><span class="related-desc">읽은 책이 기억나지 않는다면 문장을 옮겨 적는 독서 노트를 시작해 보세요. 다산 정약용의 초서에서 배우는 원칙, 네 단계 방법, 킨들·코보 하이라이트로 수고를 줄이는 법.</span></a></li>
+</ul></nav>
+  </article>
+</main>
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/ko/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+      <p class="foot-tagline">읽은 문장을 오래 간직하세요.</p>
+      <p class="foot-made">만든 사람: <a href="https://github.com/ceparadise168" target="_blank" rel="noopener">Eric Tu</a></p>
+    </div>
+    <nav class="foot-col" aria-label="도구"><h2>도구</h2><ul>
+      <li><a href="/app/?lang=ko">하이라이트 앱</a></li>
+      <li><a href="/ko/quote-card-maker/">문장 카드</a></li><li><a href="/ko/desktop/">Kobo용 데스크톱 앱</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="안내"><h2>안내</h2><ul>
+      <li><a href="/ko/kindle-highlights-export/">킨들 하이라이트 내보내기</a></li><li><a href="/ko/kobo-highlights-export/">코보 하이라이트 내보내기</a></li>
+      <li><a href="/ko/kindle-highlights-to-notion/">Notion</a></li><li><a href="/ko/kindle-highlights-to-obsidian/">Obsidian</a></li><li><a href="/ko/kindle-highlights-to-anki/">Anki</a></li>
+      <li><a href="/ko/readwise-alternative/">Readwise 대안</a></li><li><a href="/ko/reading-notes/">독서 노트</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="소개"><h2>소개</h2><ul>
+      <li><a href="/ko/about/">Markwell 소개</a></li><li><a href="/ko/privacy/">개인정보 보호</a></li>
+      <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">소스 코드</a></li>
+      <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">커피 한 잔 사기</a></li>
+      <li><button class="linklike" type="button" data-consent hidden>개인정보 및 쿠키 설정</button></li>
+    </ul></nav>
+  </div>
+  <nav class="foot-langs" aria-label="언어"><ul><li><a href="/kindle-highlights-to-obsidian/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/kindle-highlights-to-obsidian/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><a href="/ja/kindle-highlights-to-obsidian/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></li><li><span aria-current="true" lang="ko">한국어</span></li></ul></nav>
+  <p class="foot-legal">© 2026 Eric Tu · 앱은 무료이며 오픈 소스(MIT)입니다.</p>
+</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<aside id="lang-hint" class="lang-hint" aria-label="언어" hidden></aside>
+</body>
+</html>

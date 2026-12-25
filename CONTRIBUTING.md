@@ -82,8 +82,31 @@ format:
   label table in `labels.py`, and a mention in the README. No code changes —
   unknown locales already fall back to English.
 
+## The web app and the site (`web/`)
+
+Everything above is about the Python desktop app. The in-browser app and the
+site at markwell.page are a separate, self-contained part of the repository
+with their own manual, [web/README.md](web/README.md). The house rules there
+follow the same spirit:
+
+- **No dependencies and no bundler.** Plain JavaScript modules, Node 22+ to
+  build and test.
+- **A reader's file never leaves the browser,** and the app page loads
+  nothing from another origin. Pages that carry advertising never open a
+  highlights file.
+- **`site/` is generated and committed.** Change `web/`, run
+  `node build.mjs`, and commit both. CI runs `node build.mjs --check`.
+- **Four locales in parity** (`en`, `zh-TW`, `ja`, `ko`), each written for
+  its readers rather than translated line by line.
+
+```bash
+cd web
+node build.mjs
+node --test "test/*.test.mjs"
+```
+
 ## Tests
 
 Add or update tests for any behavior you change. The test suite lives in
 `tests/` and mirrors the module layout (`test_reader.py`, `test_device.py`,
-`test_render_json.py`, and so on).
+`test_render_json.py`, and so on). The web tests live in `web/test/`.

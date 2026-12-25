@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kobo のハイライトとメモをエクスポートする 3 つの方法</title>
+<meta name="description" content="楽天 Kobo の端末からハイライトとメモを書き出す方法。ほかのストアの本や自分で入れた EPUB も含められる KoboReader.sqlite のほか、公式の書き出しと隠し設定も解説します。">
+<link rel="canonical" href="https://markwell.page/ja/kobo-highlights-export/">
+<link rel="alternate" hreflang="en" href="https://markwell.page/kobo-highlights-export/">
+<link rel="alternate" hreflang="zh-TW" href="https://markwell.page/zh-tw/kobo-highlights-export/">
+<link rel="alternate" hreflang="ja" href="https://markwell.page/ja/kobo-highlights-export/">
+<link rel="alternate" hreflang="ko" href="https://markwell.page/ko/kobo-highlights-export/">
+<link rel="alternate" hreflang="x-default" href="https://markwell.page/kobo-highlights-export/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Markwell">
+<meta property="og:title" content="Kobo のハイライトとメモをエクスポートする 3 つの方法">
+<meta property="og:description" content="楽天 Kobo の端末からハイライトとメモを書き出す方法。ほかのストアの本や自分で入れた EPUB も含められる KoboReader.sqlite のほか、公式の書き出しと隠し設定も解説します。">
+<meta property="og:url" content="https://markwell.page/ja/kobo-highlights-export/">
+<meta property="og:image" content="https://markwell.page/img/og/ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="google-adsense-account" content="ca-pub-3030905927579703">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;e09aab7cf0844786b4474b12fbdbb3b8&quot;}"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030905927579703" crossorigin="anonymous"></script>
+<script defer src="/assets/ads.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Kobo のハイライトとメモを書き出す方法","description":"楽天 Kobo の端末からハイライトとメモを書き出す方法。ほかのストアの本や自分で入れた EPUB も含められる KoboReader.sqlite のほか、公式の書き出しと隠し設定も解説します。","inLanguage":"ja","mainEntityOfPage":"https://markwell.page/ja/kobo-highlights-export/","dateModified":"2026-12-25","datePublished":"2026-12-25","author":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"publisher":{"@type":"Person","name":"Eric Tu","url":"https://github.com/ceparadise168"},"image":"https://markwell.page/img/og/ja.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Markwell","item":"https://markwell.page/ja/"},{"@type":"ListItem","position":2,"name":"Kobo のハイライトを書き出す","item":"https://markwell.page/ja/kobo-highlights-export/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"KoboReader.sqlite はどこにありますか？","acceptedAnswer":{"@type":"Answer","text":"Kobo のストレージのいちばん上の階層にある、隠しフォルダ .kobo の中です。フォルダが見えない場合は、先に隠しファイルを表示してください。"}},{"@type":"Question","name":"KoboReader.sqlite をウェブサイトで開いても安全ですか？","acceptedAnswer":{"@type":"Answer","text":"Markwell は、WebAssembly にコンパイルした SQLite を使い、ブラウザのメモリ上でファイルのコピーを開きます。読み取るだけです。何もアップロードされず、Kobo 本体のファイルにも触れません。"}},{"@type":"Question","name":"自分で入れた EPUB や、図書館で借りた本にも対応していますか？","acceptedAnswer":{"@type":"Answer","text":"はい。データベースには、入手先にかかわらず、端末上のすべての EPUB と KEPUB のハイライトが入っています。手書きやスタイラスのマークアップは、文字ではなく図として保存されているため、含まれません。"}},{"@type":"Question","name":"Kobo アプリで引いたハイライトは？","acceptedAnswer":{"@type":"Answer","text":"Kobo ストアで購入した本のハイライトは、端末と同期されます。端末に届いていれば、方法 1 で読み出せます。"}},{"@type":"Question","name":"Kobo の中身が変わってしまうことはありませんか？","acceptedAnswer":{"@type":"Answer","text":"ありません。Markwell が端末やファイルに書き込むことは、いっさいありません。"}}]}</script>
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/ja/" aria-label="Markwell"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+    <nav class="site-nav" aria-label="サイト内メニュー">
+      <a href="/ja/kindle-highlights-export/">Kindle</a><a href="/ja/kobo-highlights-export/" aria-current="page">Kobo</a><a href="/ja/quote-card-maker/">引用カード</a><a href="/ja/reading-notes/">読書ノート</a>
+    </nav>
+    <a class="btn btn-primary btn-small site-cta" href="/app/?lang=ja" data-app-link data-returning="ライブラリを開く">アプリを開く</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <p class="crumbs"><a href="/ja/">Markwell</a><span aria-hidden="true"> › </span><span>Kobo のハイライトを書き出す</span></p>
+    <h1>Kobo のハイライトとメモを書き出す方法</h1>
+    <p class="lede">Kobo は、すべてのハイライトを端末内の 1 つのデータベースに保存しています。数秒で読み出せて、楽天 Kobo 以外で入手した本も含まれます。公式の書き出しでは、ここが対象外です。</p>
+    <p class="byline">更新日 <time datetime="2026-12-25">2026年12月25日</time> · 約 3 分で読めます</p>
+    
+    <nav class="toc" aria-label="このページの内容"><h2>このページの内容</h2><ol><li><a href="#ます-結論から">まず結論から</a></li><li><a href="#方法-1-koboreader-sqlite-おすすめ">方法 1：KoboReader.sqlite（おすすめ）</a></li><li><a href="#方法-2-kobo-公式の書き出し">方法 2：Kobo 公式の書き出し</a></li><li><a href="#方法-3-隠し設定-ハイライトのエクスホ-ート">方法 3：隠し設定「ハイライトのエクスポート」</a></li><li><a href="#と-れを使えは-いい">どれを使えばいい？</a></li><li><a href="#取り出したあとは">取り出したあとは</a></li></ol></nav>
+    <div class="prose">
+<section class="cta-box" aria-label="ファイルはもう手元にありますか？">
+  <h2 class="cta-title">ファイルはもう手元にありますか？</h2>
+  <p>アプリを開いてファイルをドロップすれば、数秒ですべてのハイライトが並びます。</p>
+  <div class="dropzone dropzone-compact dropzone-link" data-droplink data-app="/app/?lang=ja">
+  <p class="dropzone-hint">My Clippings.txt · KoboReader.sqlite · notes.txt · .html · .csv</p>
+  <div class="btn-row dropzone-actions">
+    <a class="btn btn-primary btn-large" href="/app/?lang=ja" data-app-link data-returning="ライブラリを開く">アプリを開く</a>
+    <a class="btn btn-large" href="/app/?lang=ja&amp;sample=1">サンプルを見てみる</a>
+  </div>
+</div>
+<p class="privacy-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>ブラウザの中だけで読み込みます。アップロードなし、アカウント不要。</span></p>
+</section>
+<h2 id="ます-結論から">まず結論から</h2>
+<ul><li><strong>すべての本（自分で入れた本も）：</strong> 端末から <code>KoboReader.sqlite</code> をコピーし、<a href="/app/?lang=ja">Markwell</a> にドロップします。</li><li><strong>Kobo ストアで買った本だけ：</strong> kobo.com の書き出し機能を使います。</li><li><strong>1 冊だけ、端末の上で：</strong> 隠し設定をオンにして、テキストファイルを作ります。</li></ul>
+<h2 id="方法-1-koboreader-sqlite-おすすめ">方法 1：KoboReader.sqlite（おすすめ）</h2>
+<ol class="steps"><li>Kobo を USB でパソコンにつなぎ、端末の画面で<strong>接続</strong>をタップします。</li><li><code>KOBOeReader</code> というドライブを開きます。</li><li>隠しファイルを表示します。Mac では Finder で <strong>⌘ + Shift + .</strong> を押します。Windows では<strong>表示 → 表示 → 隠しファイル</strong>を選びます。</li><li><code>.kobo</code> フォルダを開き、<code>KoboReader.sqlite</code> を探します。</li><li>それを <a href="/app/?lang=ja">Markwell</a> にドロップします。</li></ol>
+<p>端末にあるすべての本のハイライトとメモが、読んだ順に、章ごとにまとまって、日付つきで並びます。</p>
+<p class="callout">このファイルはブラウザのメモリ上で開かれ、読み取られるだけです。変更もアップロードもされません。ただし、端末の上で編集したり削除したりはしないでください。Kobo のライブラリ全体を管理しているデータベースです。</p>
+<h2 id="方法-2-kobo-公式の書き出し">方法 2：Kobo 公式の書き出し</h2>
+<ol class="steps"><li>kobo.com にログインし、<strong>My Books</strong> を開きます。</li><li>本の横にある <strong>Actions</strong> メニューから <strong>Export annotations</strong> を選びます。</li><li>形式を選び、ファイルをダウンロードします。</li></ol>
+<p>ケーブルが要らないのが利点ですが、制約もあります。Kobo ストアで購入した本か Kobo Plus の本に限られ、1 冊ずつで、すべての出版社が対応しているわけではなく、手書きのマークアップは含まれません。書き出したファイルの保存期間は 30 日です。この機能の提供状況は地域によって異なります。日本の楽天 Kobo のアカウントで見当たらない場合は、方法 1 をお使いください。</p>
+<h2 id="方法-3-隠し設定-ハイライトのエクスホ-ート">方法 3：隠し設定「ハイライトのエクスポート」</h2>
+<ol class="steps"><li>Kobo をつなぎ、<code>.kobo/Kobo/Kobo eReader.conf</code> をテキストエディタで開きます。</li><li><code>[FeatureSettings]</code> という行を探します。なければ、ファイルの最後に書き足します。その下に <code>ExportHighlights=true</code> という行を加えます。</li><li>保存して Kobo を取り外します。ライブラリで本を長押しすると、ハイライトを書き出す項目（Export highlights）がメニューに現れます。</li></ol>
+<p>Kobo が、その 1 冊分のテキストファイルを作ります。非公式の設定なので、ソフトウェアの更新で使えなくなることがあり、ファイルには日付も章も入りません。</p>
+
+<h2 id="と-れを使えは-いい">どれを使えばいい？</h2>
+<div class="table-wrap" role="region" aria-label="KoboReader.sqlite + Markwell · kobo.com の書き出し · 隠し設定" tabindex="0"><table><thead><tr><td></td><th scope="col">KoboReader.sqlite + Markwell</th><th scope="col">kobo.com の書き出し</th><th scope="col">隠し設定</th></tr></thead><tbody><tr><th scope="row">自分で入れた本</th><td>対応</td><td>非対応</td><td>対応</td></tr><tr><th scope="row">すべての本を一度に</th><td>できる</td><td>できない</td><td>できない</td></tr><tr><th scope="row">メモ・日付・章</th><td>すべて</td><td>一部</td><td>本文とメモのみ</td></tr><tr><th scope="row">ケーブル</th><td>必要</td><td>不要</td><td>設定時に一度だけ</td></tr></tbody></table></div>
+<h2 id="取り出したあとは">取り出したあとは</h2>
+<ul><li><a href="/ja/kindle-highlights-to-obsidian/">Obsidian</a>：1 冊 1 ノートの Markdown。章は見出しになります。</li><li><a href="/ja/kindle-highlights-to-notion/">Notion</a>：ハイライト 1 件が 1 行のデータベース。</li><li><a href="/ja/kindle-highlights-to-anki/">Anki</a>：覚えておきたい一節を暗記カードに。</li><li><a href="/ja/quote-card-maker/">引用カード</a>：シェアしたい一節を画像に。</li></ul>
+<p>バックアップを自動で積み重ねたい方へ。<a href="/ja/desktop/">デスクトップ版の Markwell</a> は、Kobo をつなぐたびにハイライトのスナップショットを保存します。</p>
+    </div>
+    <section class="faq"><h2 id="faq">よくある質問</h2>
+<details><summary>KoboReader.sqlite はどこにありますか？</summary><div class="faq-a"><p>Kobo のストレージのいちばん上の階層にある、隠しフォルダ <code>.kobo</code> の中です。フォルダが見えない場合は、先に隠しファイルを表示してください。</p></div></details>
+<details><summary>KoboReader.sqlite をウェブサイトで開いても安全ですか？</summary><div class="faq-a"><p>Markwell は、WebAssembly にコンパイルした SQLite を使い、ブラウザのメモリ上でファイルのコピーを開きます。読み取るだけです。何もアップロードされず、Kobo 本体のファイルにも触れません。</p></div></details>
+<details><summary>自分で入れた EPUB や、図書館で借りた本にも対応していますか？</summary><div class="faq-a"><p>はい。データベースには、入手先にかかわらず、端末上のすべての EPUB と KEPUB のハイライトが入っています。手書きやスタイラスのマークアップは、文字ではなく図として保存されているため、含まれません。</p></div></details>
+<details><summary>Kobo アプリで引いたハイライトは？</summary><div class="faq-a"><p>Kobo ストアで購入した本のハイライトは、端末と同期されます。端末に届いていれば、方法 1 で読み出せます。</p></div></details>
+<details><summary>Kobo の中身が変わってしまうことはありませんか？</summary><div class="faq-a"><p>ありません。Markwell が端末やファイルに書き込むことは、いっさいありません。</p></div></details>
+</section>
+    <div class="share" data-share>
+  <span class="share-label">このページを共有</span>
+  <button class="chip" type="button" data-share-native data-title="Kobo のハイライトとメモをエクスポートする 3 つの方法" hidden>共有</button>
+  <a class="chip" href="https://x.com/intent/post?url=https%3A%2F%2Fmarkwell.page%2Fja%2Fkobo-highlights-export%2F&amp;text=Kobo%20%E3%81%AE%E3%83%8F%E3%82%A4%E3%83%A9%E3%82%A4%E3%83%88%E3%81%A8%E3%83%A1%E3%83%A2%E3%82%92%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%88%E3%81%99%E3%82%8B%203%20%E3%81%A4%E3%81%AE%E6%96%B9%E6%B3%95" target="_blank" rel="noopener">X</a><a class="chip" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fmarkwell.page%2Fja%2Fkobo-highlights-export%2F" target="_blank" rel="noopener">LINE</a><a class="chip" href="https://b.hatena.ne.jp/add?mode=confirm&amp;url=https%3A%2F%2Fmarkwell.page%2Fja%2Fkobo-highlights-export%2F&amp;title=Kobo%20%E3%81%AE%E3%83%8F%E3%82%A4%E3%83%A9%E3%82%A4%E3%83%88%E3%81%A8%E3%83%A1%E3%83%A2%E3%82%92%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%88%E3%81%99%E3%82%8B%203%20%E3%81%A4%E3%81%AE%E6%96%B9%E6%B3%95" target="_blank" rel="noopener">はてなブックマーク</a>
+  <button class="chip" type="button" data-copy-link data-done="リンクをコピーしました">リンクをコピー</button>
+</div>
+    
+    <nav class="related" aria-label="あわせて読みたい"><h2>あわせて読みたい</h2><ul>
+<li><a href="/ja/kindle-highlights-export/"><span class="related-title">Kindle のハイライトとメモを書き出す方法</span><span class="related-desc">Kindle のハイライトとメモを取り出す方法を、手順つきで解説します。My Clippings.txt、メールでのエクスポート、Kindle アプリ。どれも読み込める無料ツールも紹介。</span></a></li>
+<li><a href="/ja/kindle-highlights-to-obsidian/"><span class="related-title">Kindle や Kobo のハイライトを Obsidian に取り込む方法</span><span class="related-desc">Kindle や Kobo のハイライトを、Obsidian 用の整った Markdown ノートにします。1 冊につき 1 ノート、プロパティ、章、自分のメモつき。プラグインは不要です。</span></a></li>
+<li><a href="/ja/kindle-highlights-to-notion/"><span class="related-title">Kindle や Kobo のハイライトを Notion に取り込む方法</span><span class="related-desc">有料の同期サービスを使わずに、Kindle や Kobo のハイライトを Notion のデータベースにする方法。Markwell で CSV を書き出して、1 分でインポートできます。</span></a></li>
+<li><a href="/ja/kindle-highlights-to-anki/"><span class="related-title">Kindle や Kobo のハイライトを Anki の暗記カードにする方法</span><span class="related-desc">Kindle や Kobo のハイライトを Anki の暗記カードに。Kindle で調べた単語は単語カードになります。無料、ブラウザの中で完結、インポートは 2 クリックです。</span></a></li>
+</ul></nav>
+  </article>
+</main>
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/ja/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 8h3l4 7 4-7h3v16h-3V14l-4 7-4-7v10H9z" fill="#fff"/></svg><span class="brand-name">Markwell</span></a>
+      <p class="foot-tagline">読んだ言葉を、心に刻む。</p>
+      <p class="foot-made">制作：<a href="https://github.com/ceparadise168" target="_blank" rel="noopener">Eric Tu</a></p>
+    </div>
+    <nav class="foot-col" aria-label="ツール"><h2>ツール</h2><ul>
+      <li><a href="/app/?lang=ja">ハイライト整理アプリ</a></li>
+      <li><a href="/ja/quote-card-maker/">引用カード</a></li><li><a href="/ja/desktop/">Kobo 用デスクトップアプリ</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="ガイド"><h2>ガイド</h2><ul>
+      <li><a href="/ja/kindle-highlights-export/">Kindle のハイライトを書き出す</a></li><li><a href="/ja/kobo-highlights-export/">Kobo のハイライトを書き出す</a></li>
+      <li><a href="/ja/kindle-highlights-to-notion/">Notion</a></li><li><a href="/ja/kindle-highlights-to-obsidian/">Obsidian</a></li><li><a href="/ja/kindle-highlights-to-anki/">Anki</a></li>
+      <li><a href="/ja/readwise-alternative/">Readwise の代わりに</a></li><li><a href="/ja/reading-notes/">読書ノート</a></li>
+    </ul></nav>
+    <nav class="foot-col" aria-label="このサイトについて"><h2>このサイトについて</h2><ul>
+      <li><a href="/ja/about/">Markwell について</a></li><li><a href="/ja/privacy/">プライバシー</a></li>
+      <li><a href="https://github.com/ceparadise168/markwell" target="_blank" rel="noopener">ソースコード</a></li>
+      <li><a href="https://ko-fi.com/erictu" target="_blank" rel="noopener">コーヒーをおごる</a></li>
+      <li><button class="linklike" type="button" data-consent hidden>プライバシーと Cookie の設定</button></li>
+    </ul></nav>
+  </div>
+  <nav class="foot-langs" aria-label="言語"><ul><li><a href="/kobo-highlights-export/" hreflang="en" lang="en" data-lang-link="en">English</a></li><li><a href="/zh-tw/kobo-highlights-export/" hreflang="zh-TW" lang="zh-TW" data-lang-link="zh-TW">繁體中文</a></li><li><span aria-current="true" lang="ja">日本語</span></li><li><a href="/ko/kobo-highlights-export/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a></li></ul></nav>
+  <p class="foot-legal">© 2026 Eric Tu · アプリは無料で、オープンソース（MIT ライセンス）です。</p>
+</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<aside id="lang-hint" class="lang-hint" aria-label="言語" hidden></aside>
+</body>
+</html>

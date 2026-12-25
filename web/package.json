@@ -1,0 +1,12 @@
+{
+  "name": "markwell-web",
+  "private": true,
+  "type": "module",
+  "description": "Sources for markwell.page: the in-browser highlights app and the multilingual site. No dependencies; see web/README.md.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "dev": "node dev.mjs"
+  },
+  "engines": { "node": ">=22" }
+}
