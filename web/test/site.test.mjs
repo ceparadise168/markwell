@@ -190,6 +190,19 @@ test("the privacy page says what is true for the build it is in", () => {
     assert.doesNotMatch(read("off", p.rel), /adssettings\.google\.com/, p.rel);
     assert.match(read("on", p.rel), /adssettings\.google\.com/, p.rel);
     assert.match(read("on", p.rel), /policies\.google\.com\/technologies\/partner-sites/, p.rel);
+    // the host's own security cookie is named in every language, with ads or without
+    for (const which of ["off", "on", "auto"]) assert.match(read(which, p.rel), /cf_clearance/, p.rel);
+  }
+});
+
+test("visits are counted on every page of the website and never in the app, as the privacy page says", () => {
+  // The privacy page tells readers exactly this, in each language. If the
+  // counter ever moves, that sentence has to move with it.
+  const counter = "static.cloudflareinsights.com/beacon.min.js";
+  const counted = Boolean(siteConfig.analytics.cloudflareToken);
+  for (const which of ["off", "on", "auto"]) {
+    for (const p of pages) assert.equal(read(which, p.rel).includes(counter), counted, `${which}: ${p.rel}`);
+    assert.equal(read(which, "app/index.html").includes(counter), false, `${which}: the app`);
   }
 });
 
