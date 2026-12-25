@@ -16,6 +16,7 @@
    promise the browser might break is not a backup. */
 
 import { emptyLibrary, LIBRARY_VERSION } from "./lib/library.js";
+import { holds } from "./lib/pages.js";
 
 const DB_NAME = "markwell";
 const STORE = "kv";
@@ -63,7 +64,8 @@ export async function loadLibrary() {
 export async function saveLibrary(library) {
   try {
     await idb("readwrite", (s) => s.put(library, "library"));
-    try { localStorage.setItem("markwell.has", library.books.length ? "1" : ""); } catch (_) { /* optional hint */ }
+    const has = holds(library);       // the landing pages greet a returning reader by this
+    try { localStorage.setItem("markwell.has", has.books || has.words ? "1" : ""); } catch (_) { /* optional hint */ }
     return true;
   } catch (_) {
     return false;

@@ -133,8 +133,8 @@ export async function readFiles(files, deps = {}) {
   // A library file on its own teaches nothing; say what else is needed.
   for (const r of results) {
     if (r.kind === "apple-library" && !appleAnnotationJobs.length) r.hint = "apple_needs_annotations";
-    if (!r.error && r.kind !== "apple-library" && r.kind !== "vocab" && !r.books.length) r.error = "empty";
-    if (r.kind === "vocab" && !r.vocab.length) r.error = "empty";
+    // Looked-up words count: a backup may hold those and no highlight at all.
+    if (!r.error && r.kind !== "apple-library" && !r.books.length && !r.vocab.length) r.error = "empty";
   }
   return results;
 }

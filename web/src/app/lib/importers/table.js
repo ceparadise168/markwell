@@ -94,6 +94,27 @@ export function parseHighlightsCsv(text) {
   return { books: Array.from(byBook.values()), stats };
 }
 
+/* Looked-up words in a backup. The file may have been edited by hand, so only
+   entries that still name a word are kept, and every field as plain text. */
+function readVocab(list) {
+  const text = (x) => (typeof x === "string" ? clean(x) : "");
+  const out = [];
+  for (const v of list) {
+    if (!v || typeof v !== "object") continue;
+    const word = text(v.word);
+    if (!word) continue;
+    const date = typeof v.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.date) ? v.date : "";
+    const ts = Number(v.ts);
+    out.push({
+      word, stem: text(v.stem) || word, lang: text(v.lang), usage: text(v.usage),
+      book: text(v.book), author: text(v.author), date,
+      ts: Number.isFinite(ts) && ts > 0 ? ts : (date ? new Date(date + "T12:00:00").getTime() : 0),
+      mastered: !!v.mastered,
+    });
+  }
+  return out;
+}
+
 /**
  * @param {string|object} input — JSON text or an already-parsed document
  * @returns {{books: Array, stats: object, vocab?: Array}}
@@ -134,7 +155,7 @@ export function parseMarkwellJson(input) {
     }
   }
   const out = { books, stats };
-  if (Array.isArray(doc.vocab)) out.vocab = doc.vocab;
+  if (Array.isArray(doc.vocab)) out.vocab = readVocab(doc.vocab);
   return out;
 }
 

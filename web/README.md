@@ -35,7 +35,7 @@ apart from the hand-kept files listed in `build.mjs` (`img/`, `favicon.svg`,
 | `src/site/content/` | The site's pages, one file per language. Written for that language's readers, not translated line by line |
 | `src/site/templates.mjs`, `md.mjs` | Page templates and the small Markdown dialect the content uses |
 | `src/assets/` | Styles and the little scripting the content pages need |
-| `test/` | Importers, library logic, cards, dictionaries, and the built site as a whole |
+| `test/` | Importers, library logic, the app's pages, cards, dictionaries, and the built site as a whole |
 | `tools/` | Development tools that need a browser (Playwright): share images, hyphenation check |
 
 ## Rules that keep the promise

@@ -14,7 +14,11 @@ export const VERSION = "1.0.0";
 
 export function settingsView() {
   const sums = totals(app.library);
-  const has = app.library.books.length > 0 && !app.sample;
+  // The sample is nobody's data. A reader's own library may be highlights,
+  // looked-up words, or both, and either is theirs to keep or to delete.
+  const hasBooks = sums.books > 0 && !app.sample;
+  const hasWords = sums.vocab > 0 && !app.sample;
+  const has = hasBooks || hasWords;
   const themeChip = (id) => html`
     <button type="button" class="chip" data-theme-set="${id}" aria-pressed="${String(app.settings.theme === id)}">${t("settings.theme_" + id)}</button>`;
   const lc = locale();
@@ -40,7 +44,8 @@ export function settingsView() {
         <section class="panel">
           <h2 class="panel-title">${t("settings.data")}</h2>
           <p>${t("settings.data_body")}</p>
-          ${has ? html`<p class="muted">${t("settings.data_count", { highlights: tn("count.highlights", sums.highlights), books: tn("count.books", sums.books) })}</p>` : ""}
+          ${hasBooks ? html`<p class="muted">${t("settings.data_count", { highlights: tn("count.highlights", sums.highlights), books: tn("count.books", sums.books) })}</p>` : ""}
+          ${hasWords ? html`<p class="muted"><a href="#/vocab">${tn("count.words", sums.vocab)}</a> · ${t("vocab.sub")}</p>` : ""}
           <p class="muted" data-role="persist-state"></p>
           <div class="btn-row">
             ${has ? html`<button class="btn" type="button" data-act="backup">${ICON.down}<span>${t("backup.download")}</span></button>` : ""}

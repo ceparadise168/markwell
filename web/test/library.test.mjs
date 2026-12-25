@@ -7,6 +7,8 @@ import {
   emptyLibrary, mergeBooks, mergeVocab, addManualQuote, totals, search,
   dailyPicks, onThisDay, stats, flatten, readable,
 } from "../src/app/lib/library.js";
+import { holds, pageFor } from "../src/app/lib/pages.js";
+import { readFiles } from "../src/app/lib/importers/index.js";
 import { exportHighlights, exportVocab, bookAsMarkdown, FORMAT_IDS } from "../src/app/lib/exporters.js";
 import { parseCsv, toCsv } from "../src/app/lib/csv.js";
 import { makeZip, crc32 } from "../src/app/lib/zip.js";
@@ -121,6 +123,62 @@ test("manual quotes and vocabulary", () => {
   // one word met in two sentences is two cards, even when a question mark is all that differs
   const weg = (usage) => ({ word: "Weg", stem: "Weg", lang: "de", usage, book: "Der Zauberberg" });
   assert.equal(mergeVocab(lib, [weg("War das der Weg?"), weg("War das der Weg!"), weg("War  das der Weg?")]), 2);
+});
+
+test("pages: looked-up words alone are a library, and every route leads somewhere", () => {
+  const routes = ["home", "library", "book", "review", "cards", "export", "import", "settings", "vocab"];
+  const nothing = emptyLibrary();
+  const words = { ...emptyLibrary(), vocab: [{ id: "v1", word: "deliberately" }] };
+  const books = sampleLibrary();
+  const both = { ...sampleLibrary(), vocab: words.vocab };
+
+  assert.deepEqual(holds(nothing), { books: false, words: false });
+  assert.deepEqual(holds(words), { books: false, words: true });
+  assert.deepEqual(holds({ books: books.books }), { books: true, words: false });     // a library saved before words existed
+
+  // nothing yet: the welcome (""), except where no highlight is needed
+  assert.deepEqual(routes.map((r) => pageFor(r, nothing)), ["", "", "", "", "cards", "", "", "settings", ""]);
+  // words and no highlight: the vocabulary stands in for every page that needs one,
+  // and the reader can still add highlights, make a card, back up and delete
+  assert.deepEqual(routes.map((r) => pageFor(r, words)),
+    ["vocab", "vocab", "vocab", "vocab", "cards", "vocab", "import", "settings", "vocab"]);
+  // highlights, with or without words: every route is its own page
+  for (const lib of [books, both]) assert.deepEqual(routes.map((r) => pageFor(r, lib)), routes);
+});
+
+test("backup: a library of words alone comes back whole", async () => {
+  const lib = emptyLibrary();
+  mergeVocab(lib, [
+    { word: "deliberately", stem: "deliberate", lang: "en", usage: "I wished to live deliberately.", book: "Walden", author: "Henry David Thoreau", date: "2024-05-02", ts: 1714640000000, mastered: false },
+    { word: "marrow", stem: "", lang: "en", usage: "suck out all the marrow of life", book: "Walden", author: "Henry David Thoreau", date: "2024-05-02", ts: 1714650000000, mastered: true },
+  ]);
+  const file = exportHighlights("json", [], { name: "markwell-backup", vocab: lib.vocab });
+  const [r] = await readFiles([{ name: file.filename, bytes: new TextEncoder().encode(file.text) }]);
+  assert.equal(r.error, "");                       // words and no book is not an empty file
+  assert.equal(r.kind, "json");
+  assert.equal(r.books.length, 0);
+
+  const restored = emptyLibrary();
+  assert.equal(mergeVocab(restored, r.vocab), 2);
+  assert.deepEqual(restored.vocab.map((v) => [v.id, v.word, v.usage, v.mastered]), lib.vocab.map((v) => [v.id, v.word, v.usage, v.mastered]));
+  assert.equal(mergeVocab(lib, r.vocab), 0);       // restored over the library it came from: nothing is doubled
+
+  // a file with neither is still an empty file
+  const [none] = await readFiles([{ name: "empty.json", bytes: new TextEncoder().encode('{"schema":"markwell/1","books":[],"vocab":[]}') }]);
+  assert.equal(none.error, "empty");
+});
+
+test("backup: words from a file someone edited by hand are read as plain text, and nothing else", () => {
+  const r = parseMarkwellJson({ books: [], vocab: [
+    null, 7, "x", [], { word: "" }, { word: { a: 1 } },
+    { id: "v-not-ours", word: " kept ", usage: 5, ts: "nope", date: "2024-05-02", mastered: 1, extra: "<b>" },
+  ] });
+  assert.deepEqual(r.vocab, [{
+    word: "kept", stem: "kept", lang: "", usage: "", book: "", author: "",
+    date: "2024-05-02", ts: new Date("2024-05-02T12:00:00").getTime(), mastered: true,
+  }]);
+  const lib = emptyLibrary();
+  assert.equal(mergeVocab(lib, r.vocab), 1);       // and merging them cannot throw half-way through an import
 });
 
 test("search folds case, accents and width; every word must match", () => {

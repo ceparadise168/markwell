@@ -6,6 +6,7 @@ import { html, raw, $, $$, ICON, LOGO, toast, openDialog, readFileBytes } from "
 import { LOCALES, detectLocale, loadLocale, locale, t, tn, num } from "./i18n.js";
 import { loadLibrary, takeInbox, persist, loadSettings } from "./store.js";
 import { emptyLibrary, mergeBooks, mergeVocab } from "./lib/library.js";
+import { holds, pageFor } from "./lib/pages.js";
 import { readFiles } from "./lib/importers/index.js";
 import { app, onRender, rerender, navigate, commit, saveSettingsNow, applyTheme } from "./state.js";
 import { sourceName } from "./components.js";
@@ -23,8 +24,6 @@ const ROUTES = {
   home: homeView, library: libraryView, book: bookView, review: reviewView,
   cards: cardsView, export: exportView, import: importView, settings: settingsView, vocab: vocabView,
 };
-// Views that make sense before any highlight has been added.
-const OPEN_WHEN_EMPTY = new Set(["cards", "settings", "import"]);
 
 function parseRoute() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
@@ -32,7 +31,8 @@ function parseRoute() {
   return { name, param: parts[1] || "" };
 }
 
-function hasLibrary() { return app.library.books.length > 0; }
+/* Highlights, words looked up on a Kindle, or both: see lib/pages.js. */
+function hasLibrary() { const has = holds(app.library); return has.books || has.words; }
 
 /* ---------- the SQLite engine, fetched only when a database is dropped ---------- */
 
@@ -92,7 +92,7 @@ export async function importFiles(input) {
   }
 
   const report = {
-    files: [], newHighlights: 0, known: 0, newBooks: 0, vocab: 0, books: 0,
+    files: [], newHighlights: 0, known: 0, newBooks: 0, vocab: 0, vocabKnown: 0, books: 0,
     notes: 0, merged: 0, limited: 0, bookmarks: 0,
   };
   const good = results.filter((r) => !r.error && (r.books.length || r.vocab.length));
@@ -114,6 +114,7 @@ export async function importFiles(input) {
       if (r.vocab.length) {
         const added = mergeVocab(app.library, r.vocab);
         report.vocab += added;
+        report.vocabKnown += r.vocab.length - added;
         entry.vocab = r.vocab.length;
       }
       if (r.stats) {
@@ -135,15 +136,21 @@ export async function importFiles(input) {
 }
 
 function showImportReport(report) {
-  const anything = report.newHighlights + report.known + report.vocab > 0;
+  const anything = report.newHighlights + report.known + report.vocab + report.vocabKnown > 0;
+  // When the news is about looked-up words, the report leads there, not to the books.
+  const aboutWords = !report.newHighlights && (report.vocab > 0 || (!report.known && report.vocabKnown > 0));
   const failed = report.files.filter((f) => f.error);
   const headline = report.newHighlights
     ? t("report.added", { highlights: tn("count.highlights", report.newHighlights), books: tn("count.books", report.books) })
-    : report.known ? t("report.nothing_new", { highlights: tn("count.highlights", report.known) })
     : report.vocab ? t("report.vocab_only", { words: tn("count.words", report.vocab) })
+    : report.known ? t("report.nothing_new", { highlights: tn("count.highlights", report.known) })
+    // ("{highlights}" is a counted phrase in every language, so the words fit the same sentence)
+    : report.vocabKnown ? t("report.nothing_new", { highlights: tn("count.words", report.vocabKnown) })
     : t("report.nothing_found");
 
-  const facts = [
+  // Every fact below is about highlights. Under a headline about words it
+  // would be read as a fact about the words, so there it is left out.
+  const facts = aboutWords ? [] : [
     report.newHighlights && report.known ? t("report.known", { n: num(report.known) }) : "",
     report.newBooks && report.newBooks !== report.books ? t("report.new_books", { n: num(report.newBooks) }) : "",
     report.notes && report.newHighlights ? t("report.notes", { n: num(report.notes) }) : "",
@@ -170,7 +177,9 @@ function showImportReport(report) {
         ${report.files.length > 1 || failed.length ? html`<ul class="report-files">${report.files.map(fileLine)}</ul>` : ""}
         ${!anything && !failed.length ? html`<p class="dialog-body">${t("report.nothing_help")}</p>` : ""}
         <div class="btn-row dialog-actions">
-          ${anything ? html`
+          ${aboutWords ? html`
+            <button class="btn btn-primary" type="button" data-go="/vocab" autofocus>${t("nav.vocab")}</button>`
+          : anything ? html`
             <button class="btn" type="button" data-go="/library">${t("report.open_library")}</button>
             <button class="btn btn-primary" type="button" data-go="/" autofocus>${t("report.see_today")}</button>`
           : html`
@@ -238,13 +247,17 @@ function languageSelect(id) {
     </label>`;
 }
 
-function shell(route, view) {
-  const empty = !hasLibrary();
-  const current = route.name === "book" ? "library" : route.name;
+/* `current` is the section on screen. The navigation offers only what has
+   something in it: the book sections once there is a highlight, the
+   vocabulary once there is a looked-up word. */
+function shell(current, view) {
+  const { books, words } = holds(app.library);
+  const empty = !books && !words;
+  const here = (id) => raw(current === id ? ' aria-current="page"' : "");
   const link = ([id, path, icon, key]) => html`
-    <a href="#${path}" class="nav-link"${raw(current === id ? ' aria-current="page"' : "")}>${ICON[icon]}<span>${t(key)}</span></a>`;
-  const vocab = (app.library.vocab || []).length
-    ? html`<a href="#/vocab" class="nav-link"${raw(current === "vocab" ? ' aria-current="page"' : "")}>${ICON.vocab}<span>${t("nav.vocab")}</span></a>` : "";
+    <a href="#${path}" class="nav-link"${here(id)}>${ICON[icon]}<span>${t(key)}</span></a>`;
+  const vocab = words
+    ? html`<a href="#/vocab" class="nav-link"${here("vocab")}>${ICON.vocab}<span>${t("nav.vocab")}</span></a>` : "";
 
   return html`
     <a class="skip-link" href="#main">${t("common.skip")}</a>
@@ -252,11 +265,13 @@ function shell(route, view) {
       <header class="side">
         <a class="brand" href="#/" aria-label="Markwell">${LOGO}<span class="brand-name">Markwell</span></a>
         ${empty ? "" : html`
-          <nav class="nav" aria-label="${t("nav.label")}">${NAV.map(link)}${vocab}</nav>
+          <nav class="nav" aria-label="${t("nav.label")}">${books ? NAV.map(link) : ""}${vocab}</nav>
           <a class="btn btn-primary side-add" href="#/import" aria-label="${t("nav.add")}">${ICON.plus}<span>${t("nav.add")}</span></a>`}
         <div class="side-foot">
           ${empty ? languageSelect("lang-top") : ""}
-          <a class="side-link" href="#/settings" aria-label="${t("nav.settings")}"${raw(current === "settings" ? ' aria-current="page"' : "")}>${ICON.settings}<span>${t("nav.settings")}</span></a>
+          ${words ? html`
+            <a class="side-link side-words" href="#/vocab" aria-label="${t("nav.vocab")}"${here("vocab")}>${ICON.vocab}<span>${t("nav.vocab")}</span></a>` : ""}
+          <a class="side-link" href="#/settings" aria-label="${t("nav.settings")}"${here("settings")}>${ICON.settings}<span>${t("nav.settings")}</span></a>
           <p class="side-private">${ICON.shield}<span>${t("privacy.badge")}</span></p>
           <a class="side-credit" href="${wisemeldUrl("app_sidebar", locale())}" target="_blank" rel="noopener">${t("credit.by_wisemeld")}</a>
         </div>
@@ -273,7 +288,7 @@ function shell(route, view) {
         ${view.body}
       </main>
     </div>
-    ${empty ? "" : html`<nav class="tabs" aria-label="${t("nav.label")}">${NAV.map(link)}</nav>`}
+    ${books ? html`<nav class="tabs" aria-label="${t("nav.label")}">${NAV.map(link)}</nav>` : ""}
     <div id="drop-veil" class="drop-veil" hidden><p>${ICON.import}<span>${t("import.drop_anywhere")}</span></p></div>
     <div id="busy" class="busy" hidden role="status"><p><span class="spinner" aria-hidden="true"></span><span id="busy-text"></span></p></div>`;
 }
@@ -284,13 +299,11 @@ function render() {
   const route = parseRoute();
   const changed = location.hash !== lastRouteKey;
   if (changed) app.view.homePick = null;      // "another line" lasts for one visit
-  let make = ROUTES[route.name];
-  if (!hasLibrary() && !OPEN_WHEN_EMPTY.has(route.name)) make = welcomeView;
-  if (route.name === "import" && !hasLibrary()) make = welcomeView;
-  const view = make(route.param) || welcomeView();
+  const name = pageFor(route.name, app.library);     // "" is the first-run welcome
+  const view = (name && ROUTES[name](route.param)) || welcomeView();
   const root = $("#app");
   const scroll = window.scrollY;
-  root.innerHTML = shell(route, view).toString();
+  root.innerHTML = shell(name === "book" ? "library" : name, view).toString();
   document.title = view.title ? `${view.title} · Markwell` : "Markwell";
   if (view.mount) view.mount($("#main"));
 

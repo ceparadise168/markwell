@@ -49,7 +49,8 @@ export const ICON = {
   card: icon('<rect x="3.5" y="5" width="17" height="14" rx="2.2"/><path d="M7.5 10h9M7.5 14h5.5"/>'),
   export: icon('<path d="M12 15V4m0 0 4 4m-4-4-4 4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>'),
   import: icon('<path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>'),
-  vocab: icon('<path d="M4 6h16M4 12h10M4 18h13"/>'),
+  // a dictionary: on a phone this stands alone in the top bar, so it must not pass for a menu
+  vocab: icon('<path d="M4.5 19.5v-14a2 2 0 0 1 2-2h13v14h-13a2 2 0 1 0 0 4h13"/><path d="m9 13.5 3-7 3 7M10.2 11h3.6"/>'),
   settings: icon('<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>'),
   search: icon('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>'),
   copy: icon('<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/>'),
