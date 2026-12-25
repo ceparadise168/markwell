@@ -28,6 +28,26 @@ export function matchKey(s) {
     .replace(/[^\p{L}\p{N}]+/gu, "");
 }
 
+/** The key of a passage: what two copies of the same text share, whichever
+    device or export each came from. Only what differs between such copies is
+    folded — the composition and width of a character (NFKC), invisible
+    hyphenation hints, curly against straight quotes, the kind of dash, the
+    amount of white space.
+
+    Everything a reader can see stays, letter case included. Unlike a title, a
+    passage is not matched loosely: within one book "a < b" and "a > b", or
+    "Weg" and "weg", are two things somebody marked, and both must survive. */
+export function textKey(s) {
+  return String(s || "")
+    .normalize("NFKC")
+    .replace(/[\u00AD\u200B\u2060\uFEFF]/g, "")
+    .replace(/[\u2018\u2019\u201A\u201B\u02BC]/g, "'")
+    .replace(/[\u201C\u201D\u201E\u201F]/g, '"')
+    .replace(/[\u2010-\u2015\u2212]/g, "-")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 /** cyrb53 — a small, fast, well-distributed 53-bit string hash. Not
     cryptographic; it only has to give re-imports the same id every time. */
 export function hash(str) {

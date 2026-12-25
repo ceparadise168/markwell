@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 
 import {
   emptyLibrary, mergeBooks, mergeVocab, addManualQuote, totals, search,
-  dailyPicks, onThisDay, stats, flatten,
+  dailyPicks, onThisDay, stats, flatten, readable,
 } from "../src/app/lib/library.js";
 import { exportHighlights, exportVocab, bookAsMarkdown, FORMAT_IDS } from "../src/app/lib/exporters.js";
 import { parseCsv, toCsv } from "../src/app/lib/csv.js";
@@ -61,6 +61,55 @@ test("merge: a second source fills gaps without overwriting", () => {
   assert.deepEqual(lib.books.find((b) => b.title === "Walden").sources, ["kindle", "kobo"]);
 });
 
+test("merge: passages that differ only in a sign, a capital or a space are all kept", () => {
+  // Inside one book these are different things somebody marked. A key of
+  // letters and digits alone would take each pair for one passage and drop
+  // the second without a word.
+  const texts = ["a < b", "a > b", "x = y", "x == y", "***", "—", "Weg", "weg", "every day", "everyday", "Why?", "Why!"];
+  const book = () => [{ title: "Structure and Interpretation", author: "Abelson", highlights: texts.map((t, i) => hl(t, { loc: i + 1 })) }];
+  const lib = emptyLibrary();
+  assert.equal(mergeBooks(lib, book(), "kindle").newHighlights, texts.length);
+  assert.deepEqual(lib.books[0].highlights.map((h) => h.text), texts);
+  assert.equal(new Set(lib.books[0].highlights.map((h) => h.id)).size, texts.length);
+  assert.equal(mergeBooks(lib, book(), "kindle").newHighlights, 0);       // the same file again adds nothing
+});
+
+test("merge: one passage in another typographic dress is still one passage", () => {
+  const lib = emptyLibrary();
+  mergeBooks(lib, [{ title: "Walden", author: "Henry David Thoreau", highlights: [
+    hl("\u201CSimplify, simplify\u201D \u2014 don\u2019t wait.", { fav: true }),
+    hl("Caf\u00E9 society, na\u00EFve and fine"),
+    hl("\uFF21\uFF22\uFF23\u3000\uFF11\uFF12\uFF13"),
+  ] }], "kindle");
+  const again = mergeBooks(lib, [{ title: "Walden", author: "Henry David Thoreau", highlights: [
+    hl("\"Simplify,  simplify\" - don't\u00A0wait.", { note: "from the other shop" }),   // straight quotes, a hyphen, other spaces
+    hl("Cafe\u0301 so\u00ADciety, nai\u0308ve and\u200B fine"),                         // decomposed accents, a soft hyphen, a zero-width space
+    hl("ABC 123"),                                                                       // half-width
+  ] }], "kobo");
+  assert.equal(again.newHighlights, 0);
+  const [first, ...rest] = lib.books[0].highlights;
+  assert.equal(rest.length, 2);
+  assert.equal(first.text, "\u201CSimplify, simplify\u201D \u2014 don\u2019t wait.");      // the text that was there stays as it was
+  assert.equal(first.fav, true);
+  assert.equal(first.note, "from the other shop");                                      // and the gap is filled
+});
+
+test("merge: a note with no passage, and passages the clipping limit held back, each keep their place", () => {
+  const book = () => [{ title: "Deep Work", author: "Cal Newport", highlights: [
+    hl("", { limited: true, loc: 100, locEnd: 102 }),
+    hl("", { limited: true, loc: 300, locEnd: 301 }),
+    hl("", { limited: true, page: "12" }),                 // an old Kindle: pages, no locations
+    hl("", { limited: true, page: "40" }),
+    hl("", { note: "first thought", loc: 102 }),
+    hl("note: first thought", { loc: 400 }),               // a passage that happens to read like a note
+  ] }];
+  const lib = emptyLibrary();
+  assert.equal(mergeBooks(lib, book(), "kindle").newHighlights, 6);
+  assert.equal(totals(lib).limited, 4);
+  assert.deepEqual(readable(lib.books[0]).map((h) => h.text || h.note), ["first thought", "note: first thought"]);
+  assert.equal(mergeBooks(lib, book(), "kindle").newHighlights, 0);
+});
+
 test("manual quotes and vocabulary", () => {
   const lib = emptyLibrary();
   addManualQuote(lib, { title: "Letters", author: "Franz Kafka", text: " A book must be the axe for the frozen sea within us. ", page: "27" });
@@ -69,6 +118,9 @@ test("manual quotes and vocabulary", () => {
   const v = { word: "deliberately", stem: "deliberate", lang: "en", usage: "to live deliberately", book: "Walden", ts: 5 };
   assert.equal(mergeVocab(lib, [v, { ...v }]), 1);
   assert.equal(mergeVocab(lib, [v]), 0);
+  // one word met in two sentences is two cards, even when a question mark is all that differs
+  const weg = (usage) => ({ word: "Weg", stem: "Weg", lang: "de", usage, book: "Der Zauberberg" });
+  assert.equal(mergeVocab(lib, [weg("War das der Weg?"), weg("War das der Weg!"), weg("War  das der Weg?")]), 2);
 });
 
 test("search folds case, accents and width; every word must match", () => {

@@ -12,7 +12,7 @@
    again — next month, with forty new highlights at the end — adds exactly the
    forty new ones and keeps every favourite the reader has marked since. */
 
-import { hash, matchKey, clean, today } from "./util.js";
+import { hash, matchKey, textKey, clean, today } from "./util.js";
 
 export const LIBRARY_VERSION = 1;
 
@@ -20,17 +20,36 @@ export function emptyLibrary() {
   return { version: LIBRARY_VERSION, books: [], vocab: [] };
 }
 
+/* A book is matched loosely (letters and digits only), because shops and
+   devices spell one title in many ways. What a reader marked inside it is
+   matched closely: every sign of the passage counts, so two passages are
+   only ever taken for one when a reader would call them the same text. */
+
 export function bookId(title, author) {
   return "b" + hash(matchKey(title) + "|" + matchKey(author));
 }
 
-export function highlightId(bId, h) {
+/** What tells one entry of a book from the others. */
+function highlightKey(h) {
+  const text = textKey(h.text);
+  if (text) return "t" + text;
   // A note with no passage is identified by the note itself.
-  return "h" + hash(bId + "|" + matchKey(h.text || ("note:" + h.note)));
+  const note = textKey(h.note);
+  if (note) return "n" + note;
+  // Nothing to read at all: a passage a publisher's clipping limit held back.
+  // Where it sits in the book is the only thing that tells it from the next.
+  if (h.loc != null) return "@" + h.loc + "-" + (h.locEnd ?? h.loc);
+  return h.page ? "@p" + h.page : "@t" + (h.ts || 0);
+}
+
+export function highlightId(bId, h) {
+  return "h" + hash(bId + "|" + highlightKey(h));
 }
 
 export function vocabId(v) {
-  return "v" + hash(matchKey(v.stem || v.word) + "|" + matchKey(v.usage) + "|" + matchKey(v.book));
+  // The same word looked up in two sentences is two cards, even when the
+  // sentences differ by nothing but a question mark.
+  return "v" + hash(matchKey(v.stem || v.word) + "|" + textKey(v.usage) + "|" + matchKey(v.book));
 }
 
 function orderHighlights(list) {
