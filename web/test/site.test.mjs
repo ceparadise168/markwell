@@ -84,6 +84,12 @@ test("the app loads nothing from anywhere else, with ads on or off", () => {
   }
 });
 
+test("the app's first view counts as painted the moment it is drawn", () => {
+  // A root that waits at opacity 0 and fades in is passed over by the
+  // browser's paint timing: first contentful paint came late, or never.
+  assert.doesNotMatch(read("off", "app/app.css"), /#app\s*\{[^}]*opacity\s*:\s*0/, "the app's root starts out transparent");
+});
+
 test("with a publisher id, ads appear on the guide pages and nowhere else", () => {
   for (const p of pages) {
     const html = read("on", p.rel);
@@ -157,7 +163,7 @@ test("home, about and privacy never carry ads", () => {
   assert.equal(carriesAds(siteConfig, "app"), false);
 });
 
-test("a page that carries ads never opens a reader's file", () => {
+test("a page that carries ads never opens a reader's highlights file", () => {
   for (const p of pages) {
     const html = read("on", p.rel);
     if (carriesAds(on, p.id)) {

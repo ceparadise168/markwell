@@ -409,7 +409,6 @@ async function start() {
   onRender(render);
   wireGlobal();
   render();
-  document.documentElement.classList.add("ready");
 
   // Files dropped on a landing page were parked for us; pick them up.
   const inbox = await takeInbox();
