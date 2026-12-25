@@ -30,12 +30,13 @@ apart from the hand-kept files listed in `build.mjs` (`img/`, `favicon.svg`,
 | `src/app/` | The app: import, library, search, daily review, quote cards, export. Runs entirely in the browser |
 | `src/app/lib/importers/` | One reader per source: Kindle (`My Clippings.txt`, e-mailed notebook, app notebook), Kobo (`KoboReader.sqlite`), tolino (`notes.txt`), CSV |
 | `src/app/lib/cards.js` | The quote-card typesetter (line breaking per script, vertical CJK, quote marks per language) |
+| `src/app/lib/tabs.js` | One stored library for every open tab of the app: a tab makes its changes on what is stored, and never writes its own copy over it |
 | `src/app/locales/` | The app's dictionary, one file per language |
 | `src/app/site-map.js` | Which languages exist and where each page lives in each of them |
 | `src/site/content/` | The site's pages, one file per language. Written for that language's readers, not translated line by line |
 | `src/site/templates.mjs`, `md.mjs` | Page templates and the small Markdown dialect the content uses |
 | `src/assets/` | Styles and the little scripting the content pages need |
-| `test/` | Importers, library logic, the app's pages, cards, dictionaries, and the built site as a whole |
+| `test/` | Importers, library logic, two tabs sharing a library, the app's pages, cards, dictionaries, and the built site as a whole |
 | `tools/` | Development tools that need a browser (Playwright): share images, hyphenation check |
 
 ## Rules that keep the promise

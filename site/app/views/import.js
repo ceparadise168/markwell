@@ -4,8 +4,8 @@
 
 import { html, raw, $, ICON, toast } from "../ui.js";
 import { t, locale } from "../i18n.js";
-import { app, commit, navigate, rerender } from "../state.js";
-import { emptyLibrary, addManualQuote } from "../lib/library.js";
+import { app, update, hideSample, navigate, rerender } from "../state.js";
+import { addManualQuote } from "../lib/library.js";
 import { privacyNote } from "../components.js";
 import { pagePath, hasPage } from "../site-map.js";
 
@@ -78,9 +78,8 @@ function wireManual(root, { goHome }) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form));
     if (!String(data.text || "").trim()) { form.elements.text.focus(); return; }
-    if (app.sample) { app.library = emptyLibrary(); app.sample = false; }
-    addManualQuote(app.library, data);
-    await commit();
+    if (app.sample) hideSample();              // a quote of the reader's own replaces the sample
+    await update((library) => { addManualQuote(library, data); });
     toast(t("manual.added"));
     if (goHome) navigate("/"); else { form.reset(); form.elements.text.focus(); rerender(); }
   });

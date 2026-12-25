@@ -8,7 +8,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { app } from "../src/app/state.js";
+import { app, showSample, hideSample, toggleFav, removeHighlight } from "../src/app/state.js";
 import { loadLocale } from "../src/app/i18n.js";
 import { settingsView, vocabView } from "../src/app/views/settings.js";
 import { emptyLibrary, mergeBooks, mergeVocab } from "../src/app/lib/library.js";
@@ -76,4 +76,26 @@ test("vocabulary: each word with the sentence it was met in, ready for flashcard
 
   library();
   assert.match(vocabView().body.toString(), /No vocabulary yet/);
+});
+
+test("the sample: what is done to it is done to nobody's library", () => {
+  hideSample();                                  // the reader's own library is on show, with nothing in it
+  const own = app.library;
+
+  const sample = emptyLibrary();
+  mergeBooks(sample, [BOOK], "");
+  showSample(sample);
+  const book = sample.books[0], line = book.highlights[0];
+  assert.equal(toggleFav(book.id, line.id), true);
+  assert.equal(line.fav, true);
+  removeHighlight(book.id, line.id);
+  assert.equal(app.library, sample);
+  assert.equal(sample.books.length, 0);
+
+  // Closing it puts the reader's own back on show, untouched: the sample is
+  // a library of its own beside the reader's, and nothing done to it is saved.
+  hideSample();
+  assert.equal(app.sample, false);
+  assert.equal(app.library, own);
+  assert.equal(own.books.length, 0);
 });

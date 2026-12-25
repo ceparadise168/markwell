@@ -2,13 +2,16 @@
    that every file (dropped, picked, or handed over from a landing page)
    goes through. */
 
-import { html, raw, $, $$, ICON, LOGO, toast, openDialog, readFileBytes } from "./ui.js";
+import { html, raw, $, $$, ICON, LOGO, toast, openDialog, onDialogsClosed, readFileBytes } from "./ui.js";
 import { LOCALES, detectLocale, loadLocale, locale, t, tn, num } from "./i18n.js";
-import { loadLibrary, takeInbox, persist, loadSettings } from "./store.js";
+import { takeInbox, persist, loadSettings, onStoredElsewhere } from "./store.js";
 import { emptyLibrary, mergeBooks, mergeVocab } from "./lib/library.js";
 import { holds, pageFor } from "./lib/pages.js";
 import { readFiles } from "./lib/importers/index.js";
-import { app, onRender, rerender, navigate, commit, saveSettingsNow, applyTheme } from "./state.js";
+import {
+  app, onRender, onChangedElsewhere, rerender, navigate, update, refresh, showSample, hideSample,
+  saveSettingsNow, applyTheme,
+} from "./state.js";
 import { sourceName } from "./components.js";
 import { sampleBooks } from "./sample.js";
 import { pagePath, wisemeldUrl } from "./site-map.js";
@@ -91,46 +94,50 @@ export async function importFiles(input) {
     return;
   }
 
+  const good = results.filter((r) => !r.error && (r.books.length || r.vocab.length));
+  // Merging can run more than once (see lib/tabs.js). The numbers below are
+  // from the last time, which is the one made on the library that was stored.
+  let merged = [];
+  if (good.length) {
+    if (app.sample) hideSample();             // real highlights replace the sample
+    await update((library) => {
+      merged = results.map((r) => r.error ? null : {
+        books: r.books.length ? mergeBooks(library, r.books, r.source) : null,
+        words: r.vocab.length ? mergeVocab(library, r.vocab) : 0,
+      });
+    });
+    persist();
+  }
+
   const report = {
     files: [], newHighlights: 0, known: 0, newNotes: 0, newBooks: 0, vocab: 0, vocabKnown: 0, books: 0,
     notes: 0, merged: 0, limited: 0, bookmarks: 0,
   };
-  const good = results.filter((r) => !r.error && (r.books.length || r.vocab.length));
-  if (good.length && app.sample) {            // real highlights replace the sample
-    app.library = emptyLibrary();
-    app.sample = false;
-  }
-  for (const r of results) {
+  results.forEach((r, i) => {
     const entry = { name: r.name, kind: r.kind, source: r.source, error: r.error, hint: r.hint, highlights: 0, vocab: 0 };
-    if (!r.error) {
-      if (r.books.length) {
-        const m = mergeBooks(app.library, r.books, r.source);
-        report.newHighlights += m.newHighlights;
-        report.known += m.total - m.newHighlights;
-        report.notes += m.newWithNote;
-        report.newNotes += m.newNotes;
-        report.newBooks += m.newBooks;
-        report.books += r.books.length;
-        entry.highlights = m.total;
-      }
-      if (r.vocab.length) {
-        const added = mergeVocab(app.library, r.vocab);
-        report.vocab += added;
-        report.vocabKnown += r.vocab.length - added;
-        entry.vocab = r.vocab.length;
-      }
-      if (r.stats) {
-        report.merged += r.stats.merged || 0;
-        report.limited += r.stats.limited || 0;
-        report.bookmarks += r.stats.bookmarks || 0;
-      }
+    const did = merged[i];
+    if (did && did.books) {
+      const m = did.books;
+      report.newHighlights += m.newHighlights;
+      report.known += m.total - m.newHighlights;
+      report.notes += m.newWithNote;
+      report.newNotes += m.newNotes;
+      report.newBooks += m.newBooks;
+      report.books += r.books.length;
+      entry.highlights = m.total;
+    }
+    if (did && r.vocab.length) {
+      report.vocab += did.words;
+      report.vocabKnown += r.vocab.length - did.words;
+      entry.vocab = r.vocab.length;
+    }
+    if (!r.error && r.stats) {
+      report.merged += r.stats.merged || 0;
+      report.limited += r.stats.limited || 0;
+      report.bookmarks += r.stats.bookmarks || 0;
     }
     report.files.push(entry);
-  }
-  if (good.length) {
-    await commit();
-    persist();
-  }
+  });
   busy(false);
   if (good.length) rerender();       // the highlights are already on the page behind the report
   showImportReport(report);
@@ -204,18 +211,22 @@ function showImportReport(report) {
 
 /* ---------- the sample library ---------- */
 
-export function openSample() {
-  app.library = emptyLibrary();
-  mergeBooks(app.library, sampleBooks(locale()), "");
+function sampleLibrary(code) {
+  const library = emptyLibrary();
+  mergeBooks(library, sampleBooks(code), "");
   // a few favourites, so the sample shows what a tended library looks like
-  app.library.books.slice(0, 3).forEach((b) => { if (b.highlights[0]) b.highlights[0].fav = true; });
-  app.sample = true;
+  library.books.slice(0, 3).forEach((b) => { if (b.highlights[0]) b.highlights[0].fav = true; });
+  return library;
+}
+
+export function openSample() {
+  showSample(sampleLibrary(locale()));
   navigate("/");
 }
 
 export async function closeSample() {
-  app.sample = false;
-  app.library = await loadLibrary();
+  await refresh();        // the reader's own library, as it is stored now
+  hideSample();
   navigate("/");
 }
 
@@ -226,11 +237,7 @@ export async function setLanguage(code) {
   // an explicit choice outranks the ?lang= the page was opened with
   const url = new URL(location.href);
   if (url.searchParams.has("lang")) { url.searchParams.delete("lang"); history.replaceState(null, "", url); }
-  if (app.sample) {
-    app.library = emptyLibrary();
-    mergeBooks(app.library, sampleBooks(code), "");
-    app.library.books.slice(0, 3).forEach((b) => { if (b.highlights[0]) b.highlights[0].fav = true; });
-  }
+  if (app.sample) showSample(sampleLibrary(code));
   rerender();
   const again = $('[data-role="lang"]');
   if (again) again.focus();
@@ -302,6 +309,8 @@ function shell(current, view) {
 }
 
 let lastRouteKey = "";
+let onPage = null;        // the view on the page
+let stale = false;        // the library has changed since the page was drawn (see showChanges)
 
 function render() {
   const route = parseRoute();
@@ -309,6 +318,8 @@ function render() {
   if (changed) app.view.homePick = null;      // "another line" lasts for one visit
   const name = pageFor(route.name, app.library);     // "" is the first-run welcome
   const view = (name && ROUTES[name](route.param)) || welcomeView();
+  onPage = view;
+  stale = false;
   const root = $("#app");
   const scroll = window.scrollY;
   root.innerHTML = shell(name === "book" ? "library" : name, view).toString();
@@ -323,6 +334,23 @@ function render() {
   } else {
     window.scrollTo(0, scroll);
   }
+}
+
+/* The library has changed without the reader doing anything here: another
+   tab stored something, and this one has taken it in. Draw the page again,
+   unless that would take something from the reader: an import under way, a
+   dialog open (what it asks about is on the page behind it), a card being
+   made, words typed into a field. The library is the current one either
+   way. The page is drawn from it by the next thing the reader does here, by
+   the import when it ends, or once the dialog has closed. */
+function showChanges() {
+  stale = true;
+  const veil = $("#busy");
+  if (veil && !veil.hidden) return;
+  if (document.body.classList.contains("modal-open")) return;
+  if (onPage && onPage.steady) return;
+  if ($$("#main input, #main textarea").some((el) => el.value !== el.defaultValue)) return;
+  render();
 }
 
 /* ---------- wiring that outlives any one view ---------- */
@@ -361,13 +389,24 @@ function wireGlobal() {
   });
 
   window.addEventListener("hashchange", render);
+
+  // The app may be open in other tabs, and they share one library. Take in
+  // what another has stored when it says so, and whenever this tab comes
+  // back into view: it may have been asleep, or the browser may be one that
+  // carries no word between tabs.
+  onChangedElsewhere(showChanges);
+  // (after whatever the dialog was asked has been done: a confirmed delete draws its own part of the page)
+  onDialogsClosed(() => setTimeout(() => { if (stale) showChanges(); }, 0));
+  onStoredElsewhere(refresh);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refresh(); });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) refresh(); });
 }
 
 async function start() {
   app.settings = loadSettings();
   applyTheme();
   await loadLocale(detectLocale(app.settings.locale));
-  app.library = await loadLibrary();
+  await refresh();
   onRender(render);
   wireGlobal();
   render();

@@ -22,6 +22,7 @@ export function cardsView() {
 
   return {
     title: t("nav.cards"),
+    steady: true,       // a card is being made here: the page is not drawn again behind the reader's back
     body: html`
       <section class="page">
         <header class="page-head">

@@ -3,9 +3,9 @@
 
 import { html, raw, $, $$, ICON, toast, saveFile, confirmDialog } from "../ui.js";
 import { LOCALES, locale, t, tn, num } from "../i18n.js";
-import { app, navigate, rerender, saveSettingsNow, applyTheme } from "../state.js";
-import { clearEverything, persist } from "../store.js";
-import { emptyLibrary, totals } from "../lib/library.js";
+import { app, navigate, rerender, saveSettingsNow, applyTheme, forgetLibrary } from "../state.js";
+import { persist } from "../store.js";
+import { totals } from "../lib/library.js";
 import { exportVocab } from "../lib/exporters.js";
 import { pagePath, wisemeldUrl, REPO } from "../site-map.js";
 import { downloadBackup } from "./home.js";
@@ -93,9 +93,7 @@ export function settingsView() {
           confirm: t("settings.wipe_confirm"), cancel: t("common.cancel"), danger: true,
         });
         if (!ok) return;
-        await clearEverything();
-        app.library = emptyLibrary();
-        app.view = {};
+        await forgetLibrary();
         toast(t("settings.wiped"));
         navigate("/");
       };

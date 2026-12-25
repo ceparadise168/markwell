@@ -139,6 +139,9 @@ export function canCopyImages() {
 /* ---------- dialogs ---------- */
 
 let dialogDepth = 0;
+let dialogsClosed = () => {};
+/** `fn` is called each time the last open dialog has closed. */
+export function onDialogsClosed(fn) { dialogsClosed = fn; }
 
 /**
  * Open a modal dialog. `content` is an html`` result; `onMount(root, close)`
@@ -164,6 +167,7 @@ export function openDialog({ label, content, onMount, onClose, wide = false }) {
     if (!dialogDepth) document.body.classList.remove("modal-open");
     if (onClose) onClose();
     if (opener && opener.isConnected && opener.focus) opener.focus();
+    if (!dialogDepth) dialogsClosed();
   }
   function onKey(e) {
     if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); return; }

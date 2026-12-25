@@ -168,6 +168,30 @@ export function addManualQuote(library, { title, author, text, note, page }) {
   return report;
 }
 
+/* ---------- the reader's own changes ----------
+
+   Each finds what it changes by id, and leaves a library alone that does not
+   have it: a change may be made a second time, on what another tab of the
+   app has stored in the meantime (see tabs.js). */
+
+export function markFav(library, bookId, hid, fav) {
+  const book = library.books.find((b) => b.id === bookId);
+  const h = book && book.highlights.find((x) => x.id === hid);
+  if (h) h.fav = !!fav;
+}
+
+/** Remove one highlight, and its book with it if that was the last. */
+export function dropHighlight(library, bookId, hid) {
+  const book = library.books.find((b) => b.id === bookId);
+  if (!book) return;
+  book.highlights = book.highlights.filter((h) => h.id !== hid);
+  if (!book.highlights.length) library.books = library.books.filter((b) => b !== book);
+}
+
+export function dropBook(library, bookId) {
+  library.books = library.books.filter((b) => b.id !== bookId);
+}
+
 /* ---------- reading the library ---------- */
 
 /** Highlights that carry something to read (not the clipping-limit stubs). */
