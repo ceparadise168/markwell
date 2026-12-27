@@ -90,6 +90,7 @@ export default {
   "report.open_library": "서재 열기",
   "report.see_today": "오늘의 문장 보기",
   "report.find_file": "파일 찾는 방법",
+  "report.tell_us": "읽혀야 하는 파일인가요? 만든 사람에게 알리기",
 
   "error.unknown_database": "Markwell이 읽을 수 없는 데이터베이스입니다. Kobo의 파일은 .kobo 폴더 안의 KoboReader.sqlite입니다.",
   "error.unknown_format": "이 파일에서 하이라이트를 찾지 못했습니다.",
@@ -305,6 +306,7 @@ export default {
   "settings.about": "정보",
   "settings.about_body": "Markwell은 밑줄을 그으며 책을 읽는 사람을 위한 무료 도구입니다. 하이라이트를 모으고, 다시 만나고, 가장 좋은 문장을 나누고, 어디로든 가져갈 수 있습니다.",
   "settings.link_site": "안내와 도움말",
+  "settings.link_feedback": "의견과 기능 제안",
   "settings.link_privacy": "개인정보 보호 안내",
   "settings.link_desktop": "Kobo 백업용 데스크톱 앱",
   "settings.link_source": "소스 코드",

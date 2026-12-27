@@ -59,6 +59,7 @@ export function settingsView() {
           <p>${t("settings.about_body")}</p>
           <ul class="links">
             <li><a href="${pagePath(lc, "home")}">${t("settings.link_site")}</a></li>
+            <li><a href="${pagePath(lc, "feedback")}">${t("settings.link_feedback")}</a></li>
             <li><a href="${pagePath(lc, "privacy")}">${t("settings.link_privacy")}</a></li>
             <li><a href="${pagePath(lc, "desktop")}">${t("settings.link_desktop")}</a></li>
             <li><a href="${REPO}" target="_blank" rel="noopener">${t("settings.link_source")}</a></li>

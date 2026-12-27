@@ -143,8 +143,18 @@ function wireShare() {
   }
 }
 
+/* ---------- copying the contact address ---------- */
+
+function wireCopyText() {
+  for (const button of $$("[data-copy-text]")) {
+    button.hidden = false;
+    button.addEventListener("click", async () => { if (await copyText(button.dataset.copyText)) toast(button.dataset.done); });
+  }
+}
+
 wireDropzones();
 greetReturning();
 drawDemoCards();
 offerLanguage();
 wireShare();
+wireCopyText();

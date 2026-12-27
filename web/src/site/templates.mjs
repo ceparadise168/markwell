@@ -149,7 +149,7 @@ function footer(ctx) {
       ${link("readwise", ui.foot.readwise)}${link("notes", ui.nav.notes)}
     </ul></nav>
     <nav class="foot-col" aria-label="${esc(ui.foot.about)}"><h2>${esc(ui.foot.about)}</h2><ul>
-      ${link("about", ui.foot.aboutLink)}${link("privacy", ui.foot.privacy)}
+      ${link("about", ui.foot.aboutLink)}${link("feedback", ui.feedback.nav)}${link("privacy", ui.foot.privacy)}
       <li><a href="${REPO}" target="_blank" rel="noopener">${esc(ui.foot.source)}</a></li>
       ${config.support.kofi ? `<li><a href="${esc(config.support.kofi)}" target="_blank" rel="noopener">${esc(ui.foot.support)}</a></li>` : ""}
       ${adsOn(ctx) ? `<li><button class="linklike" type="button" data-consent hidden>${esc(ui.consent)}</button></li>` : ""}
@@ -365,6 +365,7 @@ ${header(ctx)}
         <a class="btn btn-large" href="/app/?lang=${locale}&amp;sample=1">${esc(ui.cta.sample)}</a>
       </p>
       <p class="muted">${inline(p.closing.desktop, link)}</p>
+      ${feedbackNote(ctx)}
       ${shareRow(ctx, p.title)}
     </div>
   </section>
@@ -381,12 +382,13 @@ export function renderArticle(ctx) {
   const link = linker(locale);
   const url = abs(pagePath(locale, pageId));
   const isTool = p.kind === "cards";
-  const plain = p.kind === "plain";       // about, privacy: no call to action, no ads in the text
+  const plain = p.kind === "plain";       // about, feedback, privacy: no call to action, no ads in the text
   const slots = {
     cta: plain ? "" : ctaBox(ctx),
     ad: adSlot(ctx, "middle"),
     faq: faqHtml(ctx, p.faq, link),
     operator: operatorHtml(ctx),
+    contact: contactHtml(ctx),
     downloads: downloadsHtml(ctx),
     screenshot: screenshotHtml(ctx, p),
     // the privacy page describes advertising as it is actually configured
@@ -428,6 +430,7 @@ ${header(ctx)}
 ${withFirstAd(body.html, adSlot(ctx, "top"))}
     </div>
     ${p.faq && !/\{\{faq\}\}/.test(p.body) ? slots.faq : ""}
+    ${plain ? "" : feedbackNote(ctx)}
     ${plain ? "" : shareRow(ctx, p.title)}
     ${adSlot(ctx, "end")}
     ${related(ctx, p.related)}
@@ -447,6 +450,33 @@ function operatorHtml(ctx) {
     `<a href="${esc(op.url)}" target="_blank" rel="noopener">${esc(op.url.replace(/^https:\/\/|\/$/g, ""))}</a>`,
   ].filter(Boolean);
   return `<address class="operator">${lines.join("<br>")}</address>`;
+}
+
+/** The two ways to write in, on the feedback page. There is no form, because
+    there is no server to receive one: each button opens the reader's own mail
+    program with a few questions filled in. Many computers have none set up,
+    so the address is also there to read and to copy. */
+function contactHtml(ctx) {
+  const { config, ui } = ctx;
+  const f = ui.feedback;
+  const { email } = config.operator;
+  // "[Markwell]" stays the same in every language, so one mail filter catches them all
+  const mailto = ({ subject, body }) =>
+    `mailto:${email}?subject=${encodeURIComponent(`[Markwell] ${subject}`)}&body=${encodeURIComponent(body.replace(/\n/g, "\r\n"))}`;
+  return `<div class="contact-box">
+  <p class="btn-row">
+    <a class="btn btn-primary" href="${esc(mailto(f.wish))}">${esc(f.wish.button)}</a>
+    <a class="btn" href="${esc(mailto(f.report))}">${esc(f.report.button)}</a>
+  </p>
+  <p class="contact-direct"><span>${esc(f.direct)}</span> <strong>${esc(email)}</strong>
+    <button class="chip" type="button" data-copy-text="${esc(email)}" data-done="${esc(f.copied)}" hidden>${esc(f.copy)}</button></p>
+</div>`;
+}
+
+/** One line at the end of a guide and of the home page, leading to the feedback page. */
+function feedbackNote(ctx) {
+  const f = ctx.ui.feedback;
+  return `<p class="feedback-note">${esc(f.ask)} <a href="${pagePath(ctx.locale, "feedback")}">${esc(f.askLink)}</a></p>`;
 }
 
 /** The desktop app as it looks. The pictures are kept by hand in site/img/desktop/. */

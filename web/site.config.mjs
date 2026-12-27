@@ -7,7 +7,7 @@
 export default {
   /* Shown as "Updated" on guides and written to sitemap.xml. Bump it when
      the content of the pages changes, not on every build. */
-  updated: "2026-12-25",
+  updated: "2026-12-27",
 
   /* Cloudflare Web Analytics (cookieless). Loaded on content pages only —
      the app at /app/ never loads anything from a third party. */

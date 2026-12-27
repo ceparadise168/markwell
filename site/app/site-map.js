@@ -32,6 +32,7 @@ export const PAGES = {
   readwise: { slug: { en: "readwise-alternative" } },
   desktop: { slug: { en: "desktop" } },
   about: { slug: { en: "about" } },
+  feedback: { slug: { en: "feedback" } },
   privacy: { slug: { en: "privacy" } },
 };
 

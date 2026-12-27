@@ -90,6 +90,7 @@ export default {
   "report.open_library": "打開書櫃",
   "report.see_today": "看今天的一句",
   "report.find_file": "教我找檔案",
+  "report.tell_us": "這個檔案應該要能讀？告訴作者",
 
   "error.unknown_database": "這個資料庫 Markwell 讀不懂。Kobo 的檔案是 .kobo 資料夾裡的 KoboReader.sqlite。",
   "error.unknown_format": "在這個檔案裡認不出劃線。",
@@ -305,6 +306,7 @@ export default {
   "settings.about": "關於",
   "settings.about_body": "Markwell 是給邊讀邊劃線的人用的免費工具：把劃線收齊、再讀一遍、把最好的分享出去，然後帶到任何地方。",
   "settings.link_site": "教學與說明",
+  "settings.link_feedback": "意見回饋與許願",
   "settings.link_privacy": "隱私",
   "settings.link_desktop": "備份 Kobo 用的桌面版",
   "settings.link_source": "原始碼",

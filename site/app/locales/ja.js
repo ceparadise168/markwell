@@ -90,6 +90,7 @@ export default {
   "report.open_library": "ライブラリを開く",
   "report.see_today": "今日の一節を見る",
   "report.find_file": "ファイルの探し方",
+  "report.tell_us": "読めるはずのファイルですか？作者に知らせる",
 
   "error.unknown_database": "このデータベースは Markwell では読めません。Kobo の場合は、.kobo フォルダの KoboReader.sqlite です。",
   "error.unknown_format": "このファイルからハイライトを見つけられませんでした。",
@@ -305,6 +306,7 @@ export default {
   "settings.about": "このアプリについて",
   "settings.about_body": "Markwell は、線を引きながら本を読む人のための無料のツールです。ハイライトを集め、読み返し、いちばんいい一節をシェアして、どこへでも持っていけます。",
   "settings.link_site": "ガイドとヘルプ",
+  "settings.link_feedback": "ご意見・ご要望",
   "settings.link_privacy": "プライバシー",
   "settings.link_desktop": "Kobo バックアップ用デスクトップアプリ",
   "settings.link_source": "ソースコード",

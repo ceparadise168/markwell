@@ -101,6 +101,7 @@ const strings = {
   "report.open_library": "Open library",
   "report.see_today": "See today's line",
   "report.find_file": "Help finding the file",
+  "report.tell_us": "Should this file have worked? Tell the maker",
 
   "error.unknown_database": "This database isn't one Markwell can read. For Kobo, the file is KoboReader.sqlite in the .kobo folder.",
   "error.unknown_format": "No highlights were recognized in this file.",
@@ -318,6 +319,7 @@ const strings = {
   "settings.about": "About",
   "settings.about_body": "Markwell is a free tool for people who read with a highlighter in hand: gather your highlights, meet them again, share the best ones, and take them anywhere.",
   "settings.link_site": "Guides and help",
+  "settings.link_feedback": "Feedback and wishes",
   "settings.link_privacy": "Privacy",
   "settings.link_desktop": "Desktop app for Kobo backups",
   "settings.link_source": "Source code",
