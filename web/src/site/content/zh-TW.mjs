@@ -595,7 +595,7 @@ Markwell 由 Eric Tu 開發與維護，程式碼公開在 [GitHub](repo:) 上。
       title: "意見回饋與功能許願｜Markwell",
       description: "哪裡壞了、哪裡看不懂、希望多什麼功能，都可以直接寫信告訴 Markwell 的作者。不必填表單，也不用註冊帳號。",
       crumb: "意見回饋與許願",
-      h1: "幫 Markwell 變得更好",
+      h1: "幫助 Markwell 變得更好",
       lede: "Markwell 是 Eric Tu 一個人做的，很多地方要靠讀者才看得到。哪裡壞了、哪句說明看不懂、一直想要什麼功能，寫幾句話來就是很大的幫助。",
       body: `{{contact}}
 
