@@ -158,8 +158,8 @@ test("the first ad comes after the opening section, and ads are never back to ba
   }
 });
 
-test("home, about and privacy never carry ads", () => {
-  for (const id of ["home", "about", "privacy"]) assert.equal(carriesAds(siteConfig, id), false, id);
+test("home, about, feedback and privacy never carry ads", () => {
+  for (const id of ["home", "about", "feedback", "privacy"]) assert.equal(carriesAds(siteConfig, id), false, id);
   assert.equal(carriesAds(siteConfig, "app"), false);
 });
 
@@ -225,6 +225,34 @@ test("every page says who makes Markwell, and links out without a tracking tag",
       for (const key of target.searchParams.keys()) assert.doesNotMatch(key, /^utm_/, `${p.rel}: ${m[1]}`);
     }
   }
+});
+
+test("a reader can send feedback or a wish, from every page and in their own language", () => {
+  const { email } = siteConfig.operator;
+  const subjects = new Set();
+  for (const p of pages) {
+    const html = read("on", p.rel);
+    const to = pagePath(p.locale, "feedback");
+    const foot = html.slice(html.indexOf('<footer class="site-foot">'));
+    assert.ok(foot.includes(`href="${to}"`), `${p.rel}: the footer does not lead to the feedback page`);
+    const asks = !["about", "feedback", "privacy"].includes(p.id);
+    assert.equal(html.includes('class="feedback-note"'), asks, p.rel);
+    if (p.id !== "feedback") continue;
+    const box = (html.match(/<div class="contact-box">[\s\S]*?<\/div>/) || [""])[0];
+    const mails = Array.from(box.matchAll(/href="(mailto:[^"]*)"/g), (m) => new URL(decode(m[1])));
+    assert.equal(mails.length, 2, `${p.rel}: not a wish and a report`);
+    for (const mail of mails) {
+      assert.equal(mail.pathname, email, p.rel);
+      const subject = mail.searchParams.get("subject");
+      assert.match(subject, /^\[Markwell\] \S/, p.rel);
+      assert.match(mail.searchParams.get("body"), /\S\r\n/, `${p.rel}: no questions to answer`);
+      subjects.add(subject);
+    }
+    // for readers whose browser has no mail program to open
+    assert.ok(box.includes(`<strong>${email}</strong>`), `${p.rel}: the address cannot be read`);
+    assert.ok(box.includes(`data-copy-text="${email}"`), `${p.rel}: the address cannot be copied`);
+  }
+  assert.equal(subjects.size, 2 * SITE_LOCALES.length);
 });
 
 test("structured data parses and describes the page it is on", () => {

@@ -191,6 +191,7 @@ function showImportReport(report) {
         ${facts.length ? html`<ul class="report-facts">${facts.map((f) => html`<li>${f}</li>`)}</ul>` : ""}
         ${report.files.length > 1 || failed.length ? html`<ul class="report-files">${report.files.map(fileLine)}</ul>` : ""}
         ${!anything && !failed.length ? html`<p class="dialog-body">${t("report.nothing_help")}</p>` : ""}
+        ${!anything || failed.length ? html`<p class="report-tell"><a href="${pagePath(locale(), "feedback")}" target="_blank" rel="noopener">${t("report.tell_us")}</a></p>` : ""}
         <div class="btn-row dialog-actions">
           ${aboutWords ? html`
             <button class="btn btn-primary" type="button" data-go="/vocab" autofocus>${t("nav.vocab")}</button>`

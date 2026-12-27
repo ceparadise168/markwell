@@ -33,6 +33,13 @@ export default {
     share: { label: "分享這一頁", native: "分享", copy: "複製連結", copied: "連結已複製", email: "Email" },
     langHint: "閱讀繁體中文版",
     download: { mac: "下載 macOS 版", windows: "下載 Windows 版", all: "所有下載" },
+    feedback: {
+      nav: "意見回饋與許願",
+      ask: "有哪裡不順手，或想要什麼功能？", askLink: "一起讓 Markwell 更好",
+      direct: "或直接寄到", copy: "複製信箱", copied: "信箱已複製",
+      wish: { button: "許願一個功能", subject: "功能許願", body: "我希望可以做到：\n\n\n我現在的做法：\n\n\n我用的閱讀器或 App：\n" },
+      report: { button: "回報問題或意見", subject: "意見回饋", body: "我遇到的狀況，或我的想法：\n\n\n當時在哪一頁、做到哪一步：\n\n\n我用的閱讀器，以及手機或電腦、瀏覽器：\n" },
+    },
     notFound: { title: "這一頁走失了", body: "網址可能改過，或是這一頁從來不存在。你的劃線沒事，它們一直都在你自己的裝置上。", home: "回到首頁" },
   },
 
@@ -580,7 +587,37 @@ Markwell 由 Eric Tu 開發與維護，程式碼公開在 [GitHub](repo:) 上。
 
 ## 聯絡我們
 
-發現問題，或是你的閱讀器 Markwell 還讀不懂？歡迎到 [GitHub 開 issue](https://github.com/ceparadise168/markwell/issues)，或寫信到 hi@markwell.page。`,
+發現問題、你的閱讀器 Markwell 還讀不懂，或是希望多一個功能？歡迎[寄意見回饋或許願](page:feedback)、到 [GitHub 開 issue](https://github.com/ceparadise168/markwell/issues)，或寫信到 hi@markwell.page。`,
+    },
+
+    feedback: {
+      kind: "plain",
+      title: "意見回饋與功能許願｜Markwell",
+      description: "哪裡壞了、哪裡看不懂、希望多什麼功能，都可以直接寫信告訴 Markwell 的作者。不必填表單，也不用註冊帳號。",
+      crumb: "意見回饋與許願",
+      h1: "幫助 Markwell 變得更好",
+      lede: "Markwell 是 Eric Tu 一個人做的，很多地方要靠讀者才看得到。哪裡壞了、哪句說明看不懂、一直想要什麼功能，寫幾句話來就是很大的幫助。",
+      body: `{{contact}}
+
+按下按鈕會打開你的郵件程式，信裡已經先列好幾個問題。挑幫得上忙的回答就好，其他的可以刪掉。
+
+## 想許願的話
+
+除了想要哪個按鈕，也請說說你想完成什麼事。比起「加一個分享選單」，「我想讓讀書會的朋友看到我的劃線」更容易找到好的做法。如果有別的工具已經做得不錯，也請告訴我是哪一個。
+
+## 遇到問題的話
+
+有這三項資訊，問題會好找很多：
+
+- 檔案來自哪一台閱讀器或哪個 App，檔名是什麼；
+- 你原本預期看到什麼，實際上看到什麼；
+- 錯誤訊息的原文，或是一張截圖。
+
+!! **請不要附上整份劃線檔。** 裡面有你讀過的書和自己的筆記。如果需要範例，挑兩三則你不介意分享的就夠了。
+
+## 習慣用 GitHub 的話
+
+也歡迎到 [GitHub 開 issue](https://github.com/ceparadise168/markwell/issues)，大家都能看到，也能一起補充。`,
     },
 
     privacy: {
@@ -606,6 +643,10 @@ Markwell 由 Eric Tu 開發與維護，程式碼公開在 [GitHub](repo:) 上。
 ## 連到其他網站的連結
 
 這裡的頁面會連到 Amazon、Kobo、GitHub、Ko-fi 等網站。點進連結之後，適用的是對方的隱私權政策。
+
+## 如果你寫信給我們
+
+我們會收到你的信箱地址，以及你寫在信裡的內容。這些只會用來回覆你和改進 Markwell，不會拿去寄電子報。想刪掉來信，寫信跟我們說就好。
 
 ## 你的權利
 

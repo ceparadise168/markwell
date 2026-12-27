@@ -36,6 +36,13 @@ export default mapStrings({
     share: { label: "Share this page", native: "Share", copy: "Copy link", copied: "Link copied", email: "E-mail" },
     langHint: "Read this page in English",
     download: { mac: "Download for macOS", windows: "Download for Windows", all: "All downloads" },
+    feedback: {
+      nav: "Feedback & wishes",
+      ask: "Help make Markwell better: what is missing, or unclear?", askLink: "Tell the maker",
+      direct: "Or write to", copy: "Copy address", copied: "Address copied",
+      wish: { button: "Wish for a feature", subject: "Feature wish", body: "What I'd like to be able to do:\n\n\nHow I manage it today:\n\n\nMy e-reader or app:\n" },
+      report: { button: "Send feedback", subject: "Feedback", body: "What happened, or what I think:\n\n\nThe page or step I was on:\n\n\nMy e-reader, and my phone or computer and browser:\n" },
+    },
     notFound: { title: "This page has wandered off", body: "The address may have changed, or the page never existed. Your highlights are fine; they never left your device.", home: "Back to the start" },
   },
 
@@ -582,7 +589,37 @@ The app is free and [open source](repo:) under the MIT license. Guide pages on t
 
 ## Get in touch
 
-Found a bug, or have an e-reader whose highlights Markwell can't read yet? [Open an issue on GitHub](https://github.com/ceparadise168/markwell/issues), or write to hi@markwell.page.`,
+Found a bug, have an e-reader whose highlights Markwell can't read yet, or wish for a feature? [Send feedback or a wish](page:feedback), [open an issue on GitHub](https://github.com/ceparadise168/markwell/issues), or write to hi@markwell.page.`,
+    },
+
+    feedback: {
+      kind: "plain",
+      title: "Send feedback or wish for a feature | Markwell",
+      description: "Tell the maker of Markwell what is broken, what is confusing, or which feature you wish it had. One e-mail is enough, with no form and no account.",
+      crumb: "Feedback",
+      h1: "Help make Markwell better",
+      lede: "Markwell is made by one person, Eric Tu, and readers notice what one person misses. A bug, a confusing sentence, a feature you keep wishing for: one short e-mail helps.",
+      body: `{{contact}}
+
+The buttons open your mail program with a few questions already filled in. Answer the ones that help and delete the rest.
+
+## If you have a wish
+
+Say what you are trying to do, not only which button is missing. “I want my book club to see my highlights” leaves room for a better answer than “add a share menu”. If another tool already does it well, name it.
+
+## If something went wrong
+
+Three things make a problem much easier to find:
+
+- which e-reader or app the file came from, and the file's name;
+- what you expected, and what you saw instead;
+- the exact words of any error message, or a screenshot.
+
+!! **Please don't attach your whole highlights file.** It holds your reading and your notes. If an example is needed, two or three entries you don't mind sharing are enough.
+
+## If you use GitHub
+
+Bugs and ideas are also welcome as [issues on GitHub](https://github.com/ceparadise168/markwell/issues), where everyone can read them and add to them.`,
     },
 
     privacy: {
@@ -608,6 +645,10 @@ Found a bug, or have an e-reader whose highlights Markwell can't read yet? [Open
 ## Links to other sites
 
 Pages here link to Amazon, Kobo, GitHub, Ko-fi and others. Their own privacy policies apply once you follow a link.
+
+## If you write to us
+
+An e-mail reaches us with your address and whatever you put in it. We use it to answer you and to improve Markwell, never for a mailing list. Want your e-mail deleted? Just write and say so.
 
 ## Your rights
 

@@ -86,7 +86,10 @@ manual. In short:
 - The privacy page of each language has two versions of its advertising
   section (`adsOff`, `adsOn`), and the build picks the one that is true.
 - `operator` is who makes and runs the site: credited in every footer and
-  printed, with a contact address, on the About and Privacy pages.
+  printed, with a contact address, on the About and Privacy pages. The
+  feedback page (`{{contact}}`) opens a mail to that address; every subject
+  starts with `[Markwell]`, whatever the language, so one mail filter
+  catches them all.
 
 After changing the config, run `node build.mjs` and commit `../site` too.
 
@@ -95,7 +98,7 @@ After changing the config, run `node build.mjs` and commit `../site` too.
 Pages are Markdown-ish strings in `src/site/content/<language>.mjs`. Links
 are written by intent, not by address: `[text](page:kindle)` is that
 language's Kindle guide, `[text](app:)` the app, `[text](repo:)` the source
-code. Slots such as `{{cta}}`, `{{ad}}`, `{{faq}}`, `{{operator}}` and
+code. Slots such as `{{cta}}`, `{{ad}}`, `{{faq}}`, `{{operator}}`, `{{contact}}` and
 `{{downloads}}` are filled by the templates.
 
 Bump `updated` in `site.config.mjs` when the content of the pages changes;
