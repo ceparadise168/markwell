@@ -35,7 +35,7 @@ export default {
     download: { mac: "下載 macOS 版", windows: "下載 Windows 版", all: "所有下載" },
     feedback: {
       nav: "意見回饋與許願",
-      ask: "有哪裡看不懂，或希望多一個功能？", askLink: "寫信告訴作者",
+      ask: "有哪裡不順手，或想要什麼功能？", askLink: "一起讓 Markwell 更好",
       direct: "或直接寄到", copy: "複製信箱", copied: "信箱已複製",
       wish: { button: "許願一個功能", subject: "功能許願", body: "我希望可以做到：\n\n\n我現在的做法：\n\n\n我用的閱讀器或 App：\n" },
       report: { button: "回報問題或意見", subject: "意見回饋", body: "我遇到的狀況，或我的想法：\n\n\n當時在哪一頁、做到哪一步：\n\n\n我用的閱讀器，以及手機或電腦、瀏覽器：\n" },
@@ -595,8 +595,8 @@ Markwell 由 Eric Tu 開發與維護，程式碼公開在 [GitHub](repo:) 上。
       title: "意見回饋與功能許願｜Markwell",
       description: "哪裡壞了、哪裡看不懂、希望多什麼功能，都可以直接寫信告訴 Markwell 的作者。不必填表單，也不用註冊帳號。",
       crumb: "意見回饋與許願",
-      h1: "你希望 Markwell 變得更好用嗎？",
-      lede: "遇到問題、有句說明看不懂，或一直想要某個功能，都歡迎寫信給作者 Eric Tu。",
+      h1: "幫 Markwell 變得更好",
+      lede: "Markwell 是 Eric Tu 一個人做的，很多地方要靠讀者才看得到。哪裡壞了、哪句說明看不懂、一直想要什麼功能，寫幾句話來就是很大的幫助。",
       body: `{{contact}}
 
 按下按鈕會打開你的郵件程式，信裡已經先列好幾個問題。挑幫得上忙的回答就好，其他的可以刪掉。
@@ -646,7 +646,7 @@ Markwell 由 Eric Tu 開發與維護，程式碼公開在 [GitHub](repo:) 上。
 
 ## 如果你寫信給我們
 
-我們會收到你的信箱地址，以及你寫在信裡的內容。這些只會用來回覆你和改進 Markwell，不會把你加進任何郵寄名單。想要刪除來信，說一聲就可以。
+我們會收到你的信箱地址，以及你寫在信裡的內容。這些只會用來回覆你和改進 Markwell，不會拿去寄電子報。想刪掉來信，寫信跟我們說就好。
 
 ## 你的權利
 

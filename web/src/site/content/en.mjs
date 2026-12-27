@@ -38,7 +38,7 @@ export default mapStrings({
     download: { mac: "Download for macOS", windows: "Download for Windows", all: "All downloads" },
     feedback: {
       nav: "Feedback & wishes",
-      ask: "Something unclear, or a feature you wish Markwell had?", askLink: "Write to the maker",
+      ask: "Help make Markwell better: what is missing, or unclear?", askLink: "Tell the maker",
       direct: "Or write to", copy: "Copy address", copied: "Address copied",
       wish: { button: "Wish for a feature", subject: "Feature wish", body: "What I'd like to be able to do:\n\n\nHow I manage it today:\n\n\nMy e-reader or app:\n" },
       report: { button: "Send feedback", subject: "Feedback", body: "What happened, or what I think:\n\n\nThe page or step I was on:\n\n\nMy e-reader, and my phone or computer and browser:\n" },
@@ -597,8 +597,8 @@ Found a bug, have an e-reader whose highlights Markwell can't read yet, or wish 
       title: "Send feedback or wish for a feature | Markwell",
       description: "Tell the maker of Markwell what is broken, what is confusing, or which feature you wish it had. One e-mail is enough, with no form and no account.",
       crumb: "Feedback",
-      h1: "What should Markwell do better?",
-      lede: "A bug, a confusing sentence, a feature you keep wishing for: write to Eric Tu, who makes Markwell.",
+      h1: "Help make Markwell better",
+      lede: "Markwell is made by one person, Eric Tu, and readers notice what one person misses. A bug, a confusing sentence, a feature you keep wishing for: one short e-mail helps.",
       body: `{{contact}}
 
 The buttons open your mail program with a few questions already filled in. Answer the ones that help and delete the rest.
@@ -648,7 +648,7 @@ Pages here link to Amazon, Kobo, GitHub, Ko-fi and others. Their own privacy pol
 
 ## If you write to us
 
-An e-mail reaches us with your address and whatever you put in it. We use it to answer you and to improve Markwell, and we don't add you to any mailing list. To have your message deleted, just ask.
+An e-mail reaches us with your address and whatever you put in it. We use it to answer you and to improve Markwell, never for a mailing list. Want your e-mail deleted? Just write and say so.
 
 ## Your rights
 
