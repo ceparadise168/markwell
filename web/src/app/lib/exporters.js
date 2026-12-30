@@ -18,7 +18,7 @@
 
 import { toCsv } from "./csv.js";
 import { makeZip } from "./zip.js";
-import { fileStem, today } from "./util.js";
+import { fileStem, hash, textKey, today } from "./util.js";
 import { yearRange } from "./library.js";
 
 export const FORMAT_IDS = ["obsidian", "markdown", "notion", "csv", "anki", "readwise", "json", "text"];
@@ -26,6 +26,7 @@ export const FORMAT_IDS = ["obsidian", "markdown", "notion", "csv", "anki", "rea
 export const DEFAULT_LABELS = {
   note: "Note", page: "p.", location: "loc.", highlights: "highlights", by: "by",
   libraryTitle: "My highlights", exportedWith: "Exported with Markwell",
+  newHighlights: "New highlights",
   colBook: "Book", colAuthor: "Author", colHighlights: "Highlights", colYears: "Years",
   vocabTitle: "Vocabulary",
 };
@@ -43,12 +44,73 @@ function mdLiteral(line) {
   return line.replace(/^(\s*)([#>+\-*]|\d+[.)])(\s)/, "$1\\$2$3");
 }
 
+/* ---------- what a note already holds ----------
+
+   A note in Obsidian belongs to the reader the moment it is there: they write
+   in it, trim a passage, delete one that no longer speaks to them. So that a
+   later update (lib/note-update.js) can tell "new" from "was here, and the
+   reader changed it", a note ends in a comment that no reading view shows:
+   the book it belongs to, and a short mark for every passage and every line
+   of a note that Markwell has ever written into it. */
+
+export function noteMarks(h) {
+  const lines = String(h.note || "").split("\n").filter((l) => textKey(l));
+  return {
+    text: textKey(h.text) ? h.id.slice(-6) : "",
+    note: lines.map((line) => ({ line, mark: hash(h.id + "|" + textKey(line)).slice(-6) })),
+  };
+}
+
+export function marksComment(bookId, marks) {
+  return `<!-- markwell ${bookId}: ${Array.from(marks).join(" ")} -->`;
+}
+
+function marksOf(highlights) {
+  const marks = new Set();
+  for (const h of highlights) {
+    const m = noteMarks(h);
+    if (m.text) marks.add(m.text);
+    for (const n of m.note) marks.add(n.mark);
+  }
+  return marks;
+}
+
+/** A book's own note, as the Obsidian export writes it. */
+export function bookNote(book, highlights, opts) {
+  return bookMarkdown(book, highlights, opts) + "\n" + marksComment(book.id, marksOf(highlights)) + "\n";
+}
+
 function positionBits(h, L) {
   const bits = [];
   if (h.page) bits.push(`${L.page} ${h.page}`);
   else if (h.loc != null && (h.source === "kindle")) bits.push(`${L.location} ${h.loc}`);
   if (h.date) bits.push(h.date);
   return bits;
+}
+
+/** The passages themselves, under a heading for every chapter that has a name. */
+export function passageLines(highlights, opts, heading = "##") {
+  const L = opts.labels;
+  const out = [];
+  let chapter = null;
+  for (const h of highlights) {
+    if (h.chapter && h.chapter !== chapter) { chapter = h.chapter; out.push(`${heading} ${chapter}`, ""); }
+    const bits = opts.meta ? positionBits(h, L) : [];
+    if (opts.style === "bullet") {
+      const tail = bits.length ? ` (${bits.join(", ")})` : "";
+      if (h.text) out.push(`- ${h.text}${tail}`);
+      if (h.note) {
+        const lines = h.note.split("\n");
+        const pad = h.text ? "  " : "";
+        out.push(`${pad}- **${L.note}:** ${lines[0]}`, ...lines.slice(1).map((l) => `${pad}  ${l}`));
+      }
+    } else {
+      if (h.text) out.push(`> ${mdLiteral(h.text)}`, "");
+      if (h.note) out.push(`**${L.note}:** ${h.note.split("\n").join("  \n")}`, "");
+      if (bits.length) out.push(`<small>${bits.join(" · ")}</small>`, "");
+    }
+  }
+  return out;
 }
 
 function bookMarkdown(book, highlights, opts) {
@@ -68,33 +130,20 @@ function bookMarkdown(book, highlights, opts) {
   const sub = [book.author && `*${book.author}*`, `${highlights.length} ${L.highlights}`, yearRange({ highlights })]
     .filter(Boolean).join(" · ");
   out.push(sub, "");
-  let chapter = null;
-  for (const h of highlights) {
-    if (h.chapter && h.chapter !== chapter) { chapter = h.chapter; out.push(`## ${chapter}`, ""); }
-    const bits = opts.meta ? positionBits(h, L) : [];
-    if (opts.style === "bullet") {
-      const tail = bits.length ? ` (${bits.join(", ")})` : "";
-      if (h.text) out.push(`- ${h.text}${tail}`);
-      if (h.note) {
-        const lines = h.note.split("\n");
-        const pad = h.text ? "  " : "";
-        out.push(`${pad}- **${L.note}:** ${lines[0]}`, ...lines.slice(1).map((l) => `${pad}  ${l}`));
-      }
-    } else {
-      if (h.text) out.push(`> ${mdLiteral(h.text)}`, "");
-      if (h.note) out.push(`**${L.note}:** ${h.note.split("\n").join("  \n")}`, "");
-      if (bits.length) out.push(`<small>${bits.join(" · ")}</small>`, "");
-    }
-  }
+  out.push(...passageLines(highlights, opts));
   return out.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n";
+}
+
+/** A book's line in index.md. */
+export function indexRow({ stem, book, highlights }) {
+  const cell = (s) => String(s || "").replace(/\|/g, "\\|");
+  return `| [[${stem}\\|${cell(book.title)}]] | ${cell(book.author)} | ${highlights.length} | ${yearRange({ highlights })} |`;
 }
 
 function indexMarkdown(entries, opts) {
   const L = opts.labels;
   const total = entries.reduce((n, e) => n + e.highlights.length, 0);
-  const cell = (s) => String(s || "").replace(/\|/g, "\\|");
-  const rows = entries.map((e) =>
-    `| [[${e.stem}\\|${cell(e.book.title)}]] | ${cell(e.book.author)} | ${e.highlights.length} | ${yearRange({ highlights: e.highlights })} |`);
+  const rows = entries.map(indexRow);
   return [
     `# ${L.libraryTitle}`, "",
     `**${total}** ${L.highlights} · ${entries.length} · ${opts.date}`, "",
@@ -105,7 +154,7 @@ function indexMarkdown(entries, opts) {
   ].join("\n");
 }
 
-function withDefaults(opts = {}) {
+export function withDefaults(opts = {}) {
   return {
     labels: { ...DEFAULT_LABELS, ...(opts.labels || {}) },
     frontmatter: opts.frontmatter !== false,
@@ -136,7 +185,7 @@ export function exportHighlights(format, entries, options) {
       const files = [], listed = [];
       for (const e of entries) {
         const stem = fileStem(e.book.title, used);
-        files.push({ name: `${stem}.md`, text: bookMarkdown(e.book, e.highlights, opts) });
+        files.push({ name: `${stem}.md`, text: bookNote(e.book, e.highlights, opts) });
         listed.push({ ...e, stem });
       }
       listed.sort((a, b) => b.highlights.length - a.highlights.length);

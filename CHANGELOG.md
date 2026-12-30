@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   browser, with nothing uploaded and no account: search, a few highlights to
   revisit each day, quote cards with per-language typography, and exports for
   Obsidian, Markdown, Notion, CSV, Anki, Readwise, JSON and plain text.
+- **Obsidian notes can be brought up to date (web).** Choose the notes you
+  already have and only the highlights they lack are added, at the end. What
+  you wrote in them stays as it is, and passages you deleted stay deleted.
 - **The site in four languages:** English, 繁體中文, 日本語 and 한국어, each
   with its own guides. The sources and the site generator live in `web/`
   (see `web/README.md`); the desktop app and the Python package are
