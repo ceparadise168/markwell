@@ -278,6 +278,7 @@ export default {
   "notes.none_found": "這些檔案對不上你書櫃裡的書",
   "notes.none_help": "請選取 Markwell 匯出的 .md 檔，每本書一個。如果改過筆記裡的書名，改回來再試一次。",
   "notes.others": "其他檔案，沒有更動：{n}",
+  "notes.not_chosen": "index.md 裡有、但這次沒選到筆記的書，沒有更動：{books}",
   "notes.missing": "還沒有筆記的書也一起建立（{books}）",
   "notes.how": "把下載的檔案放回原本的位置，取代舊檔。新的劃線在每則筆記的最後面。",
   "notes.download": "下載更新後的筆記",

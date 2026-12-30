@@ -85,21 +85,41 @@ function matchNotes(notes, entries) {
 /* Every line of the note as the text it carries, without the Markdown the
    export puts around a passage or a note. Whole lines are compared: a short
    passage ("Simplify.") may well occur inside a longer one. */
-function linesOf(text) {
-  const have = new Set();
-  for (const line of text.split("\n")) {
-    const bare = line.trim().replace(/^(?:>\s?)+/, "").replace(/^[-*+]\s+/, "").trim();
-    const forms = [bare, bare.replace(/^\*\*[^*]+:\*\*\s*/, "")];
-    for (const f of forms) {
-      have.add(textKey(f));
-      have.add(textKey(f.replace(/^\\/, "").replace(/^(\d+)\\/, "$1")));
-      have.add(textKey(f.replace(/ \([^()]*\)$/, "")));      // a bullet's "(p. 3, 2024-01-02)"
-    }
-  }
-  return have;
+function formsOf(line) {
+  const bare = line.trim().replace(/^(?:>\s?)+/, "").replace(/^[-*+]\s+/, "").trim();
+  return new Set([bare, bare.replace(/^\*\*[^*]+:\*\*\s*/, "")].flatMap((f) => [
+    textKey(f),
+    textKey(f.replace(/^\\/, "").replace(/^(\d+)\\/, "$1")),
+    textKey(f.replace(/ \([^()]*\)$/, "")),      // a bullet's "(p. 3, 2024-01-02)"
+  ]));
 }
 
-const isPresent = (have, text) => text.split("\n").every((l) => !textKey(l) || have.has(textKey(l)));
+/* What can be read in a note: which passages are there, and which lines stand
+   under each of them. "Important" may be written under two passages, so a
+   line of a note counts only where its own passage is. */
+function reader(text, highlights) {
+  const lines = text.split("\n").map(formsOf);
+  const at = new Map();                              // what a line says → where it stands
+  lines.forEach((forms, i) => forms.forEach((f) => { if (at.has(f)) at.get(f).push(i); else at.set(f, [i]); }));
+  const rows = (s) => s.split("\n").filter((l) => textKey(l));
+  const anywhere = (s) => at.has(textKey(s));
+  const ends = new Set(highlights.flatMap((h) => rows(h.text).slice(-1)).map(textKey));
+  return {
+    passage: (h) => rows(h.text).every(anywhere),
+    noteLine(h, line) {
+      const last = rows(h.text).pop();
+      if (!last) return anywhere(line);              // a note that has no passage
+      const key = textKey(line);
+      for (const i of at.get(textKey(last)) || []) {
+        for (let j = i + 1; j < lines.length; j++) {
+          if (lines[j].has(key)) return true;
+          if (Array.from(lines[j]).some((f) => ends.has(f))) break;
+        }
+      }
+      return false;
+    },
+  };
+}
 
 function widen(years, highlights) {
   const all = [...(years.match(/\d{4}/g) || []), ...highlights.map((h) => (h.date || "").slice(0, 4)).filter(Boolean)].sort();
@@ -130,14 +150,14 @@ function recount(text, fresh, opts) {
 }
 
 function updateNote(note, { book, highlights }, opts) {
-  const have = linesOf(note.text);
+  const there = reader(note.text, highlights);
   const marks = new Set(note.marks);
   const fresh = [];
   let newHighlights = 0, newNotes = 0;
   for (const h of highlights) {
     const m = noteMarks(h);
-    const knownText = !m.text || marks.has(m.text) || isPresent(have, h.text);
-    const lines = m.note.filter((x) => !marks.has(x.mark) && !have.has(textKey(x.line)));
+    const knownText = !m.text || marks.has(m.text) || there.passage(h);
+    const lines = m.note.filter((x) => !marks.has(x.mark) && !there.noteLine(h, x.line));
     if (m.text) marks.add(m.text);
     m.note.forEach((x) => marks.add(x.mark));
     if (m.text && !knownText) { fresh.push(h); newHighlights++; }
@@ -153,6 +173,17 @@ function updateNote(note, { book, highlights }, opts) {
   const kept = recount(note.text.replace(MARKS, "").trimEnd(), entries, opts);
   const text = `${kept}\n\n${added}\n\n${marksComment(book.id, marks)}\n`;
   return { text: note.crlf ? text.replace(/\n/g, "\r\n") : text, newHighlights, newNotes, entries };
+}
+
+/* The books index.md lists. Each has a note in the vault, chosen or not. */
+function listedBooks(index) {
+  const ids = new Set();
+  for (const line of index.text.split("\n")) {
+    const cells = line.split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, "|"));
+    const link = /^\[\[(?:[^|]*\|)?(.+)\]\]$/.exec(cells[1] || "");
+    if (link) ids.add(bookId(link[1], cells[2] || ""));
+  }
+  return ids;
 }
 
 /* index.md, as far as it is still the table the export wrote. */
@@ -187,10 +218,11 @@ function updateIndex(index, changed, created, opts) {
  * @param {object} [options] — as for exportHighlights()
  * @returns {{
  *   notes: Array<{name: string, title: string, newHighlights: number, newNotes: number}>,
- *   others: number, hasIndex: boolean, missing: Array<{book: object, highlights: Array}>,
+ *   others: number, hasIndex: boolean, notChosen: number, missing: Array<{book: object, highlights: Array}>,
  *   files: (withMissing: boolean) => Array<{name: string, text: string}>}}
  *   `others` counts files that are no note of a book in `entries`, `missing`
- *   lists the books none of the files is about, and `files()` gives what has
+ *   lists the books that have no note, `notChosen` counts those
+ *   that index.md says have one that was not picked, and `files()` gives what has
  *   to be saved: notes that changed, and with `withMissing` new ones too.
  */
 export function updateNotes(files, entries, options) {
@@ -204,11 +236,15 @@ export function updateNotes(files, entries, options) {
   for (const [n, e] of matched) notes.push({ name: n.file.name, title: e.book.title, ...updateNote(n, e, opts) });
   notes.sort((a, b) => b.newHighlights - a.newHighlights || b.newNotes - a.newNotes);
   const found = new Set(matched.values());
-  const missing = entries.filter((e) => !found.has(e));
+  // A listed book has a note already, though it was not chosen. Making a new
+  // one would hand the reader a file that replaces what they wrote in the old.
+  const listed = index ? listedBooks(index) : new Set();
+  const without = entries.filter((e) => !found.has(e));
+  const missing = without.filter((e) => !listed.has(e.book.id));
   const changed = notes.filter((n) => n.text);
 
   return {
-    notes, missing, hasIndex: !!index,
+    notes, missing, hasIndex: !!index, notChosen: without.length - missing.length,
     others: files.length - matched.size - (index ? 1 : 0),
     files(withMissing) {
       const used = new Set(["index", ...files.map((f) => stemOf(f.name).toLowerCase())]);

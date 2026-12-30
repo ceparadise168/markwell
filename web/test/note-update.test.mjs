@@ -128,3 +128,28 @@ test("index.md follows: counts go up, and a new book gets its line", () => {
   assert.match(files["index.md"], /^\| \[\[Walden\\\|.* \| 3 \| 2024–2026 \|\n\| \[\[道德經\\\|/m);
   assert.match(files["道德經.md"], /<!-- markwell b/);
 });
+
+for (const old of [false, true]) {
+  test(`the same words noted under a second passage are not taken for the first${old ? " (a note without marks)" : ""}`, () => {
+    const lib = emptyLibrary();
+    add(lib, WALDEN, [hl("One.", { loc: 1, note: "Important" }), hl("Two.", { loc: 2 })]);
+    const note = vault(lib)["Walden.md"];
+    add(lib, WALDEN, [hl("Two.", { loc: 2, note: "Important" })]);
+    const r = updateNotes([file("Walden.md", old ? unmarked(note) : note)], entries(lib), OPTS);
+    assert.deepEqual(r.notes.map((n) => [n.newHighlights, n.newNotes]), [[0, 1]]);
+    assert.match(r.files(false)[0].text, /## New highlights[^\n]*\n\n> Two\.\n\n\*\*Note:\*\* Important/);
+  });
+}
+
+test("a book index.md lists, but whose note was not chosen, gets no new note over the old one", () => {
+  const lib = emptyLibrary();
+  add(lib, WALDEN, FIRST);
+  add(lib, { title: "A | B", author: "C" }, [hl("x")]);
+  const before = vault(lib);
+  add(lib, WALDEN, [LATER]);
+  const r = updateNotes([file("Walden.md", before["Walden.md"]), file("index.md", before["index.md"])], entries(lib), OPTS);
+  assert.deepEqual([r.missing.length, r.notChosen], [0, 1]);
+  const files = Object.fromEntries(r.files(true).map((f) => [f.name, f.text]));
+  assert.deepEqual(Object.keys(files), ["Walden.md", "index.md"]);
+  assert.match(files["index.md"], /^\*\*4\*\* highlights · 2 · /m);
+});

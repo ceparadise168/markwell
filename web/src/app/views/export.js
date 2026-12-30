@@ -72,7 +72,7 @@ export async function addToNotes(input) {
     toast(t("import.failed"));
     return;
   }
-  const { notes, missing, others, hasIndex } = result;
+  const { notes, missing, others, hasIndex, notChosen } = result;
   const sum = (key) => notes.reduce((n, x) => n + x[key], 0);
   const gained = (h, n) => [h ? tn("count.highlights", h) : "", n ? tn("count.notes", n) : ""].filter(Boolean).join(" · ");
   const changed = notes.filter((n) => n.text);
@@ -89,6 +89,7 @@ export async function addToNotes(input) {
           <li class="report-file"><strong>${n.name}</strong><span>${n.text ? `+ ${gained(n.newHighlights, n.newNotes)}` : t("notes.unchanged")}</span></li>`)}</ul>`
         : html`<p class="dialog-body">${t("notes.none_help")}</p>`}
         ${notes.length && others ? html`<p class="muted">${t("notes.others", { n: num(others) })}</p>` : ""}
+        ${notes.length && notChosen ? html`<p class="muted">${t("notes.not_chosen", { books: tn("count.books", notChosen) })}</p>` : ""}
         ${notes.length && missing.length ? html`
           <label class="check"><input type="checkbox" data-role="with-missing"${raw(hasIndex ? " checked" : "")}><span>${t("notes.missing", { books: tn("count.books", missing.length) })}</span></label>` : ""}
         <p class="dialog-body" data-role="how">${t("notes.how")}</p>

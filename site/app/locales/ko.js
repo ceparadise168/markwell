@@ -278,6 +278,7 @@ export default {
   "notes.none_found": "서재에 있는 책과 맞는 노트가 없습니다",
   "notes.none_help": "Markwell이 내보낸 .md 파일(책마다 하나)을 골라 주세요. 노트 안의 책 제목을 바꿨다면 되돌린 뒤 다시 시도해 주세요.",
   "notes.others": "그 밖의 파일(변경 없음): {n}",
+  "notes.not_chosen": "index.md에는 있지만 노트를 고르지 않은 책(변경 없음): {books}",
   "notes.missing": "아직 노트가 없는 책도 함께 만들기({books})",
   "notes.how": "내려받은 파일을 원래 자리에 넣어 이전 파일을 바꾸세요. 새 하이라이트는 각 노트의 맨 끝에 있습니다.",
   "notes.download": "업데이트한 노트 내려받기",

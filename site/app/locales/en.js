@@ -291,6 +291,7 @@ const strings = {
   "notes.none_found": "None of these belong to a book in your library",
   "notes.none_help": "Choose the .md files Markwell exported, one per book. If you renamed the title inside a note, change it back and try again.",
   "notes.others": "Other files, left alone: {n}",
+  "notes.not_chosen": "In index.md, but their notes were not chosen, so left alone: {books}",
   "notes.missing": "Also make notes for the books that have none here ({books})",
   "notes.how": "Put the downloaded files where the old ones are and let them replace those. The new highlights are at the end of each note.",
   "notes.download": "Download updated notes",
