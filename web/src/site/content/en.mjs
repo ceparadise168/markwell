@@ -352,7 +352,7 @@ A folder of plain Markdown files. Each book is one note: properties at the top (
 
 ## Make it yours
 
-- **Keep your thinking in your own notes.** Link to a book note with \`[[Book title]]\` rather than writing inside it. Then a later export can replace the book notes without touching your ideas.
+- **Write wherever you think.** Put your thoughts right under a passage, or in notes of your own that link to the book with \`[[Book title]]\`. Updating later leaves both alone.
 - **List your books with Dataview.** \`TABLE author, highlights FROM #highlights SORT highlights DESC\` gives you a reading list ordered by how much you marked.
 - **Using Logseq?** Choose the bulleted style when you export.
 
@@ -360,10 +360,16 @@ A folder of plain Markdown files. Each book is one note: properties at the top (
 
 ## Updating later
 
-Export again and replace the folder. File names are derived from the book titles, so your links keep working.`,
+Marked more since? You don't have to start over, and you don't lose what you wrote.
+
+1. Add your new highlights file to [Markwell](app:), open **Export** and choose **Obsidian**.
+2. Under **Already have these notes in Obsidian?**, choose the notes in your vault folder. Selecting all of them at once is fine.
+3. Download the updated notes and let them replace the old files.
+
+Only highlights that are not in a note yet are added, at the end, under a heading with the date. Your own lines stay where they are, and a passage you deleted does not come back. Markwell remembers what it has written in a comment at the bottom of each note, which reading view does not show; leave it there. Your notes are read in your browser and never uploaded.`,
       faq: [
         ["Do I need a community plug-in?", "No. The export is plain Markdown with standard properties, which Obsidian reads as it is."],
-        ["Will exporting again create duplicates?", "No. A book always gets the same file name, so the new file replaces the old one."],
+        ["Will exporting again overwrite what I wrote?", "A fresh export makes fresh files, so don't put those over notes you have written in. Choose your existing notes on the export page instead: Markwell adds only the new highlights and leaves your own lines alone."],
         ["Does it work with Logseq, Bear or iA Writer?", "Yes. It is ordinary Markdown. For outliners such as Logseq, choose the bulleted style."],
         ["Are sideloaded books included?", "Yes. Both `My Clippings.txt` and `KoboReader.sqlite` contain highlights from every book on the device."],
       ],

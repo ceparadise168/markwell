@@ -20,7 +20,7 @@ import { welcomeView, importView } from "./views/import.js";
 import { libraryView, bookView } from "./views/library.js";
 import { reviewView } from "./views/review.js";
 import { cardsView } from "./views/cards.js";
-import { exportView } from "./views/export.js";
+import { exportView, addToNotes } from "./views/export.js";
 import { settingsView, vocabView } from "./views/settings.js";
 
 const ROUTES = {
@@ -78,6 +78,8 @@ function busy(on, message) {
 export async function importFiles(input) {
   const list = Array.from(input || []);
   if (!list.length) return;
+  // Notes from the reader's vault hold nothing to import; what they want is what is new.
+  if (app.library.books.length && list.every((f) => /\.(md|markdown)$/i.test(f.name))) { addToNotes(list); return; }
   busy(true, t("import.reading"));
   let results;
   try {

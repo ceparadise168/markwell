@@ -2,11 +2,13 @@
    shape the next tool wants; and the whole library can be saved to a file
    and restored from it. */
 
-import { html, raw, $, $$, ICON, toast, saveFile, copyText } from "../ui.js";
+import { html, raw, $, $$, ICON, toast, saveFile, copyText, openDialog, readFileBytes } from "../ui.js";
 import { t, tn, num, locale } from "../i18n.js";
 import { app, rerender, saveSettingsNow, sortedBooks } from "../state.js";
 import { readable, foldForSearch } from "../lib/library.js";
 import { exportHighlights, FORMAT_IDS } from "../lib/exporters.js";
+import { updateNotes } from "../lib/note-update.js";
+import { makeZip } from "../lib/zip.js";
 import { fileStem } from "../lib/util.js";
 import { pagePath } from "../site-map.js";
 import { downloadBackup } from "./home.js";
@@ -23,7 +25,7 @@ function labels() {
   return {
     note: t("hl.note"), page: t("export.label_page"), location: t("export.label_location"),
     highlights: t("export.label_highlights"), libraryTitle: t("export.label_library"),
-    exportedWith: t("export.label_credit"), colBook: t("export.col_book"), colAuthor: t("export.col_author"),
+    exportedWith: t("export.label_credit"), newHighlights: t("export.label_new"), colBook: t("export.col_book"), colAuthor: t("export.col_author"),
     colHighlights: t("export.col_highlights"), colYears: t("export.col_years"),
   };
 }
@@ -44,6 +46,77 @@ function build(format, entries) {
   return exportHighlights(format, entries, {
     labels: labels(), frontmatter: o.frontmatter, meta: o.meta, style: o.style, name,
     vocab: format === "json" ? app.library.vocab : undefined,
+  });
+}
+
+/** What the reader has chosen to export: everything, unless they said otherwise. */
+function chosenEntries() {
+  const v = app.view;
+  return entriesFor(v.exportScope || "all", new Set(v.exportBooks || []));
+}
+
+/**
+ * Add what is new to notes the reader already has: read the notes they
+ * picked, say what would change, and hand back the changed ones to save.
+ * @param {FileList|File[]} input
+ */
+export async function addToNotes(input) {
+  const list = Array.from(input || []);
+  if (!list.length) return;
+  const o = app.settings.export;
+  let result;
+  try {
+    result = updateNotes(await readFileBytes(list), chosenEntries(),
+      { labels: labels(), frontmatter: o.frontmatter, meta: o.meta, style: o.style });
+  } catch (_) {
+    toast(t("import.failed"));
+    return;
+  }
+  const { notes, missing, others, hasIndex, notChosen } = result;
+  const sum = (key) => notes.reduce((n, x) => n + x[key], 0);
+  const gained = (h, n) => [h ? tn("count.highlights", h) : "", n ? tn("count.notes", n) : ""].filter(Boolean).join(" · ");
+  const changed = notes.filter((n) => n.text);
+  const headline = changed.length ? t("notes.new", { what: gained(sum("newHighlights"), sum("newNotes")) })
+    : notes.length ? t("notes.up_to_date") : t("notes.none_found");
+
+  openDialog({
+    label: t("notes.heading"),
+    content: html`
+      <div class="report">
+        <p class="report-mark ${notes.length ? "" : "is-empty"}" aria-hidden="true">${notes.length ? ICON.check : ICON.info}</p>
+        <h2 class="dialog-title report-headline">${headline}</h2>
+        ${notes.length ? html`<ul class="report-files">${notes.map((n) => html`
+          <li class="report-file"><strong>${n.name}</strong><span>${n.text ? `+ ${gained(n.newHighlights, n.newNotes)}` : t("notes.unchanged")}</span></li>`)}</ul>`
+        : html`<p class="dialog-body">${t("notes.none_help")}</p>`}
+        ${notes.length && others ? html`<p class="muted">${t("notes.others", { n: num(others) })}</p>` : ""}
+        ${notes.length && notChosen ? html`<p class="muted">${t("notes.not_chosen", { books: tn("count.books", notChosen) })}</p>` : ""}
+        ${notes.length && missing.length ? html`
+          <label class="check"><input type="checkbox" data-role="with-missing"${raw(hasIndex ? " checked" : "")}><span>${t("notes.missing", { books: tn("count.books", missing.length) })}</span></label>` : ""}
+        <p class="dialog-body" data-role="how">${t("notes.how")}</p>
+        <div class="btn-row dialog-actions">
+          <button class="btn" type="button" data-act="close">${t("common.close")}</button>
+          <button class="btn btn-primary" type="button" data-act="save">${ICON.down}<span>${t("notes.download")}</span></button>
+        </div>
+      </div>`,
+    onMount(root, close) {
+      const box = $('[data-role="with-missing"]', root);
+      const save = $('[data-act="save"]', root);
+      const toSave = () => (notes.length ? result.files(!!(box && box.checked)) : []);
+      const show = () => { save.hidden = $('[data-role="how"]', root).hidden = !toSave().length; };
+      show();
+      if (box) box.addEventListener("change", show);
+      $('[data-act="close"]', root).addEventListener("click", close);
+      save.addEventListener("click", () => {
+        const files = toSave();
+        // one note is saved under its own name, ready to take the old one's place
+        const file = files.length === 1
+          ? { filename: files[0].name, mime: "text/markdown", text: files[0].text }
+          : { filename: "markwell-notes.zip", mime: "application/zip", bytes: makeZip(files) };
+        saveFile(file);
+        close();
+        toast(t("export.done", { file: file.filename }));
+      });
+    },
   });
 }
 
@@ -121,6 +194,14 @@ export function exportView() {
           <p class="then">${t(`fmt.${o.format}.then`)}${GUIDES[o.format] ? html` <a href="${pagePath(locale(), GUIDES[o.format])}" target="_blank" rel="noopener">${t("export.guide")}</a>` : ""}</p>
         </div>
 
+        ${o.format === "obsidian" ? html`
+          <h2 class="section-title">${t("notes.heading")}</h2>
+          <p class="muted">${t("notes.explain")}</p>
+          <div class="btn-row">
+            <button class="btn" type="button" data-act="pick-notes"${raw(total ? "" : " disabled")}>${ICON.plus}<span>${t("notes.choose")}</span></button>
+            <input type="file" multiple data-role="notes-input" class="visually-hidden" tabindex="-1" aria-hidden="true" accept=".md,.markdown,text/markdown">
+          </div>` : ""}
+
         <h2 class="section-title">${t("backup.heading")}</h2>
         <p class="muted">${t("backup.explain")}</p>
         <div class="btn-row">
@@ -134,7 +215,11 @@ export function exportView() {
       root.addEventListener("change", (e) => {
         const el = e.target;
         if (el.name === "scope") { v.exportScope = el.value; rerender(); }
-        else if (el.name === "format") { o.format = el.value; saveSettingsNow(); rerender(); }
+        else if (el.dataset.role === "notes-input") {
+          const files = Array.from(el.files || []);
+          el.value = "";            // picking the same notes again must be noticed too
+          addToNotes(files);
+        } else if (el.name === "format") { o.format = el.value; saveSettingsNow(); rerender(); }
         else if (el.dataset.opt) {
           if (el.dataset.opt === "bullet") o.style = el.checked ? "bullet" : "quote";
           else o[el.dataset.opt] = el.checked;
@@ -169,6 +254,8 @@ export function exportView() {
         } else if (btn.dataset.act === "copy") {
           const file = build(o.format, entries);
           toast((await copyText(file.text)) ? t("export.copied") : t("common.copy_failed"));
+        } else if (btn.dataset.act === "pick-notes") {
+          $('[data-role="notes-input"]', root).click();
         } else if (btn.dataset.act === "backup") {
           downloadBackup();
           rerender();

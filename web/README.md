@@ -30,6 +30,7 @@ apart from the hand-kept files listed in `build.mjs` (`img/`, `favicon.svg`,
 | `src/app/` | The app: import, library, search, daily review, quote cards, export. Runs entirely in the browser |
 | `src/app/lib/importers/` | One reader per source: Kindle (`My Clippings.txt`, e-mailed notebook, app notebook), Kobo (`KoboReader.sqlite`), tolino (`notes.txt`), CSV |
 | `src/app/lib/cards.js` | The quote-card typesetter (line breaking per script, vertical CJK, quote marks per language) |
+| `src/app/lib/note-update.js` | Adds new highlights to Obsidian notes a reader already has, and leaves what they wrote alone. Works with the marks the export writes at the foot of each note |
 | `src/app/lib/tabs.js` | One stored library for every open tab of the app: a tab makes its changes on what is stored, and never writes its own copy over it |
 | `src/app/locales/` | The app's dictionary, one file per language |
 | `src/app/site-map.js` | Which languages exist and where each page lives in each of them |
